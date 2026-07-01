@@ -1,0 +1,75 @@
+import * as THREE from "three";
+import type ISystem from "./system";
+import TestCube from "$lib/world/test-cube";
+import EventBus from "./events-bus";
+import Scroll from "./scroll-controll";
+
+export default class Engine {
+  private readonly _canvas: HTMLCanvasElement;
+
+  private _eventBus: EventBus;
+  private _renderer!: THREE.WebGLRenderer;
+  private _scene!: THREE.Scene;
+  private _camera!: THREE.PerspectiveCamera;
+  private _subsystems: Array<ISystem>;
+
+  public constructor(canvas: HTMLCanvasElement) {
+    this._canvas = canvas;
+    this._eventBus = new EventBus();
+    this._subsystems = new Array<ISystem>();
+
+    this.Init();
+  }
+
+  private Init(): void {
+    this._renderer = new THREE.WebGLRenderer({
+      canvas: this._canvas,
+      antialias: true,
+    });
+
+    this._renderer.setPixelRatio(window.devicePixelRatio);
+    this._renderer.setSize(window.innerWidth, window.innerHeight);
+
+    this._scene = new THREE.Scene();
+
+    this._camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000,
+    );
+
+    this._camera.position.z = 5;
+
+    window.addEventListener("resize", this.Resize);
+  }
+
+  public Start(): void {
+    this._renderer.setAnimationLoop(this.Render);
+
+    //==================================
+    // Init all subsystems
+    this._subsystems.push(new TestCube(this._eventBus));
+    this._subsystems.push(new Scroll(1000, this._eventBus));
+
+    //=================================
+    // Populate scene with data
+    this._subsystems.forEach((system) => {
+      system.AddToScene(this._scene);
+    });
+  }
+
+  private Render = (dt: DOMHighResTimeStamp): void => {
+    this._subsystems.forEach((system) => {
+      system.Update(dt);
+    });
+    this._renderer.render(this._scene, this._camera);
+  };
+
+  private Resize = (): void => {
+    this._camera.aspect = window.innerWidth / window.innerHeight;
+    this._camera.updateProjectionMatrix();
+
+    this._renderer.setSize(window.innerWidth, window.innerHeight);
+  };
+}
