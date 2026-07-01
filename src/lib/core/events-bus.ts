@@ -1,4 +1,9 @@
-type EventMap = {};
+type EventMap = {
+  depthChanged: {
+    progress: number;
+    depth: number;
+  };
+};
 
 export default class EventBus {
   private listeners = new Map<string, Function[]>();

@@ -3,6 +3,7 @@ import type ISystem from "./system";
 import TestCube from "$lib/world/test-cube";
 import EventBus from "./events-bus";
 import Scroll from "./scroll-controll";
+import CameraSystem from "./camera-system";
 
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
@@ -51,6 +52,7 @@ export default class Engine {
     // Init all subsystems
     this._subsystems.push(new TestCube(this._eventBus));
     this._subsystems.push(new Scroll(1000, this._eventBus));
+    this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
 
     //=================================
     // Populate scene with data
