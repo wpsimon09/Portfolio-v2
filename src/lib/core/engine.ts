@@ -8,7 +8,7 @@ import { Atmosphere } from "@takram/three-atmosphere/r3f";
 import AtmosphereSystem from "$lib/world/atmosphere";
 import { FlyControls } from "three/addons/controls/FlyControls.js";
 import { EffectComposer, RenderPass } from "postprocessing";
-
+import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.js";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -17,14 +17,15 @@ export default class Engine {
   private _scene!: THREE.Scene;
   private _camera!: THREE.PerspectiveCamera;
   private _subsystems: Array<ISystem>;
-  private _controls!: FlyControls;
+  private _controls!: FirstPersonControls;
   private _effectComposer!: EffectComposer;
+  private _timer!: THREE.Timer;
 
   public constructor(canvas: HTMLCanvasElement) {
     this._canvas = canvas;
     this._eventBus = new EventBus();
     this._subsystems = new Array<ISystem>();
-
+    this._timer = new THREE.Timer();
     this.Init();
   }
 
@@ -54,18 +55,20 @@ export default class Engine {
       1000,
     );
 
-    this._camera.position.z = 5;
+    this._camera.position.z = 10;
+    this._camera.position.y = -10;
 
-    this._controls = new FlyControls(this._camera, this._canvas);
-    this._controls.rollSpeed = 0.2;
+    this._controls = new FirstPersonControls(this._camera, this._canvas);
     this._controls.movementSpeed = 0.0;
-
+    this._controls.lookSpeed = 0.3;
+    this._controls.lookVertical = true;
+    this._controls.constrainVertical = true;
+    this._controls.verticalMin = THREE.MathUtils.degToRad(75);
+    this._controls.verticalMax = THREE.MathUtils.degToRad(105);
     window.addEventListener("resize", this.Resize);
   }
 
   public Start(): void {
-    this._renderer.setAnimationLoop(this.Render);
-
     //==================================
     // Init all subsystems
     this._subsystems.push(new TestCube(this._eventBus));
@@ -79,17 +82,23 @@ export default class Engine {
         this._eventBus,
       ),
     );
+
+    // render the scene geometry
+    this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
+
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);
     });
 
-    // render the scene geometry
-    this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
+    this._renderer.setAnimationLoop(this.Render);
   }
 
-  private Render = (dt: DOMHighResTimeStamp): void => {
+  private Render = (time: DOMHighResTimeStamp): void => {
+    this._timer.update(time);
+
+    const dt = this._timer.getDelta();
     this._subsystems.forEach((system) => {
       system.Update(dt);
     });

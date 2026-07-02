@@ -10,10 +10,18 @@ import {
   PrecomputedTexturesGenerator,
   SkyLightProbe,
   SkyMaterial,
+  StarsGeometry,
+  StarsMaterial,
   SunDirectionalLight,
   type PrecomputedTextures,
 } from "@takram/three-atmosphere";
-import { Ellipsoid, Geodetic, radians } from "@takram/three-geospatial";
+import {
+  ArrayBufferLoader,
+  Ellipsoid,
+  Geodetic,
+  radians,
+} from "@takram/three-geospatial";
+import { LensFlareEffect } from "@takram/three-geospatial-effects";
 import {
   EffectComposer,
   EffectPass,
@@ -23,6 +31,7 @@ import {
 } from "postprocessing";
 import { render } from "svelte/server";
 import * as THREE from "three";
+import { Lensflare } from "three/examples/jsm/Addons.js";
 import { SkyMesh } from "three/examples/jsm/objects/SkyMesh.js";
 
 export default class AtmosphereSystem extends ISystem {
@@ -38,11 +47,14 @@ export default class AtmosphereSystem extends ISystem {
   private _sunDirection: THREE.Vector3;
   private _moonDirection: THREE.Vector3;
   private _composer: EffectComposer;
+  private _starsMaterial!: StarsMaterial;
+  private _stars: THREE.Object3D;
+
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
 
-  private _timer = new THREE.Timer();
+  private _elapsed = 0;
 
   constructor(
     renderer: THREE.WebGLRenderer,
@@ -59,12 +71,12 @@ export default class AtmosphereSystem extends ISystem {
     // Atmosphere data set up
     this._sunDirection = new THREE.Vector3();
     this._moonDirection = new THREE.Vector3();
-    const up = Ellipsoid.WGS84.getSurfaceNormal(position);
+    // const up = Ellipsoid.WGS84.getSurfaceNormal(position);
     this._camera = camera;
     /*
     this._camera.position.copy(position);
     */
-    this._camera.up.copy(up);
+    //this._camera.up.copy(up);
     this._skyMaterial = new SkyMaterial();
 
     this._skyLight = new SkyLightProbe();
@@ -76,9 +88,12 @@ export default class AtmosphereSystem extends ISystem {
     );
     this._skyMesh.frustumCulled = false;
 
-    this._sunLight = new SunDirectionalLight({ distance: 300 });
+    this._sunLight = new SunDirectionalLight({ distance: 20 });
     this._sunLight.target.position.copy(position);
     this._aerialPerspective = new AerialPerspectiveEffect(camera);
+
+    this._starsMaterial = new StarsMaterial();
+    this._starsMaterial.intensity = 10;
 
     //========================================
     // Generate the precomputed textures
@@ -92,9 +107,13 @@ export default class AtmosphereSystem extends ISystem {
     scene.add(this._sunLight.target);
 
     this._composer.addPass(
+      new EffectPass(this._camera, this._aerialPerspective),
+    );
+
+    this._composer.addPass(
       new EffectPass(
         this._camera,
-        this._aerialPerspective,
+        new LensFlareEffect(),
         new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
       ),
     );
@@ -110,29 +129,18 @@ export default class AtmosphereSystem extends ISystem {
     Object.assign(this._aerialPerspective, textures);
   }
 
-  Update(time: DOMHighResTimeStamp): void {
-    this._timer.update(time);
+  Update(dt: DOMHighResTimeStamp): void {
+    const target = new THREE.Vector3(2, 0, 0);
 
-    const referenceDate = new Date("2000-06-01T10:00:00Z");
-    const date = +referenceDate + ((this._timer.getElapsed() * 5e6) % 864e5);
-
-    const inertialToECEFMatrix = new THREE.Matrix4();
-
-    getECIToECEFRotationMatrix(date, inertialToECEFMatrix);
-
-    getSunDirectionECI(date, this._sunDirection).applyMatrix4(
-      inertialToECEFMatrix,
-    );
-    getMoonDirectionECI(date, this._moonDirection).applyMatrix4(
-      inertialToECEFMatrix,
-    );
+    this._sunDirection.copy(target).sub(this._camera.position).normalize();
 
     this._skyMaterial.sunDirection.copy(this._sunDirection);
-    this._skyMaterial.moonDirection.copy(this._moonDirection);
     this._sunLight.sunDirection.copy(this._sunDirection);
     this._skyLight.sunDirection.copy(this._sunDirection);
     this._aerialPerspective.sunDirection.copy(this._sunDirection);
 
+    this._sunLight.target.position.copy(target);
+    this._sunLight.update();
     this._sunLight.update();
     this._skyLight.update();
   }

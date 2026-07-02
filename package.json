@@ -28,6 +28,7 @@
 	"dependencies": {
 		"@takram/three-atmosphere": "^0.19.1",
 		"@takram/three-geospatial": "^0.9.1",
+		"@takram/three-geospatial-effects": "^0.6.4",
 		"postprocessing": "^6.39.2",
 		"three": "^0.185.0"
 	}
