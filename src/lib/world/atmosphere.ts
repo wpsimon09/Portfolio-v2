@@ -78,7 +78,6 @@ export default class AtmosphereSystem extends ISystem {
     */
     //this._camera.up.copy(up);
     this._skyMaterial = new SkyMaterial();
-
     this._skyLight = new SkyLightProbe();
     this._skyLight.position.copy(position);
 
@@ -88,7 +87,8 @@ export default class AtmosphereSystem extends ISystem {
     );
     this._skyMesh.frustumCulled = false;
 
-    this._sunLight = new SunDirectionalLight({ distance: 20 });
+    this._sunLight = new SunDirectionalLight({ distance: 2000 });
+
     this._sunLight.target.position.copy(position);
     this._aerialPerspective = new AerialPerspectiveEffect(camera);
 
@@ -130,7 +130,7 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   Update(dt: DOMHighResTimeStamp): void {
-    const target = new THREE.Vector3(2, 0, 0);
+    const target = new THREE.Vector3(10, -6.5, 1);
 
     this._sunDirection.copy(target).sub(this._camera.position).normalize();
 
