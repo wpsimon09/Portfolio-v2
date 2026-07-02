@@ -4,6 +4,10 @@ import TestCube from "$lib/world/test-cube";
 import EventBus from "./events-bus";
 import Scroll from "./scroll-controll";
 import CameraSystem from "./camera-system";
+import { Atmosphere } from "@takram/three-atmosphere/r3f";
+import AtmosphereSystem from "$lib/world/atmosphere";
+import { FlyControls } from "three/addons/controls/FlyControls.js";
+import { EffectComposer, RenderPass } from "postprocessing";
 
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
@@ -13,6 +17,8 @@ export default class Engine {
   private _scene!: THREE.Scene;
   private _camera!: THREE.PerspectiveCamera;
   private _subsystems: Array<ISystem>;
+  private _controls!: FlyControls;
+  private _effectComposer!: EffectComposer;
 
   public constructor(canvas: HTMLCanvasElement) {
     this._canvas = canvas;
@@ -27,9 +33,17 @@ export default class Engine {
       canvas: this._canvas,
       antialias: true,
     });
+    this._renderer.toneMapping = THREE.NoToneMapping;
+    this._renderer.toneMappingExposure = 10;
+    this._renderer.shadowMap.enabled = true;
 
     this._renderer.setPixelRatio(window.devicePixelRatio);
+
     this._renderer.setSize(window.innerWidth, window.innerHeight);
+
+    this._effectComposer = new EffectComposer(this._renderer, {
+      frameBufferType: THREE.HalfFloatType,
+    });
 
     this._scene = new THREE.Scene();
 
@@ -42,6 +56,10 @@ export default class Engine {
 
     this._camera.position.z = 5;
 
+    this._controls = new FlyControls(this._camera, this._canvas);
+    this._controls.rollSpeed = 0.2;
+    this._controls.movementSpeed = 0.0;
+
     window.addEventListener("resize", this.Resize);
   }
 
@@ -53,19 +71,31 @@ export default class Engine {
     this._subsystems.push(new TestCube(this._eventBus));
     this._subsystems.push(new Scroll(1000, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
-
+    this._subsystems.push(
+      new AtmosphereSystem(
+        this._renderer,
+        this._effectComposer,
+        this._camera,
+        this._eventBus,
+      ),
+    );
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);
     });
+
+    // render the scene geometry
+    this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
   }
 
   private Render = (dt: DOMHighResTimeStamp): void => {
     this._subsystems.forEach((system) => {
       system.Update(dt);
     });
-    this._renderer.render(this._scene, this._camera);
+    // render all the post processing
+    this._effectComposer.render();
+    this._controls.update(dt);
   };
 
   private Resize = (): void => {
@@ -73,5 +103,6 @@ export default class Engine {
     this._camera.updateProjectionMatrix();
 
     this._renderer.setSize(window.innerWidth, window.innerHeight);
+    this._effectComposer.setSize(window.innerWidth, window.innerHeight);
   };
 }
