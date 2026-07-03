@@ -9,6 +9,8 @@ import AtmosphereSystem from "$lib/world/atmosphere";
 import { FlyControls } from "three/addons/controls/FlyControls.js";
 import { EffectComposer, RenderPass } from "postprocessing";
 import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import Ocean from "$lib/world/ocean";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -17,7 +19,7 @@ export default class Engine {
   private _scene!: THREE.Scene;
   private _camera!: THREE.PerspectiveCamera;
   private _subsystems: Array<ISystem>;
-  private _controls!: FirstPersonControls;
+  private _controls!: FlyControls;
   private _effectComposer!: EffectComposer;
   private _timer!: THREE.Timer;
 
@@ -52,36 +54,38 @@ export default class Engine {
       75,
       window.innerWidth / window.innerHeight,
       0.1,
-      1000,
+      100000,
     );
 
-    this._camera.position.z = 10;
+    this._camera.position.z = 0;
     this._camera.position.y = 0;
 
-    this._controls = new FirstPersonControls(this._camera, this._canvas);
+    this._controls = new FlyControls(this._camera, this._canvas);
     this._controls.movementSpeed = 0.0;
-    this._controls.lookSpeed = 0.3;
-    this._controls.lookVertical = true;
-    this._controls.constrainVertical = true;
-    this._controls.verticalMin = THREE.MathUtils.degToRad(75);
-    this._controls.verticalMax = THREE.MathUtils.degToRad(105);
+
+    // Looking
+    this._controls.rollSpeed = Math.PI / 8; // Smooth sensitivity
+    this._controls.dragToLook = true; // Only look while holding the mouse button
+    this._controls.autoForward = false;
+
     window.addEventListener("resize", this.Resize);
   }
 
   public Start(): void {
     //==================================
     // Init all subsystems
-    this._subsystems.push(new TestCube(this._eventBus));
-    this._subsystems.push(new Scroll(1000, this._eventBus));
-    this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(
-      new AtmosphereSystem(
+      new AtmosphereSystem( //! atmosphere system needs to allways be in the group as it is moving camera to be correct
         this._renderer,
         this._effectComposer,
         this._camera,
         this._eventBus,
       ),
     );
+    this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
+    this._subsystems.push(new TestCube(this._eventBus));
+    this._subsystems.push(new Scroll(1000, this._eventBus));
+    this._subsystems.push(new Ocean(this._eventBus));
 
     // render the scene geometry
     this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
@@ -104,7 +108,7 @@ export default class Engine {
     });
     // render all the post processing
     this._effectComposer.render();
-    //this._controls.update(dt);
+    this._controls.update(dt);
   };
 
   private Resize = (): void => {

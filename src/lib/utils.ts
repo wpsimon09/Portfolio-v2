@@ -1,5 +1,11 @@
-import { Vector3 } from "three";
+import { Scene, Vector3, Group } from "three";
 
-export function GetStartPos(): Vector3 {
-  return new Vector3(0.0, -200, 0.0);
+export function GetWorldGroup(scene: Scene): Group {
+  const world = scene.getObjectByName("world");
+
+  if (!(world instanceof Group)) {
+    throw new Error("World group not found.");
+  }
+
+  return world as Group;
 }

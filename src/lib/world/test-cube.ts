@@ -1,5 +1,6 @@
 import type EventBus from "$lib/core/events-bus";
 import ISystem from "$lib/core/system";
+import { GetWorldGroup } from "$lib/utils";
 import * as THREE from "three";
 
 export default class TestCube extends ISystem {
@@ -13,8 +14,9 @@ export default class TestCube extends ISystem {
   }
 
   AddToScene(scene: THREE.Scene): void {
-    scene.add(this._cube);
+    GetWorldGroup(scene).add(this._cube);
   }
+
   Update(dt: DOMHighResTimeStamp): void {
     console.log("update");
     //this._cube.rotation.x = dt / 2000;

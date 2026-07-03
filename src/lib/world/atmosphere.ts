@@ -2,18 +2,11 @@ import type EventBus from "$lib/core/events-bus";
 import ISystem from "$lib/core/system";
 import {
   AerialPerspectiveEffect,
-  getECIToECEFRotationMatrix,
-  getMoonDirectionECEF,
-  getMoonDirectionECI,
-  getSunDirectionECEF,
-  getSunDirectionECI,
   PrecomputedTexturesGenerator,
   SkyLightProbe,
   SkyMaterial,
-  StarsGeometry,
   StarsMaterial,
   SunDirectionalLight,
-  type PrecomputedTextures,
 } from "@takram/three-atmosphere";
 import {
   ArrayBufferLoader,
@@ -48,7 +41,8 @@ export default class AtmosphereSystem extends ISystem {
   private _moonDirection: THREE.Vector3;
   private _composer: EffectComposer;
   private _starsMaterial!: StarsMaterial;
-  private _stars: THREE.Object3D;
+  private _atmosphereCamera!: THREE.PerspectiveCamera;
+  private _localWoeldGroup!: THREE.Group;
 
   //===============================
   // Others
@@ -129,6 +123,20 @@ export default class AtmosphereSystem extends ISystem {
     this._sunLight.transmittanceTexture = textures.transmittanceTexture; // eslint-disable-line require-atomic-updates
     this._skyLight.irradianceTexture = textures.irradianceTexture;
     Object.assign(this._aerialPerspective, textures);
+
+    const group = new THREE.Group();
+    group.name = "world";
+
+    const up = Ellipsoid.WGS84.getSurfaceNormal(this._camera.position);
+    const q = new THREE.Quaternion().setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0), // local +Y
+      up, // desired up
+    );
+
+    group.quaternion.copy(q);
+    group.position.copy(this._camera.position).multiplyScalar(1);
+    group.scale.set(1, 1, 1);
+    scene.add(group);
   }
 
   Update(dt: DOMHighResTimeStamp): void {
