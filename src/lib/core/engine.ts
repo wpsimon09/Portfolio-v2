@@ -56,7 +56,7 @@ export default class Engine {
     );
 
     this._camera.position.z = 10;
-    this._camera.position.y = -10;
+    this._camera.position.y = 0;
 
     this._controls = new FirstPersonControls(this._camera, this._canvas);
     this._controls.movementSpeed = 0.0;
@@ -104,7 +104,7 @@ export default class Engine {
     });
     // render all the post processing
     this._effectComposer.render();
-    this._controls.update(dt);
+    //this._controls.update(dt);
   };
 
   private Resize = (): void => {

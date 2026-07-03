@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import ISystem from "./system";
 import type EventBus from "./events-bus";
-import { cameraFar } from "three/tsl";
+import { cameraFar, cameraPosition } from "three/tsl";
 
 export default class CameraSystem extends ISystem {
   private _camera: THREE.PerspectiveCamera;
@@ -20,10 +20,19 @@ export default class CameraSystem extends ISystem {
 
   AddToScene(scene: THREE.Scene): void {}
   Update(dt: DOMHighResTimeStamp): void {
-    this._camera.position.y += (this._targetY - this._camera.position.y) * 0.08;
-    if (this._camera.position.y > -12) {
-      this._camera.position.y = -12;
+    if (this._camera.position.y > -20) {
+      this._camera.position.y = -20;
     }
+
+    const delta = this._targetY - this._camera.position.y;
+
+    if (Math.abs(delta) > 0.01) {
+      this._camera.position.y += delta * 0.08;
+    } else {
+      this._camera.position.y = this._targetY;
+    }
+
+    console.log(this._camera.position);
   }
   Render(): void {}
 }

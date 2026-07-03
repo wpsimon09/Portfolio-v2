@@ -66,6 +66,7 @@ export default class AtmosphereSystem extends ISystem {
     this._composer = composer;
     const geodetic = new Geodetic(0, radians(67), 1000);
     const position = geodetic.toECEF();
+    const up = Ellipsoid.WGS84.getSurfaceNormal(position);
 
     //========================================
     // Atmosphere data set up
@@ -73,10 +74,11 @@ export default class AtmosphereSystem extends ISystem {
     this._moonDirection = new THREE.Vector3();
     // const up = Ellipsoid.WGS84.getSurfaceNormal(position);
     this._camera = camera;
-    /*
+
     this._camera.position.copy(position);
-    */
-    //this._camera.up.copy(up);
+    this._camera.up.copy(up);
+    this._camera.lookAt(position.clone().add(new THREE.Vector3(1, 0, 0)));
+
     this._skyMaterial = new SkyMaterial();
     this._skyLight = new SkyLightProbe();
     this._skyLight.position.copy(position);
@@ -130,16 +132,23 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   Update(dt: DOMHighResTimeStamp): void {
-    const target = new THREE.Vector3(10, -6.5, 1);
-
-    this._sunDirection.copy(target).sub(this._camera.position).normalize();
+    this._elapsed += dt;
+    const azimuth = THREE.MathUtils.degToRad(2); //
+    //left/right around horizon
+    const elevation = THREE.MathUtils.degToRad(4); // height above horizon
+    this._sunDirection
+      .set(
+        Math.cos(elevation) * Math.sin(azimuth + this._elapsed),
+        Math.sin(elevation),
+        Math.cos(elevation) * Math.cos(azimuth),
+      )
+      .normalize();
 
     this._skyMaterial.sunDirection.copy(this._sunDirection);
     this._sunLight.sunDirection.copy(this._sunDirection);
     this._skyLight.sunDirection.copy(this._sunDirection);
     this._aerialPerspective.sunDirection.copy(this._sunDirection);
 
-    this._sunLight.target.position.copy(target);
     this._sunLight.update();
     this._sunLight.update();
     this._skyLight.update();
