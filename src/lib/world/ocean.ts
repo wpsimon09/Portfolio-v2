@@ -31,7 +31,8 @@ export default class Ocean extends ISystem {
       fog: scene.fog !== undefined,
     });
 
-    this._water.position.y = -500;
+    this._water.rotation.y = -Math.PI / 2;
+    this._water.position.y = -50;
 
     GetWorldGroup(scene).add(this._water);
   }

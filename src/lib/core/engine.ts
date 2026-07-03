@@ -57,9 +57,6 @@ export default class Engine {
       100000,
     );
 
-    this._camera.position.z = 0;
-    this._camera.position.y = 0;
-
     this._controls = new FlyControls(this._camera, this._canvas);
     this._controls.movementSpeed = 0.0;
 
@@ -84,7 +81,7 @@ export default class Engine {
     );
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(new TestCube(this._eventBus));
-    this._subsystems.push(new Scroll(1000, this._eventBus));
+    this._subsystems.push(new Scroll(100, this._eventBus));
     this._subsystems.push(new Ocean(this._eventBus));
 
     // render the scene geometry

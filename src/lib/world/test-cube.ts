@@ -10,7 +10,7 @@ export default class TestCube extends ISystem {
     const geometry = new THREE.BoxGeometry(1, 1, 1);
     const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
     this._cube = new THREE.Mesh(geometry, material);
-    this._cube.position.y = -10;
+    this._cube.position.z = -4;
   }
 
   AddToScene(scene: THREE.Scene): void {

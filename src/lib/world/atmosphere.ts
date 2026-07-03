@@ -127,15 +127,9 @@ export default class AtmosphereSystem extends ISystem {
     const group = new THREE.Group();
     group.name = "world";
 
-    const up = Ellipsoid.WGS84.getSurfaceNormal(this._camera.position);
-    const q = new THREE.Quaternion().setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0), // local +Y
-      up, // desired up
-    );
+    group.quaternion.copy(this._camera.quaternion);
+    group.position.copy(this._camera.position);
 
-    group.quaternion.copy(q);
-    group.position.copy(this._camera.position).multiplyScalar(1);
-    group.scale.set(1, 1, 1);
     scene.add(group);
   }
 

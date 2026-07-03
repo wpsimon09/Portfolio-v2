@@ -5,35 +5,36 @@ import { cameraFar, cameraPosition } from "three/tsl";
 
 export default class CameraSystem extends ISystem {
   private _camera: THREE.PerspectiveCamera;
-  private _targetY: number;
+  private _targetOffset: number;
+  private _currentOffset: number;
 
   public constructor(camera: THREE.PerspectiveCamera, eventBus: EventBus) {
     super(eventBus);
 
     this._camera = camera;
-    this._targetY = camera.position.y;
+    this._targetOffset = 0;
+    this._currentOffset = 0;
 
     eventBus.on("depthChanged", ({ depth }) => {
-      this._targetY = -depth;
+      this._targetOffset = -depth;
       console.log(camera.position);
     });
   }
 
   AddToScene(scene: THREE.Scene): void {}
   Update(dt: DOMHighResTimeStamp): void {
-    const up = this._camera.up.clone().normalize();
+    const delta = this._targetOffset - this._currentOffset;
 
-    if (this._camera.position.y > 0) {
-      this._camera.position.y = 0;
+    if (Math.abs(delta) < 0.01) {
+      this._currentOffset = this._targetOffset;
+      return;
     }
 
-    const delta = this._targetY - this._camera.position.y;
+    const step = delta * 0.08;
 
-    if (Math.abs(delta) > 0.01) {
-      this._camera.position.y += up.y * delta * 0.08;
-    } else {
-      this._camera.position.y = this._targetY;
-    }
+    this._camera.position.addScaledVector(this._camera.up, step);
+
+    this._currentOffset += step;
   }
   Render(): void {}
 }
