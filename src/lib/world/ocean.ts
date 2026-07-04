@@ -7,37 +7,40 @@ import { GetWorldGroup } from "$lib/utils";
 
 export default class Ocean extends ISystem {
   private _water!: Water;
-
-  constructor(eventBus: EventBus) {
+  private _sunDiretion: THREE.Vector3;
+  constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
     super(eventBus);
+    this._sunDiretion = sunDirection;
   }
 
   AddToScene(scene: Scene): void {
-    const waterGeometry = new PlaneGeometry(100000, 100000);
+    const waterGeometry = new PlaneGeometry(10000, 10000);
+
     this._water = new Water(waterGeometry, {
-      textureWidth: 512,
-      textureHeight: 512,
+      textureWidth: 2024,
+      textureHeight: 2024,
       waterNormals: new THREE.TextureLoader().load(
-        "textures/Water_2_M_Normal.jpg",
+        "textures/Water_1_M_Normal.jpg",
         function (texture) {
-          texture.flipY = false;
           texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
         },
       ),
-      sunDirection: new THREE.Vector3(),
+      sunDirection: this._sunDiretion,
       sunColor: 0xffffff,
-      waterColor: 0x1e90ff,
       distortionScale: 3.7,
+      side: THREE.DoubleSide,
+      waterColor: 0x103040,
       fog: scene.fog !== undefined,
     });
 
-    this._water.rotation.y = -Math.PI / 2;
-    this._water.position.y = -50;
+    this._water.rotation.x = -Math.PI / 2;
+    this._water.position.y = -2;
 
     GetWorldGroup(scene).add(this._water);
   }
 
   Update(dt: DOMHighResTimeStamp): void {
+    this._water.material.uniforms["sunDirection"].value.copy(this._sunDiretion);
     this._water.material.uniforms["time"].value += dt;
   }
 

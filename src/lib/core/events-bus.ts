@@ -3,6 +3,10 @@ type EventMap = {
     progress: number;
     depth: number;
   };
+  w_pressed: {};
+  a_pressed: {};
+  s_pressed: {};
+  d_pressed: {};
 };
 
 export default class EventBus {

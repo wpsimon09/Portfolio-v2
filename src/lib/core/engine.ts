@@ -11,6 +11,7 @@ import { EffectComposer, RenderPass } from "postprocessing";
 import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import Ocean from "$lib/world/ocean";
+import InputSystem from "./input-system";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -71,18 +72,20 @@ export default class Engine {
   public Start(): void {
     //==================================
     // Init all subsystems
-    this._subsystems.push(
-      new AtmosphereSystem( //! atmosphere system needs to allways be in the group as it is moving camera to be correct
-        this._renderer,
-        this._effectComposer,
-        this._camera,
-        this._eventBus,
-      ),
+    const atmosphere = new AtmosphereSystem( //! atmosphere system needs to allways be in the group as it is moving camera to be correct
+      this._renderer,
+      this._effectComposer,
+      this._camera,
+      this._eventBus,
     );
+    this._subsystems.push(atmosphere);
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(new TestCube(this._eventBus));
     this._subsystems.push(new Scroll(100, this._eventBus));
-    this._subsystems.push(new Ocean(this._eventBus));
+    this._subsystems.push(
+      new Ocean(this._eventBus, atmosphere.GetSunDirection()),
+    );
+    this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
 
     // render the scene geometry
     this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
@@ -105,7 +108,7 @@ export default class Engine {
     });
     // render all the post processing
     this._effectComposer.render();
-    this._controls.update(dt);
+    // this._controls.update(dt);
   };
 
   private Resize = (): void => {

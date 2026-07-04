@@ -22,6 +22,7 @@ import {
   ToneMappingEffect,
   ToneMappingMode,
 } from "postprocessing";
+import { elasticIn } from "svelte/easing";
 import { render } from "svelte/server";
 import * as THREE from "three";
 import { Lensflare } from "three/examples/jsm/Addons.js";
@@ -43,13 +44,18 @@ export default class AtmosphereSystem extends ISystem {
   private _starsMaterial!: StarsMaterial;
   private _atmosphereCamera!: THREE.PerspectiveCamera;
   private _localWoeldGroup!: THREE.Group;
+  private _sunMoveSpeed = 200;
 
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
+  private _sunYawOffset = 0;
+  private _sunPitchOffset = 0;
+  private _sunTargetDirection = new THREE.Vector3();
+  private _sunMoveStep = THREE.MathUtils.degToRad(5);
 
   private _elapsed = 0;
-
+  private _dt = 0;
   constructor(
     renderer: THREE.WebGLRenderer,
     composer: EffectComposer,
@@ -94,6 +100,21 @@ export default class AtmosphereSystem extends ISystem {
     //========================================
     // Generate the precomputed textures
     this._generator = new PrecomputedTexturesGenerator(renderer);
+
+    //=========================================
+    // Register events
+    this._eventBus.on("w_pressed", ({}) => {
+      this.MoveSunUp();
+    });
+    this._eventBus.on("a_pressed", ({}) => {
+      this.MoveSunLeft();
+    });
+    this._eventBus.on("s_pressed", ({}) => {
+      this.MoveSunDown();
+    });
+    this._eventBus.on("d_pressed", ({}) => {
+      this.MoveSunRight();
+    });
   }
 
   AddToScene(scene: THREE.Scene): void {
@@ -134,18 +155,32 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   Update(dt: DOMHighResTimeStamp): void {
+    this._dt = dt;
     this._elapsed += dt;
-    const azimuth = THREE.MathUtils.degToRad(2); //
-    //left/right around horizon
-    const elevation = THREE.MathUtils.degToRad(4); // height above horizon
-    this._sunDirection
+
+    const forward = this._camera.getWorldDirection(new THREE.Vector3());
+
+    const azimuth = Math.atan2(forward.x, forward.z) + this._sunYawOffset;
+    const elevation = this._sunPitchOffset;
+
+    const maxElevation = THREE.MathUtils.degToRad(89);
+    this._sunPitchOffset = THREE.MathUtils.clamp(
+      this._sunPitchOffset,
+      -maxElevation,
+      maxElevation,
+    );
+
+    this._sunTargetDirection
       .set(
-        Math.cos(elevation) * Math.sin(azimuth + this._elapsed),
+        Math.cos(elevation) * Math.sin(azimuth),
         Math.sin(elevation),
         Math.cos(elevation) * Math.cos(azimuth),
       )
       .normalize();
 
+    // Smooth movement
+    this._sunDirection.lerp(this._sunTargetDirection, 1 - Math.exp(-dt * 8));
+    this._sunDirection.normalize();
     this._skyMaterial.sunDirection.copy(this._sunDirection);
     this._sunLight.sunDirection.copy(this._sunDirection);
     this._skyLight.sunDirection.copy(this._sunDirection);
@@ -157,4 +192,24 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   Render(): void {}
+
+  GetSunDirection(): THREE.Vector3 {
+    return this._sunDirection;
+  }
+
+  private MoveSunLeft() {
+    this._sunPitchOffset += this._sunMoveStep;
+  }
+
+  private MoveSunRight() {
+    this._sunPitchOffset -= this._sunMoveStep;
+  }
+
+  private MoveSunUp() {
+    this._sunYawOffset -= this._sunMoveStep;
+  }
+
+  private MoveSunDown() {
+    this._sunYawOffset += this._sunMoveStep;
+  }
 }
