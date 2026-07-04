@@ -49,8 +49,8 @@ export default class AtmosphereSystem extends ISystem {
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
-  private _sunYawOffset = 0;
-  private _sunPitchOffset = 0;
+  private _sunYawOffset = -70;
+  private _sunPitchOffset = 40;
   private _sunTargetDirection = new THREE.Vector3();
   private _sunMoveStep = THREE.MathUtils.degToRad(5);
 

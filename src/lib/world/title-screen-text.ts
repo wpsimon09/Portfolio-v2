@@ -1,6 +1,6 @@
 import type EventBus from "$lib/core/events-bus";
 import ISystem from "$lib/core/system";
-import { GetWorldGroup } from "$lib/utils";
+import { CreateTextMesh, GetWorldGroup } from "$lib/utils";
 import {
   MathUtils,
   Mesh,
@@ -19,28 +19,19 @@ export default class TitleScreenText extends ISystem {
   }
 
   AddToScene(scene: Scene): void {
-    const loader = new FontLoader();
-    loader
-      .loadAsync("fonts/FiraSans-Bold.json")
-      .then((font) => {
-        const geometry = new TextGeometry("Hi, I am Simon", {
-          font,
-          size: 25,
-          depth: 5,
-          curveSegments: 16,
-        });
-
-        const material = new MeshPhysicalMaterial({ color: 0xffffff });
-        this._model = new Mesh(geometry, material);
+    CreateTextMesh("Hy, I am Simon")
+      .then((mesh) => {
+        this._model = mesh;
 
         this._model.rotation.y = MathUtils.degToRad(40);
         this._model.position.x = -200;
         this._model.position.z = -150;
+        this._model.position.y = 60;
 
         GetWorldGroup(scene).add(this._model);
       })
       .catch((error) => {
-        console.error("Failed to load font:", error);
+        console.error(error);
       });
   }
 

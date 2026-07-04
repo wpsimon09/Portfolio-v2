@@ -47,7 +47,7 @@ export async function CreateTextMesh(
       curveSegments: 16,
     });
 
-    const material = new THREE.MeshBasicMaterial({ color });
+    const material = new THREE.MeshPhysicalMaterial({ color });
 
     return new THREE.Mesh(geometry, material);
   } catch (error) {
