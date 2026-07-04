@@ -17,19 +17,20 @@ export default class Ocean extends ISystem {
     const waterGeometry = new PlaneGeometry(10000, 10000);
 
     this._water = new Water(waterGeometry, {
-      textureWidth: 2024,
-      textureHeight: 2024,
+      textureWidth: 2048,
+      textureHeight: 2048,
       waterNormals: new THREE.TextureLoader().load(
-        "textures/Water_1_M_Normal.jpg",
+        "textures/Water_2_M_Normal.jpg",
         function (texture) {
+          texture.flipY = true;
           texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
         },
       ),
       sunDirection: this._sunDiretion,
       sunColor: 0xffffff,
       distortionScale: 3.7,
-      side: THREE.DoubleSide,
       waterColor: 0x103040,
+      side: THREE.DoubleSide,
       fog: scene.fog !== undefined,
     });
 

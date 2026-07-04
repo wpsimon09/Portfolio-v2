@@ -90,6 +90,16 @@ export default class AtmosphereSystem extends ISystem {
     this._skyMesh.frustumCulled = false;
 
     this._sunLight = new SunDirectionalLight({ distance: 2000 });
+    this._sunLight.castShadow = true;
+    this._sunLight.shadow.camera.top = 300;
+    this._sunLight.shadow.camera.bottom = -300;
+    this._sunLight.shadow.camera.left = -300;
+    this._sunLight.shadow.camera.right = 300;
+    this._sunLight.shadow.camera.near = 0;
+    this._sunLight.shadow.camera.far = 600;
+    this._sunLight.shadow.mapSize.width = 2048;
+    this._sunLight.shadow.mapSize.height = 2048;
+    this._sunLight.shadow.normalBias = 1;
 
     this._sunLight.target.position.copy(position);
     this._aerialPerspective = new AerialPerspectiveEffect(camera);

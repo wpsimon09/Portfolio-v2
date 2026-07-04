@@ -12,6 +12,8 @@ import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.j
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import Ocean from "$lib/world/ocean";
 import InputSystem from "./input-system";
+import Island from "$lib/world/island";
+import TitleScreenText from "$lib/world/title-screen-text";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -40,6 +42,8 @@ export default class Engine {
     this._renderer.toneMapping = THREE.NoToneMapping;
     this._renderer.toneMappingExposure = 10;
     this._renderer.shadowMap.enabled = true;
+    this._renderer.shadowMap.enabled = true;
+    this._renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this._renderer.setPixelRatio(window.devicePixelRatio);
 
@@ -79,13 +83,14 @@ export default class Engine {
       this._eventBus,
     );
     this._subsystems.push(atmosphere);
+    this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
-    this._subsystems.push(new TestCube(this._eventBus));
     this._subsystems.push(new Scroll(100, this._eventBus));
     this._subsystems.push(
       new Ocean(this._eventBus, atmosphere.GetSunDirection()),
     );
-    this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
+    this._subsystems.push(new TitleScreenText(this._eventBus));
+    this._subsystems.push(new Island(this._eventBus));
 
     // render the scene geometry
     this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
