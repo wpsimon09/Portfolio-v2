@@ -12,23 +12,54 @@ import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 import { FontLoader } from "three/addons/loaders/FontLoader.js";
 
 export default class TitleScreenText extends ISystem {
-  private _model!: Mesh;
+  private _titleText!: Mesh;
+  private _name!: Mesh;
+  private _description!: Mesh;
 
   constructor(eventBus: EventBus) {
     super(eventBus);
   }
 
   AddToScene(scene: Scene): void {
-    CreateTextMesh("Hy, I am Simon")
+    CreateTextMesh("Hi, and welcome ", 18)
       .then((mesh) => {
-        this._model = mesh;
+        this._titleText = mesh;
 
-        this._model.rotation.y = MathUtils.degToRad(40);
-        this._model.position.x = -200;
-        this._model.position.z = -150;
-        this._model.position.y = 60;
+        this._titleText.rotation.y = MathUtils.degToRad(40);
+        this._titleText.position.x = -200;
+        this._titleText.position.z = -150;
+        this._titleText.position.y = 60;
 
-        GetWorldGroup(scene).add(this._model);
+        GetWorldGroup(scene).add(this._titleText);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+
+    CreateTextMesh("I am Simon ", 25)
+      .then((mesh) => {
+        this._name = mesh;
+
+        this._name.rotation.y = MathUtils.degToRad(40);
+        this._name.position.x = -200;
+        this._name.position.z = -150;
+        this._name.position.y = 30;
+
+        GetWorldGroup(scene).add(this._name);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+
+    CreateTextMesh("And this is my portfolio", 12)
+      .then((mesh) => {
+        this._description = mesh;
+        this._description.rotation.y = MathUtils.degToRad(40);
+        this._description.position.x = -200;
+        this._description.position.z = -150;
+        this._description.position.y = 5;
+
+        GetWorldGroup(scene).add(this._description);
       })
       .catch((error) => {
         console.error(error);

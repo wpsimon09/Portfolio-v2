@@ -14,6 +14,7 @@ import Ocean from "$lib/world/ocean";
 import InputSystem from "./input-system";
 import Island from "$lib/world/island";
 import TitleScreenText from "$lib/world/title-screen-text";
+import Birds from "$lib/world/birds";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -43,7 +44,7 @@ export default class Engine {
     this._renderer.toneMappingExposure = 10;
     this._renderer.shadowMap.enabled = true;
     this._renderer.shadowMap.enabled = true;
-    this._renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this._renderer.shadowMap.type = THREE.PCFShadowMap;
 
     this._renderer.setPixelRatio(window.devicePixelRatio);
 
@@ -91,6 +92,7 @@ export default class Engine {
     );
     this._subsystems.push(new TitleScreenText(this._eventBus));
     this._subsystems.push(new Island(this._eventBus));
+    this._subsystems.push(new Birds(this._eventBus));
 
     // render the scene geometry
     this._effectComposer.addPass(new RenderPass(this._scene, this._camera));

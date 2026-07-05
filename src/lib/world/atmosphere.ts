@@ -49,8 +49,8 @@ export default class AtmosphereSystem extends ISystem {
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
-  private _sunYawOffset = -70;
-  private _sunPitchOffset = 40;
+  private _sunYawOffset = THREE.MathUtils.degToRad(-20);
+  private _sunPitchOffset = THREE.MathUtils.degToRad(-40);
   private _sunTargetDirection = new THREE.Vector3();
   private _sunMoveStep = THREE.MathUtils.degToRad(5);
 
@@ -173,13 +173,6 @@ export default class AtmosphereSystem extends ISystem {
     const azimuth = Math.atan2(forward.x, forward.z) + this._sunYawOffset;
     const elevation = this._sunPitchOffset;
 
-    const maxElevation = THREE.MathUtils.degToRad(89);
-    this._sunPitchOffset = THREE.MathUtils.clamp(
-      this._sunPitchOffset,
-      -maxElevation,
-      maxElevation,
-    );
-
     this._sunTargetDirection
       .set(
         Math.cos(elevation) * Math.sin(azimuth),
@@ -199,6 +192,8 @@ export default class AtmosphereSystem extends ISystem {
     this._sunLight.update();
     this._sunLight.update();
     this._skyLight.update();
+
+    console.log(this._sunTargetDirection);
   }
 
   Render(): void {}
