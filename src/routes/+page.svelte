@@ -10,7 +10,7 @@
 </script>
 <canvas
   id="three-canvas"
-  class="fixed inset-0 w-screen h-screen"
+  class="fixed inset-0 w-screen h-screen z-10 pointer-events-none"
 ></canvas>
 
-<div class="h-[400vh]"></div>
+<div class="h-[400vh] z-40"></div>

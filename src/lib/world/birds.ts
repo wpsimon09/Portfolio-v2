@@ -14,24 +14,28 @@ export default class Birds extends ISystem {
   AddToScene(scene: Scene): void {
     LoadModel("models/birds.glb")
       .then((model) => {
-        this._model = model;
+        this._model = model.scene;
         this._model.position.y = 2;
         this._model.position.z = -4;
-        this._model.position.x = 5;
+        this._model.position.x = 0;
         this._model.castShadow = true;
         this._model.receiveShadow = true;
-        GetWorldGroup(scene).add(model);
+        GetWorldGroup(scene).add(model.scene);
 
-        this._mixer = new THREE.AnimationMixer(model);
-        this._mixer.clipAction(this._model.animations[0]).play();
-        console.log(this._model.animations);
+        console.log(model.animations);
+        this._mixer = new THREE.AnimationMixer(this._model);
+        this._mixer.clipAction(model.animations[0]).play();
+
+        console.log(this._model.getWorldPosition(new THREE.Vector3()));
+        console.log(this._model.getWorldScale(new THREE.Vector3()));
       })
       .catch((err) => {
         console.log(err);
       });
   }
   Update(dt: DOMHighResTimeStamp): void {
-    //this._mixer.update(dt);
+    if (!this._mixer) return;
+    this._mixer.update(dt);
   }
   Render(): void {}
 }

@@ -1,8 +1,12 @@
 import { Scene, Vector3, Group } from "three";
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { GLTFLoader, type GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
+import {
+  DRACO_GLTF_CONFIG,
+  DRACOLoader,
+} from "three/examples/jsm/loaders/DRACOLoader.js";
 
 export function GetWorldGroup(scene: Scene): Group {
   const world = scene.getObjectByName("world");
@@ -14,14 +18,15 @@ export function GetWorldGroup(scene: Scene): Group {
   return world as Group;
 }
 
-export async function LoadModel(
-  path: string,
-): Promise<THREE.Group<THREE.Object3DEventMap>> {
-  const loader = new GLTFLoader();
+export async function LoadModel(path: string): Promise<GLTF> {
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath(DRACO_GLTF_CONFIG);
 
+  const loader = new GLTFLoader();
+  loader.setDRACOLoader(dracoLoader);
   try {
     const gltf = await loader.loadAsync(path);
-    return gltf.scene;
+    return gltf;
   } catch (error) {
     console.error(error);
     throw new Error(`Model not found: ${path}`);

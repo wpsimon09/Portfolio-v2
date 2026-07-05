@@ -18,7 +18,6 @@ export default class TestCube extends ISystem {
   }
 
   Update(dt: DOMHighResTimeStamp): void {
-    console.log("update");
     //this._cube.rotation.x = dt / 2000;
     //this._cube.rotation.y = dt / 1000;
   }

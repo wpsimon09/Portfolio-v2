@@ -94,9 +94,6 @@ export default class Engine {
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
 
-    // render the scene geometry
-    this._effectComposer.addPass(new RenderPass(this._scene, this._camera));
-
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {
@@ -113,8 +110,11 @@ export default class Engine {
     this._subsystems.forEach((system) => {
       system.Update(dt);
     });
-    // render all the post processing
+
     this._effectComposer.render();
+    this._renderer.clearDepth();
+    this._renderer.render(this._scene, this._camera);
+    // render all the post processing
     // this._controls.update(dt);
   };
 

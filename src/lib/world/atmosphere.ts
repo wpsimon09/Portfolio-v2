@@ -45,7 +45,7 @@ export default class AtmosphereSystem extends ISystem {
   private _atmosphereCamera!: THREE.PerspectiveCamera;
   private _localWoeldGroup!: THREE.Group;
   private _sunMoveSpeed = 200;
-
+  private _atmosScene: THREE.Scene;
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
@@ -67,14 +67,13 @@ export default class AtmosphereSystem extends ISystem {
     const geodetic = new Geodetic(0, radians(67), 1000);
     const position = geodetic.toECEF();
     const up = Ellipsoid.WGS84.getSurfaceNormal(position);
-
+    this._atmosScene = new THREE.Scene();
     //========================================
     // Atmosphere data set up
     this._sunDirection = new THREE.Vector3();
     this._moonDirection = new THREE.Vector3();
     // const up = Ellipsoid.WGS84.getSurfaceNormal(position);
-    this._camera = camera;
-
+    this._camera = camera.clone();
     this._camera.position.copy(position);
     this._camera.up.copy(up);
     this._camera.lookAt(position.clone().add(new THREE.Vector3(1, 0, 0)));
@@ -102,7 +101,7 @@ export default class AtmosphereSystem extends ISystem {
     this._sunLight.shadow.normalBias = 1;
 
     this._sunLight.target.position.copy(position);
-    this._aerialPerspective = new AerialPerspectiveEffect(camera);
+    this._aerialPerspective = new AerialPerspectiveEffect(this._camera);
 
     this._starsMaterial = new StarsMaterial();
     this._starsMaterial.intensity = 10;
@@ -128,10 +127,12 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   AddToScene(scene: THREE.Scene): void {
-    scene.add(this._skyMesh);
+    this._atmosScene.add(this._skyMesh);
     scene.add(this._skyLight);
     scene.add(this._sunLight);
     scene.add(this._sunLight.target);
+
+    this._composer.addPass(new RenderPass(this._atmosScene, this._camera));
 
     this._composer.addPass(
       new EffectPass(this._camera, this._aerialPerspective),
@@ -157,10 +158,6 @@ export default class AtmosphereSystem extends ISystem {
 
     const group = new THREE.Group();
     group.name = "world";
-
-    group.quaternion.copy(this._camera.quaternion);
-    group.position.copy(this._camera.position);
-
     scene.add(group);
   }
 
@@ -192,8 +189,6 @@ export default class AtmosphereSystem extends ISystem {
     this._sunLight.update();
     this._sunLight.update();
     this._skyLight.update();
-
-    console.log(this._sunTargetDirection);
   }
 
   Render(): void {}
