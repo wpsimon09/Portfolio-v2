@@ -18,7 +18,7 @@ export default class Island extends ISystem {
   private _mixer!: AnimationMixer;
 
   private _seagullAzimuth = 0;
-  private _radius = 1.0;
+  private _radius = 50.0;
   private _rotationOrigin!: Vector3;
   private _seagullSpeed = 40.8;
 
@@ -37,13 +37,13 @@ export default class Island extends ISystem {
         this._model.rotation.y = MathUtils.degToRad(-40);
         this._model.castShadow = true;
         this._model.receiveShadow = true;
-        /*
+
         this._rotationOrigin = new Vector3(
           this._model.position.x,
-          this._model.position.y + 10,
+          this._model.position.y + 30,
           this._model.position.z,
         );
-        */
+
         GetWorldGroup(scene).add(this._model);
       })
       .catch((err) => {
@@ -55,6 +55,7 @@ export default class Island extends ISystem {
         this._seaGull = model.scene;
         this._seaGull.castShadow = true;
         this._seaGull.receiveShadow = true;
+        this._seaGull.scale.set(7, 7, 7);
         GetWorldGroup(scene).attach(this._seaGull);
 
         this._mixer = new AnimationMixer(this._seaGull);

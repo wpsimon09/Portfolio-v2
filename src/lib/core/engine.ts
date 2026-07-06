@@ -15,6 +15,7 @@ import InputSystem from "./input-system";
 import Island from "$lib/world/island";
 import TitleScreenText from "$lib/world/title-screen-text";
 import Birds from "$lib/world/birds";
+import Terrain from "$lib/world/terrain";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -86,14 +87,14 @@ export default class Engine {
     this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
-    this._subsystems.push(new Scroll(100, this._eventBus));
+    this._subsystems.push(new Scroll(1000, this._eventBus));
     this._subsystems.push(
       new Ocean(this._eventBus, atmosphere.GetSunDirection()),
     );
     this._subsystems.push(new TitleScreenText(this._eventBus));
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
-
+    this._subsystems.push(new Terrain(this._eventBus));
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {

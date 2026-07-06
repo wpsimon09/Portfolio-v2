@@ -25,8 +25,8 @@ import {
 import { elasticIn } from "svelte/easing";
 import { render } from "svelte/server";
 import * as THREE from "three";
-import { Lensflare } from "three/examples/jsm/Addons.js";
 import { SkyMesh } from "three/examples/jsm/objects/SkyMesh.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
 export default class AtmosphereSystem extends ISystem {
   //===============================

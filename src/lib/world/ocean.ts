@@ -26,7 +26,7 @@ export default class Ocean extends ISystem {
           texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
         },
       ),
-      sunDirection: this._sunDiretion,
+      sunDirection: this._sunDiretion.negate(),
       sunColor: 0xffffff,
       distortionScale: 3.7,
       waterColor: 0x103040,
