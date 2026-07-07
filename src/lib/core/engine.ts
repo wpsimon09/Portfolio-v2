@@ -7,7 +7,13 @@ import CameraSystem from "./camera-system";
 import { Atmosphere } from "@takram/three-atmosphere/r3f";
 import AtmosphereSystem from "$lib/world/atmosphere";
 import { FlyControls } from "three/addons/controls/FlyControls.js";
-import { EffectComposer, RenderPass } from "postprocessing";
+import {
+  EffectComposer,
+  EffectPass,
+  RenderPass,
+  ToneMappingEffect,
+  ToneMappingMode,
+} from "postprocessing";
 import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import Ocean from "$lib/world/ocean";
@@ -16,6 +22,7 @@ import Island from "$lib/world/island";
 import TitleScreenText from "$lib/world/title-screen-text";
 import Birds from "$lib/world/birds";
 import Terrain from "$lib/world/terrain";
+import { LensFlareEffect } from "@takram/three-geospatial-effects";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -27,6 +34,8 @@ export default class Engine {
   private _controls!: FlyControls;
   private _effectComposer!: EffectComposer;
   private _timer!: THREE.Timer;
+
+  private _skyRenderTarget!: THREE.RenderTarget3D;
 
   public constructor(canvas: HTMLCanvasElement) {
     this._canvas = canvas;
@@ -84,6 +93,7 @@ export default class Engine {
       this._camera,
       this._eventBus,
     );
+
     this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
@@ -95,11 +105,58 @@ export default class Engine {
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
     this._subsystems.push(new Terrain(this._eventBus));
+
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);
     });
+
+    const skyRenderTarget = new THREE.WebGLRenderTarget(
+      window.innerWidth,
+      window.innerHeight,
+      {
+        depthBuffer: false,
+        stencilBuffer: false,
+      },
+    );
+
+    const skyCopyMaterial = new THREE.MeshBasicMaterial({
+      map: skyRenderTarget.texture,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false,
+    });
+
+    // renders the atmosphere qua;
+    const skyPass = new RenderPass(
+      atmosphere.GetAtmosphereScene(),
+      atmosphere.GetAtmosphereCamera(),
+    );
+
+    this._effectComposer.addPass(skyPass);
+
+    // renders the scene geometry
+    const geometryPass = new RenderPass(this._scene, this._camera);
+    geometryPass.clear = false;
+    this._effectComposer.addPass(geometryPass);
+
+    // aerial perspective
+    const aerialPerspective = new EffectPass(
+      this._camera,
+      atmosphere.GetAerialPerspective(),
+    );
+
+    this._effectComposer.addPass(aerialPerspective);
+
+    // post processing
+    this._effectComposer.addPass(
+      new EffectPass(
+        this._camera,
+        new LensFlareEffect(),
+        new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
+      ),
+    );
 
     this._renderer.setAnimationLoop(this.Render);
   }
@@ -113,8 +170,8 @@ export default class Engine {
     });
 
     this._effectComposer.render();
-    this._renderer.clearDepth();
-    this._renderer.render(this._scene, this._camera);
+    //this._renderer.clearDepth();
+    //this._renderer.render(this._scene, this._camera);
     // render all the post processing
     // this._controls.update(dt);
   };

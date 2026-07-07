@@ -14,7 +14,10 @@ import {
   Geodetic,
   radians,
 } from "@takram/three-geospatial";
-import { LensFlareEffect } from "@takram/three-geospatial-effects";
+import {
+  GeometryPass,
+  LensFlareEffect,
+} from "@takram/three-geospatial-effects";
 import {
   EffectComposer,
   EffectPass,
@@ -39,12 +42,7 @@ export default class AtmosphereSystem extends ISystem {
   private _aerialPerspective: AerialPerspectiveEffect;
 
   private _sunDirection: THREE.Vector3;
-  private _moonDirection: THREE.Vector3;
-  private _composer: EffectComposer;
   private _starsMaterial!: StarsMaterial;
-  private _atmosphereCamera!: THREE.PerspectiveCamera;
-  private _localWoeldGroup!: THREE.Group;
-  private _sunMoveSpeed = 200;
   private _atmosScene: THREE.Scene;
   //===============================
   // Others
@@ -63,7 +61,6 @@ export default class AtmosphereSystem extends ISystem {
     eventBus: EventBus,
   ) {
     super(eventBus);
-    this._composer = composer;
     const geodetic = new Geodetic(0, radians(67), 1000);
     const position = geodetic.toECEF();
     const up = Ellipsoid.WGS84.getSurfaceNormal(position);
@@ -71,7 +68,6 @@ export default class AtmosphereSystem extends ISystem {
     //========================================
     // Atmosphere data set up
     this._sunDirection = new THREE.Vector3();
-    this._moonDirection = new THREE.Vector3();
     // const up = Ellipsoid.WGS84.getSurfaceNormal(position);
     this._camera = camera.clone();
     this._camera.position.copy(position);
@@ -132,19 +128,12 @@ export default class AtmosphereSystem extends ISystem {
     scene.add(this._sunLight);
     scene.add(this._sunLight.target);
 
-    this._composer.addPass(new RenderPass(this._atmosScene, this._camera));
+    //this._composer.addPass(new RenderPass(scene, this._camera));
 
-    this._composer.addPass(
-      new EffectPass(this._camera, this._aerialPerspective),
-    );
-
-    this._composer.addPass(
-      new EffectPass(
-        this._camera,
-        new LensFlareEffect(),
-        new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
-      ),
-    );
+    /*
+  
+      */
+    //);
 
     this._generator.update().catch((error: unknown) => {
       console.error(error);
@@ -211,5 +200,17 @@ export default class AtmosphereSystem extends ISystem {
 
   private MoveSunDown() {
     this._sunYawOffset += this._sunMoveStep;
+  }
+
+  public GetAerialPerspective(): AerialPerspectiveEffect {
+    return this._aerialPerspective;
+  }
+
+  public GetAtmosphereScene(): THREE.Scene {
+    return this._atmosScene;
+  }
+
+  public GetAtmosphereCamera(): THREE.Camera {
+    return this._camera;
   }
 }
