@@ -112,22 +112,6 @@ export default class Engine {
       system.AddToScene(this._scene);
     });
 
-    const skyRenderTarget = new THREE.WebGLRenderTarget(
-      window.innerWidth,
-      window.innerHeight,
-      {
-        depthBuffer: false,
-        stencilBuffer: false,
-      },
-    );
-
-    const skyCopyMaterial = new THREE.MeshBasicMaterial({
-      map: skyRenderTarget.texture,
-      depthWrite: false,
-      depthTest: false,
-      toneMapped: false,
-    });
-
     // renders the atmosphere qua;
     const skyPass = new RenderPass(
       atmosphere.GetAtmosphereScene(),

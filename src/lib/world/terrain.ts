@@ -9,23 +9,24 @@ export default class Terrain extends ISystem {
     super(eventBus);
   }
   AddToScene(scene: Scene): void {
-    const geometry = new THREE.PlaneGeometry(1000, 1000, 256, 256);
+    const geometry = new THREE.PlaneGeometry(10000, 10000, 256, 256);
 
     const heightMap = new THREE.TextureLoader().load(
-      "textures/height-map-test.png",
+      "textures/height-map-test-2.jpg",
       function (texture) {
         texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
       },
     );
 
-    const groundMaterial = new THREE.MeshLambertMaterial({
+    const groundMaterial = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       displacementMap: heightMap,
+      displacementScale: 250,
     });
 
     this._terrain = new THREE.Mesh(geometry, groundMaterial);
     this._terrain.rotation.x = -Math.PI / 2;
-    this._terrain.position.y = -100;
+    this._terrain.position.y = -350;
 
     GetWorldGroup(scene).add(this._terrain);
   }
