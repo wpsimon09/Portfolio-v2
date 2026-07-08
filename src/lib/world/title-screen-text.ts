@@ -1,20 +1,7 @@
 import type EventBus from "$lib/core/events-bus";
 import ISystem from "$lib/core/system";
-import {
-  CreateTextMesh,
-  GetWorldGroup,
-  GetWorldXAtScreenLeft,
-} from "$lib/utils";
-import {
-  MathUtils,
-  Mesh,
-  MeshBasicMaterial,
-  MeshPhysicalMaterial,
-  PerspectiveCamera,
-  type Scene,
-} from "three";
-import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
-import { FontLoader } from "three/addons/loaders/FontLoader.js";
+import { CreateTextMesh, GetWorldXAtScreenLeft } from "$lib/utils";
+import { MathUtils, Mesh, PerspectiveCamera, type Scene } from "three";
 
 export default class TitleScreenText extends ISystem {
   private _titleText!: Mesh;
@@ -23,61 +10,54 @@ export default class TitleScreenText extends ISystem {
   private _camera: PerspectiveCamera;
 
   private _textPositionZ = -150;
+
   constructor(eventBus: EventBus, camera: PerspectiveCamera) {
     super(eventBus);
     this._camera = camera;
   }
 
-  AddToScene(scene: Scene): void {
-    CreateTextMesh("Hi, and welcome ", 18)
-      .then((mesh) => {
-        this._titleText = mesh;
+  async Load(): Promise<void> {
+    const [titleText, name, description] = await Promise.all([
+      CreateTextMesh("Hi, and welcome ", 18),
+      CreateTextMesh("I am Simon ", 25),
+      CreateTextMesh("And this is my portfolio", 12),
+    ]);
 
-        this._titleText.rotation.y = MathUtils.degToRad(40);
-        this._titleText.position.x = GetWorldXAtScreenLeft(this._camera, -150);
-        this._titleText.position.z = this._textPositionZ;
-        this._titleText.position.y = 60;
+    this._titleText = titleText;
+    this._name = name;
+    this._description = description;
 
-        GetWorldGroup(scene).add(this._titleText);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-
-    CreateTextMesh("I am Simon ", 25)
-      .then((mesh) => {
-        this._name = mesh;
-
-        this._name.rotation.y = MathUtils.degToRad(40);
-        this._name.position.x = GetWorldXAtScreenLeft(this._camera, -150);
-        this._name.position.z = this._textPositionZ;
-        this._name.position.y = 30;
-
-        GetWorldGroup(scene).add(this._name);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-
-    CreateTextMesh("And this is my portfolio", 12)
-      .then((mesh) => {
-        this._description = mesh;
-        this._description.rotation.y = MathUtils.degToRad(40);
-        this._description.position.x = GetWorldXAtScreenLeft(
-          this._camera,
-          -150,
-        );
-        this._description.position.z = this._textPositionZ;
-        this._description.position.y = 5;
-
-        GetWorldGroup(scene).add(this._description);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    this.SetupText(this._titleText, 60);
+    this.SetupText(this._name, 30);
+    this.SetupText(this._description, 5);
   }
 
-  Update(dt: DOMHighResTimeStamp): void {}
+  AddToScene(scene: Scene): void {
+    scene.add(this._titleText);
+    scene.add(this._name);
+    scene.add(this._description);
+  }
+
+  Update(dt: DOMHighResTimeStamp): void {
+    this.UpdateTextPosition();
+  }
 
   Render(): void {}
+
+  private SetupText(mesh: Mesh, y: number): void {
+    mesh.rotation.y = MathUtils.degToRad(40);
+    mesh.position.z = this._textPositionZ;
+    mesh.position.y = y;
+    mesh.position.x = GetWorldXAtScreenLeft(this._camera, this._textPositionZ);
+  }
+
+  private UpdateTextPosition(): void {
+    if (!this._titleText || !this._name || !this._description) return;
+
+    const x = GetWorldXAtScreenLeft(this._camera, this._textPositionZ);
+
+    this._titleText.position.x = x;
+    this._name.position.x = x;
+    this._description.position.x = x;
+  }
 }

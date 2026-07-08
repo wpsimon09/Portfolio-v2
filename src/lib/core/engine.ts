@@ -51,6 +51,7 @@ export default class Engine {
       canvas: this._canvas,
       antialias: true,
     });
+
     this._renderer.toneMapping = THREE.NoToneMapping;
     this._renderer.toneMappingExposure = 10;
     this._renderer.shadowMap.enabled = true;
@@ -85,17 +86,19 @@ export default class Engine {
     window.addEventListener("resize", this.Resize);
   }
 
-  public Start(): void {
-    //==================================
-    // Init all subsystems
-    const atmosphere = new AtmosphereSystem( //! atmosphere system needs to allways be in the group as it is moving camera to be correct
+  public async Start(): Promise<void> {
+    const atmosphere = new AtmosphereSystem(
       this._renderer,
       this._effectComposer,
       this._camera,
       this._eventBus,
     );
 
-    this._subsystems.push(atmosphere);
+    const ambient = new THREE.AmbientLight();
+    this._scene.add(ambient);
+
+    const terrain = new Terrain(this._eventBus);
+
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(new Scroll(1000, this._eventBus));
@@ -105,10 +108,27 @@ export default class Engine {
     this._subsystems.push(new TitleScreenText(this._eventBus, this._camera));
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
-    //this._subsystems.push(new Terrain(this._eventBus));
-    this._subsystems.push(new Projects(this._eventBus, this._camera));
+    this._subsystems.push(terrain);
+
+    await terrain.Load();
+
+    this._subsystems.push(
+      new Projects(this._eventBus, this._camera, terrain.GetTerrainMesh()),
+    );
+
+    await Promise.all(
+      this._subsystems
+        .filter((system) => system !== terrain)
+        .map((system) => system.Load()),
+    );
+
+    this._subsystems.forEach((system) => {
+      system.AddToScene(this._scene);
+    });
+
     //=================================
     // Populate scene with data
+
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);
     });

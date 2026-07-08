@@ -8,18 +8,12 @@ import {
   DRACOLoader,
 } from "three/examples/jsm/loaders/DRACOLoader.js";
 
-export function GetWorldGroup(scene: Scene): Group {
-  const world = scene.getObjectByName("world");
-
-  if (!(world instanceof Group)) {
-    throw new Error("World group not found.");
-  }
-
-  return world as Group;
+export function GetWorldGroup(scene: Scene): Scene {
+  return scene;
 }
 
 export const TERRAIN_HEIGHT = -80;
-export const PROJECTS_SECTION_DEPTH = -200;
+export const PROJECTS_SECTION_DEPTH = -480;
 
 export async function LoadModel(path: string): Promise<GLTF> {
   const dracoLoader = new DRACOLoader();
@@ -78,4 +72,25 @@ export function GetWorldXAtScreenLeft(
   const paddingWorld = (paddingPx / window.innerWidth) * visibleWidth;
 
   return camera.position.x - visibleWidth / 2 + paddingWorld;
+}
+
+const raycaster = new THREE.Raycaster();
+
+/**
+ * Places the object on the terrain
+ */
+export function PlaceOnTerrain(
+  object: THREE.Object3D,
+  terrain: THREE.Mesh, // plane of the terrian
+  x: number,
+  z: number,
+  yOffset = 0,
+) {
+  raycaster.set(new THREE.Vector3(x, 10000, z), new THREE.Vector3(0, -1, 0));
+
+  const hits = raycaster.intersectObject(terrain, true);
+
+  if (hits.length > 0) {
+    object.position.set(x, hits[0].point.y + yOffset, z);
+  }
 }

@@ -14,7 +14,7 @@ export default class TestCube extends ISystem {
   }
 
   AddToScene(scene: THREE.Scene): void {
-    GetWorldGroup(scene).add(this._cube);
+    scene.add(this._cube);
   }
 
   Update(dt: DOMHighResTimeStamp): void {

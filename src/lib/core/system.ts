@@ -8,6 +8,7 @@ export default abstract class ISystem {
   abstract AddToScene(scene: THREE.Scene): void;
   abstract Update(dt: DOMHighResTimeStamp): void;
   abstract Render(): void;
+  async Load(): Promise<void> {}
 
   protected _eventBus: EventBus;
 }

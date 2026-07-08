@@ -7,8 +7,8 @@ export default class Portfolio {
     this._engine = new Engine(this._canvas);
   }
 
-  public Run(): void {
-    this._engine.Start();
+  public async Run(): Promise<void> {
+    await this._engine.Start();
   }
 
   private _engine: Engine;
