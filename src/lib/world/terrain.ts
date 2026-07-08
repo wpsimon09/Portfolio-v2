@@ -4,6 +4,7 @@ import { TERRAIN_HEIGHT } from "$lib/utils";
 import type { Scene } from "three";
 import * as THREE from "three";
 import { degToRad } from "three/src/math/MathUtils.js";
+import { roughness } from "three/tsl";
 
 export default class Terrain extends ISystem {
   private _terrain!: THREE.Mesh;
@@ -17,22 +18,44 @@ export default class Terrain extends ISystem {
       "/textures/height-map-test-2.jpg",
     );
 
+    const ao = await new THREE.TextureLoader().loadAsync(
+      "/textures/terrain-texture/ao.png",
+    );
+    const diff = await new THREE.TextureLoader().loadAsync(
+      "/textures/terrain-texture/diff.png",
+    );
+    const rough = await new THREE.TextureLoader().loadAsync(
+      "/textures/terrain-texture/rough.png",
+    );
+    const disp = await new THREE.TextureLoader().loadAsync(
+      "/textures/terrain-texture/disp.png",
+    );
+    const normal = await new THREE.TextureLoader().loadAsync(
+      "/textures/terrain-texture/nor.png",
+    );
+
     heightMap.wrapS = THREE.RepeatWrapping;
     heightMap.wrapT = THREE.RepeatWrapping;
 
-    const geometry = new THREE.PlaneGeometry(1000, 2000, 256, 256);
+    const geometry = new THREE.PlaneGeometry(1000, 1000, 256, 256);
 
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       displacementMap: heightMap,
-      displacementScale: 250,
+      bumpMap: disp,
+      normalMap: normal,
+      bumpScale: 2.0,
+      map: diff,
+      aoMap: ao,
+      roughnessMap: rough,
+      displacementScale: 120,
     });
 
     this._terrain = new THREE.Mesh(geometry, material);
     this._terrain.rotation.x = -Math.PI / 2;
-    this._terrain.rotation.y = degToRad(-20);
     this._terrain.position.z = -190;
-    this._terrain.position.y = -100;
+    this._terrain.position.y = -60;
+    this._terrain.rotation.y = degToRad(20);
 
     this._terrain.receiveShadow = true;
     this._terrain.castShadow = true;
