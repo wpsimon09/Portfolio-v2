@@ -30,6 +30,7 @@ import { render } from "svelte/server";
 import * as THREE from "three";
 import { SkyMesh } from "three/examples/jsm/objects/SkyMesh.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { degToRad } from "three/src/math/MathUtils.js";
 
 export default class AtmosphereSystem extends ISystem {
   //===============================
@@ -44,16 +45,23 @@ export default class AtmosphereSystem extends ISystem {
   private _sunDirection: THREE.Vector3;
   private _starsMaterial!: StarsMaterial;
   private _atmosScene: THREE.Scene;
+  private _position!: THREE.Vector3;
   //===============================
   // Others
   private _generator: PrecomputedTexturesGenerator;
-  private _sunYawOffset = THREE.MathUtils.degToRad(-20);
-  private _sunPitchOffset = THREE.MathUtils.degToRad(-40);
-  private _sunTargetDirection = new THREE.Vector3();
-  private _sunMoveStep = THREE.MathUtils.degToRad(5);
 
   private _elapsed = 0;
-  private _dt = 0;
+
+  private _sunAzimuth = 0; // left/right angle
+  private _sunElevation = degToRad(30); // up/down angle
+  private _sunMoveStep = degToRad(5);
+
+  private _east = new THREE.Vector3();
+  private _north = new THREE.Vector3();
+  private _up = new THREE.Vector3();
+
+  private _targetSunDirection = new THREE.Vector3();
+
   constructor(
     renderer: THREE.WebGLRenderer,
     composer: EffectComposer,
@@ -61,50 +69,38 @@ export default class AtmosphereSystem extends ISystem {
     eventBus: EventBus,
   ) {
     super(eventBus);
-    const geodetic = new Geodetic(0, radians(67), 1000);
-    const position = geodetic.toECEF();
-    const up = Ellipsoid.WGS84.getSurfaceNormal(position);
-    this._atmosScene = new THREE.Scene();
+
+    //==========================================================================================
+    // calculates the position of the camera for the atmosphere based on the glossarial location
+    this.CalculateGeodeticPositionsAndBasis();
+
     //========================================
     // Atmosphere data set up
-    this._sunDirection = new THREE.Vector3();
-    // const up = Ellipsoid.WGS84.getSurfaceNormal(position);
-    this._camera = camera.clone();
-    this._camera.position.copy(position);
-    this._camera.up.copy(up);
-    this._camera.lookAt(position.clone().add(new THREE.Vector3(1, 0, 0)));
-
+    this._atmosScene = new THREE.Scene();
+    this._sunLight = new SunDirectionalLight({ distance: 2000 });
+    this._sunDirection = new THREE.Vector3(0.0, 0.0, 0.0);
     this._skyMaterial = new SkyMaterial();
     this._skyLight = new SkyLightProbe();
-    this._skyLight.position.copy(position);
-
+    this._generator = new PrecomputedTexturesGenerator(renderer);
     this._skyMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
       this._skyMaterial,
     );
-    this._skyMesh.frustumCulled = false;
+    this._skyMesh.layers.set(1);
 
-    this._sunLight = new SunDirectionalLight({ distance: 2000 });
-    this._sunLight.castShadow = true;
-    this._sunLight.shadow.camera.top = 300;
-    this._sunLight.shadow.camera.bottom = -300;
-    this._sunLight.shadow.camera.left = -300;
-    this._sunLight.shadow.camera.right = 300;
-    this._sunLight.shadow.camera.near = 0;
-    this._sunLight.shadow.camera.far = 600;
-    this._sunLight.shadow.mapSize.width = 2048;
-    this._sunLight.shadow.mapSize.height = 2048;
-    this._sunLight.shadow.normalBias = 1;
+    this._camera = camera.clone();
+    this._camera.position.copy(this._position);
+    this._camera.up.copy(this._up);
+    this._camera.layers.set(1);
+    this._camera.lookAt(this._position.clone().add(this._north));
 
-    this._sunLight.target.position.copy(position);
     this._aerialPerspective = new AerialPerspectiveEffect(this._camera);
 
-    this._starsMaterial = new StarsMaterial();
-    this._starsMaterial.intensity = 10;
+    this._skyLight.position.copy(this._position);
 
-    //========================================
-    // Generate the precomputed textures
-    this._generator = new PrecomputedTexturesGenerator(renderer);
+    this._skyMesh.frustumCulled = false;
+
+    this._sunLight.target.position.copy(this._position);
 
     //=========================================
     // Register events
@@ -123,52 +119,33 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   AddToScene(scene: THREE.Scene): void {
-    this._atmosScene.add(this._skyMesh);
     scene.add(this._skyLight);
     scene.add(this._sunLight);
     scene.add(this._sunLight.target);
 
-    //this._composer.addPass(new RenderPass(scene, this._camera));
+    scene.add(this._skyMesh);
+  }
 
-    /*
-  
-      */
-    //);
-
-    this._generator.update().catch((error: unknown) => {
-      console.error(error);
-    });
+  async Load(): Promise<void> {
+    await this._generator.update();
 
     const { textures } = this._generator;
     Object.assign(this._skyMaterial, textures);
-    this._sunLight.transmittanceTexture = textures.transmittanceTexture; // eslint-disable-line require-atomic-updates
+    this._sunLight.transmittanceTexture = textures.transmittanceTexture;
     this._skyLight.irradianceTexture = textures.irradianceTexture;
     Object.assign(this._aerialPerspective, textures);
-
-    const group = new THREE.Group();
-    group.name = "world";
-    scene.add(group);
   }
 
   Update(dt: DOMHighResTimeStamp): void {
-    this._dt = dt;
     this._elapsed += dt;
 
-    const forward = this._camera.getWorldDirection(new THREE.Vector3());
+    this.UpdateSunDirection();
 
-    const azimuth = Math.atan2(forward.x, forward.z) + this._sunYawOffset;
-    const elevation = this._sunPitchOffset;
+    const speed = 5.0; // larger = faster
+    const alpha = 1 - Math.exp(-speed * dt); // dt in seconds
 
-    this._sunTargetDirection
-      .set(
-        Math.cos(elevation) * Math.sin(azimuth),
-        Math.sin(elevation),
-        Math.cos(elevation) * Math.cos(azimuth),
-      )
-      .normalize();
+    this._sunDirection.lerp(this._targetSunDirection, alpha).normalize();
 
-    // Smooth movement
-    this._sunDirection.lerp(this._sunTargetDirection, 1 - Math.exp(-dt * 8));
     this._sunDirection.normalize();
     this._skyMaterial.sunDirection.copy(this._sunDirection);
     this._sunLight.sunDirection.copy(this._sunDirection);
@@ -187,19 +164,19 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   private MoveSunLeft() {
-    this._sunPitchOffset += this._sunMoveStep;
+    this._sunAzimuth -= this._sunMoveStep;
   }
 
   private MoveSunRight() {
-    this._sunPitchOffset -= this._sunMoveStep;
+    this._sunAzimuth += this._sunMoveStep;
   }
 
   private MoveSunUp() {
-    this._sunYawOffset -= this._sunMoveStep;
+    this._sunElevation += this._sunMoveStep;
   }
 
   private MoveSunDown() {
-    this._sunYawOffset += this._sunMoveStep;
+    this._sunElevation -= this._sunMoveStep;
   }
 
   public GetAerialPerspective(): AerialPerspectiveEffect {
@@ -212,5 +189,24 @@ export default class AtmosphereSystem extends ISystem {
 
   public GetAtmosphereCamera(): THREE.Camera {
     return this._camera;
+  }
+
+  private UpdateSunDirection(): void {
+    const cosElevation = Math.cos(this._sunElevation);
+
+    this._targetSunDirection
+      .copy(this._east)
+      .multiplyScalar(cosElevation * Math.sin(this._sunAzimuth))
+      .addScaledVector(this._north, cosElevation * Math.cos(this._sunAzimuth))
+      .addScaledVector(this._up, Math.sin(this._sunElevation))
+      .normalize();
+  }
+
+  private CalculateGeodeticPositionsAndBasis() {
+    const geodetic = new Geodetic(0, radians(67), 1000);
+    this._position = geodetic.toECEF();
+    this._up = Ellipsoid.WGS84.getSurfaceNormal(this._position).normalize();
+    this._east.crossVectors(new THREE.Vector3(0, 0, -1), this._up).normalize();
+    this._north.crossVectors(this._up, this._east).normalize();
   }
 }

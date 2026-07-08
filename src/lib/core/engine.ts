@@ -75,12 +75,13 @@ export default class Engine {
       100000,
     );
 
+    this._camera.layers.set(0);
     this._controls = new FlyControls(this._camera, this._canvas);
     this._controls.movementSpeed = 0.0;
 
     // Looking
     this._controls.rollSpeed = Math.PI / 8; // Smooth sensitivity
-    this._controls.dragToLook = true; // Only look while holding the mouse button
+    this._controls.dragToLook = false; // Only look while holding the mouse button
     this._controls.autoForward = false;
 
     window.addEventListener("resize", this.Resize);
@@ -94,11 +95,7 @@ export default class Engine {
       this._eventBus,
     );
 
-    const ambient = new THREE.AmbientLight();
-    this._scene.add(ambient);
-
-    const terrain = new Terrain(this._eventBus);
-
+    this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(new Scroll(1000, this._eventBus));
@@ -108,19 +105,9 @@ export default class Engine {
     this._subsystems.push(new TitleScreenText(this._eventBus, this._camera));
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
-    this._subsystems.push(terrain);
+    this._subsystems.push(new Terrain(this._eventBus));
 
-    await terrain.Load();
-
-    this._subsystems.push(
-      new Projects(this._eventBus, this._camera, terrain.GetTerrainMesh()),
-    );
-
-    await Promise.all(
-      this._subsystems
-        .filter((system) => system !== terrain)
-        .map((system) => system.Load()),
-    );
+    await Promise.all(this._subsystems.map((system) => system.Load()));
 
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);
@@ -133,18 +120,19 @@ export default class Engine {
       system.AddToScene(this._scene);
     });
 
-    // renders the atmosphere qua;
+    // renders the scene geometry (layer 0)
+    const geometryPass = new RenderPass(this._scene, this._camera);
+    geometryPass.clear = true;
+    this._effectComposer.addPass(geometryPass);
+
+    // renders the atmosphere (layer 1)
     const skyPass = new RenderPass(
-      atmosphere.GetAtmosphereScene(),
+      this._scene,
       atmosphere.GetAtmosphereCamera(),
     );
+    skyPass.clear = false;
 
     this._effectComposer.addPass(skyPass);
-
-    // renders the scene geometry
-    const geometryPass = new RenderPass(this._scene, this._camera);
-    geometryPass.clear = false;
-    this._effectComposer.addPass(geometryPass);
 
     // aerial perspective
     const aerialPerspective = new EffectPass(
@@ -178,7 +166,7 @@ export default class Engine {
     //this._renderer.clearDepth();
     //this._renderer.render(this._scene, this._camera);
     // render all the post processing
-    // this._controls.update(dt);
+    this._controls.update(dt);
   };
 
   private Resize = (): void => {
