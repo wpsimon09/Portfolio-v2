@@ -9,7 +9,7 @@ export default class TitleScreenText extends ISystem {
   private _description!: Mesh;
   private _camera: PerspectiveCamera;
 
-  private _textPositionZ = -150;
+  private _textPositionZ = -120;
 
   constructor(eventBus: EventBus, camera: PerspectiveCamera) {
     super(eventBus);
@@ -45,7 +45,7 @@ export default class TitleScreenText extends ISystem {
   Render(): void {}
 
   private SetupText(mesh: Mesh, y: number): void {
-    mesh.rotation.y = MathUtils.degToRad(40);
+    mesh.rotation.y = MathUtils.degToRad(20);
     mesh.position.z = this._textPositionZ;
     mesh.position.y = y;
     mesh.position.x = GetWorldXAtScreenLeft(this._camera, this._textPositionZ);

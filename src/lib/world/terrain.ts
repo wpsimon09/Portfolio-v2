@@ -3,6 +3,7 @@ import ISystem from "$lib/core/system";
 import { TERRAIN_HEIGHT } from "$lib/utils";
 import type { Scene } from "three";
 import * as THREE from "three";
+import { degToRad } from "three/src/math/MathUtils.js";
 
 export default class Terrain extends ISystem {
   private _terrain!: THREE.Mesh;
@@ -13,13 +14,13 @@ export default class Terrain extends ISystem {
 
   async Load(): Promise<void> {
     const heightMap = await new THREE.TextureLoader().loadAsync(
-      "/textures/height-map-test.png",
+      "/textures/height-map-test-2.jpg",
     );
 
     heightMap.wrapS = THREE.RepeatWrapping;
     heightMap.wrapT = THREE.RepeatWrapping;
 
-    const geometry = new THREE.PlaneGeometry(10000, 10000, 256, 256);
+    const geometry = new THREE.PlaneGeometry(1000, 2000, 256, 256);
 
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
@@ -29,7 +30,9 @@ export default class Terrain extends ISystem {
 
     this._terrain = new THREE.Mesh(geometry, material);
     this._terrain.rotation.x = -Math.PI / 2;
-    this._terrain.position.y = TERRAIN_HEIGHT - 200;
+    this._terrain.rotation.y = degToRad(-20);
+    this._terrain.position.z = -190;
+    this._terrain.position.y = -100;
 
     this._terrain.receiveShadow = true;
     this._terrain.castShadow = true;
