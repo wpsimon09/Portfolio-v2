@@ -1,6 +1,6 @@
 import type EventBus from "$lib/core/events-bus";
 import ISystem from "$lib/core/system";
-import { GetWorldGroup } from "$lib/utils";
+import { GetWorldGroup, TERRAIN_HEIGHT } from "$lib/utils";
 import type { Scene } from "three";
 import * as THREE from "three";
 export default class Terrain extends ISystem {
@@ -12,7 +12,7 @@ export default class Terrain extends ISystem {
     const geometry = new THREE.PlaneGeometry(10000, 10000, 256, 256);
 
     const heightMap = new THREE.TextureLoader().load(
-      "textures/height-map-test-2.jpg",
+      "textures/height-map-test.png",
       function (texture) {
         texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
       },
@@ -26,7 +26,7 @@ export default class Terrain extends ISystem {
 
     this._terrain = new THREE.Mesh(geometry, groundMaterial);
     this._terrain.rotation.x = -Math.PI / 2;
-    this._terrain.position.y = -350;
+    this._terrain.position.y = TERRAIN_HEIGHT;
 
     GetWorldGroup(scene).add(this._terrain);
   }

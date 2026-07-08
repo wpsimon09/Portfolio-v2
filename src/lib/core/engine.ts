@@ -23,6 +23,7 @@ import TitleScreenText from "$lib/world/title-screen-text";
 import Birds from "$lib/world/birds";
 import Terrain from "$lib/world/terrain";
 import { LensFlareEffect } from "@takram/three-geospatial-effects";
+import Projects from "$lib/world/projects";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -101,11 +102,11 @@ export default class Engine {
     this._subsystems.push(
       new Ocean(this._eventBus, atmosphere.GetSunDirection()),
     );
-    this._subsystems.push(new TitleScreenText(this._eventBus));
+    this._subsystems.push(new TitleScreenText(this._eventBus, this._camera));
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
-    this._subsystems.push(new Terrain(this._eventBus));
-
+    //this._subsystems.push(new Terrain(this._eventBus));
+    this._subsystems.push(new Projects(this._eventBus, this._camera));
     //=================================
     // Populate scene with data
     this._subsystems.forEach((system) => {

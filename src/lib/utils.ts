@@ -18,6 +18,9 @@ export function GetWorldGroup(scene: Scene): Group {
   return world as Group;
 }
 
+export const TERRAIN_HEIGHT = -80;
+export const PROJECTS_SECTION_DEPTH = -200;
+
 export async function LoadModel(path: string): Promise<GLTF> {
   const dracoLoader = new DRACOLoader();
   dracoLoader.setDecoderPath(DRACO_GLTF_CONFIG);
@@ -59,4 +62,20 @@ export async function CreateTextMesh(
     console.error(error);
     throw new Error(`Failed to load font: ${fontPath}`);
   }
+}
+
+export function GetWorldXAtScreenLeft(
+  camera: THREE.PerspectiveCamera,
+  z: number,
+  paddingPx = 40,
+) {
+  const distance = Math.abs(camera.position.z - z);
+
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const visibleHeight = 2 * Math.tan(vFov / 2) * distance;
+  const visibleWidth = visibleHeight * camera.aspect;
+
+  const paddingWorld = (paddingPx / window.innerWidth) * visibleWidth;
+
+  return camera.position.x - visibleWidth / 2 + paddingWorld;
 }
