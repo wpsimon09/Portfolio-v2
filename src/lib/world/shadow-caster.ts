@@ -6,13 +6,13 @@ import * as THREE from "three";
 export default class ShadowCaster extends ISystem {
   private _sunDirection: THREE.Vector3;
   private _sun: THREE.DirectionalLight;
-  private _distance = 200;
+  private _distance = 50;
   constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
     super(eventBus);
 
     this._sunDirection = sunDirection.clone().normalize();
 
-    this._sun = new THREE.DirectionalLight(0xffffff, 1);
+    this._sun = new THREE.DirectionalLight(0xffffff, 0);
 
     // Place the light in the direction it shines from
     this._sun.position.copy(
@@ -31,7 +31,7 @@ export default class ShadowCaster extends ISystem {
     this._sun.shadow.camera.top = 100;
     this._sun.shadow.camera.bottom = -100;
     this._sun.shadow.camera.near = 0.5;
-    this._sun.shadow.camera.far = 10000;
+    this._sun.shadow.camera.far = 1000;
 
     this._eventBus.on(
       "sun_changed",
@@ -57,7 +57,7 @@ export default class ShadowCaster extends ISystem {
     this._sunDirection.copy(newDirection).normalize();
 
     this._sun.position.copy(
-      this._sunDirection.clone().multiplyScalar(-this._distance),
+      this._sunDirection.clone().multiplyScalar(this._distance),
     );
 
     this._sun.target.position.set(0, 0, 0);

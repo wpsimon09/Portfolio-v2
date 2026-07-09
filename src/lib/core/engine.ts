@@ -97,7 +97,7 @@ export default class Engine {
     );
 
     const ambientLight = new THREE.AmbientLight(THREE.Color.NAMES.white, 0.02);
-    this._scene.add(ambientLight);
+    //this._scene.add(ambientLight);
     this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
