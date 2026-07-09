@@ -16,7 +16,13 @@ export default class Ocean extends ISystem {
 
   constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
     super(eventBus);
-    this._sunDirection = sunDirection;
+    this._sunDirection = new THREE.Vector3();
+    this._eventBus.on(
+      "sun_changed",
+      ({ newDirection }: { newDirection: THREE.Vector3 }) => {
+        this.UpdateSunDirection(newDirection);
+      },
+    );
   }
 
   async Load(): Promise<void> {
@@ -59,5 +65,9 @@ export default class Ocean extends ISystem {
     this._water.material.uniforms["time"].value += dt;
   }
 
+  UpdateSunDirection(newDirection: THREE.Vector3) {
+    console.log(newDirection);
+    this._sunDirection.copy(newDirection).normalize();
+  }
   Render(): void {}
 }

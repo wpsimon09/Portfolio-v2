@@ -44,6 +44,8 @@ export default class TitleScreenText extends ISystem {
     mesh.position.z = this._textPositionZ;
     mesh.position.y = y;
     mesh.position.x = GetWorldXAtScreenLeft(this._camera, this._textPositionZ);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
   }
 
   private UpdateTextPosition(): void {

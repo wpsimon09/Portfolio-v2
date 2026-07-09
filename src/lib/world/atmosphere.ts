@@ -123,7 +123,6 @@ export default class AtmosphereSystem extends ISystem {
   AddToScene(scene: THREE.Scene): void {
     scene.add(this._skyLight);
     scene.add(this._sunLight);
-    scene.add(this._sunLight.target);
 
     scene.add(this._skyMesh);
   }
