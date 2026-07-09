@@ -24,6 +24,7 @@ import Birds from "$lib/world/birds";
 import Terrain from "$lib/world/terrain";
 import { LensFlareEffect } from "@takram/three-geospatial-effects";
 import Projects from "$lib/world/projects";
+import ShadowCaster from "$lib/world/shadow-caster";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -95,6 +96,8 @@ export default class Engine {
       this._eventBus,
     );
 
+    const ambientLight = new THREE.AmbientLight(THREE.Color.NAMES.white, 0.02);
+    this._scene.add(ambientLight);
     this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
@@ -106,6 +109,9 @@ export default class Engine {
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
     this._subsystems.push(new Terrain(this._eventBus));
+    this._subsystems.push(
+      new ShadowCaster(this._eventBus, atmosphere.GetSunDirection()),
+    );
 
     await Promise.all(this._subsystems.map((system) => system.Load()));
 

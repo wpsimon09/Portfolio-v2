@@ -34,7 +34,7 @@ export default class Ocean extends ISystem {
       textureWidth: 2048,
       textureHeight: 2048,
       waterNormals,
-      sunDirection: this._sunDirection,
+      sunDirection: this._sunDirection.negate(),
       sunColor: 0xffffff,
       distortionScale: 3.7,
       waterColor: 0x103040,

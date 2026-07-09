@@ -1,3 +1,5 @@
+import type { Vector3 } from "three";
+
 type EventMap = {
   depthChanged: {
     progress: number;
@@ -7,6 +9,10 @@ type EventMap = {
   a_pressed: {};
   s_pressed: {};
   d_pressed: {};
+
+  sun_changed: {
+    newDirection: Vector3;
+  };
 };
 
 export default class EventBus {

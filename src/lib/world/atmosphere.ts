@@ -60,6 +60,8 @@ export default class AtmosphereSystem extends ISystem {
   private _north = new THREE.Vector3();
   private _up = new THREE.Vector3();
 
+  private _worldSunDirection = new THREE.Vector3();
+
   private _targetSunDirection = new THREE.Vector3();
 
   constructor(
@@ -152,6 +154,12 @@ export default class AtmosphereSystem extends ISystem {
     this._skyLight.sunDirection.copy(this._sunDirection);
     this._aerialPerspective.sunDirection.copy(this._sunDirection);
 
+    if (!this._targetSunDirection.equals(this._sunDirection)) {
+      this._eventBus.emit("sun_changed", {
+        newDirection: this.ConvertAtmosphereSunToWorldDirection(),
+      });
+    }
+
     this._sunLight.update();
     this._sunLight.update();
     this._skyLight.update();
@@ -208,5 +216,24 @@ export default class AtmosphereSystem extends ISystem {
     this._up = Ellipsoid.WGS84.getSurfaceNormal(this._position).normalize();
     this._east.crossVectors(new THREE.Vector3(0, 0, -1), this._up).normalize();
     this._north.crossVectors(this._up, this._east).normalize();
+  }
+
+  private ConvertAtmosphereSunToWorldDirection(): THREE.Vector3 {
+    // Map geodetic basis to your normal Three.js world basis.
+    // Adjust these mappings if your world uses different axes.
+    const worldEast = new THREE.Vector3(1, 0, 0);
+    const worldUp = new THREE.Vector3(0, 1, 0);
+    const worldNorth = new THREE.Vector3(0, 0, -1);
+
+    const e = this._sunDirection.dot(this._east);
+    const n = this._sunDirection.dot(this._north);
+    const u = this._sunDirection.dot(this._up);
+
+    return this._worldSunDirection
+      .copy(worldEast)
+      .multiplyScalar(e)
+      .addScaledVector(worldNorth, n)
+      .addScaledVector(worldUp, u)
+      .normalize();
   }
 }

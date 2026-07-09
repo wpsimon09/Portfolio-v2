@@ -33,7 +33,7 @@ export async function LoadModel(path: string): Promise<GLTF> {
 export async function CreateTextMesh(
   text: string,
   size: number = 25,
-  depth: number = 5,
+  depth: number = 2,
   color: number = 0xffffff,
   fontPath: string = "fonts/FiraSans-Bold.json",
 ): Promise<THREE.Mesh> {
@@ -49,7 +49,11 @@ export async function CreateTextMesh(
       curveSegments: 16,
     });
 
-    const material = new THREE.MeshPhysicalMaterial({ color });
+    const material = new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: 0.9,
+      metalness: 0.1,
+    });
 
     return new THREE.Mesh(geometry, material);
   } catch (error) {
