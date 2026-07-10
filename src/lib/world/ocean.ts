@@ -8,10 +8,9 @@ import {
   type Scene,
 } from "three";
 import * as THREE from "three";
-import { Water } from "three/examples/jsm/objects/Water.js";
-
+import { Water3 } from "$lib/effects/Water3";
 export default class Ocean extends ISystem {
-  private _water!: Water;
+  private _water!: Water3;
   private _sunDirection: THREE.Vector3;
 
   constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
@@ -36,7 +35,7 @@ export default class Ocean extends ISystem {
 
     const waterGeometry = new PlaneGeometry(10000, 10000);
 
-    this._water = new Water(waterGeometry, {
+    this._water = new Water3(waterGeometry, {
       textureWidth: 2048,
       textureHeight: 2048,
       waterNormals,
@@ -59,14 +58,12 @@ export default class Ocean extends ISystem {
   Update(dt: DOMHighResTimeStamp): void {
     if (!this._water) return;
 
-    this._water.material.uniforms["sunDirection"].value.copy(
-      this._sunDirection,
-    );
-    this._water.material.uniforms["time"].value += dt;
+    let mat = this._water.material as THREE.ShaderMaterial;
+    mat.uniforms["time"].value += dt;
+    // this._water.material.uniforms["time"].value += dt;
   }
 
   UpdateSunDirection(newDirection: THREE.Vector3) {
-    console.log(newDirection);
     this._sunDirection.copy(newDirection).normalize();
   }
   Render(): void {}

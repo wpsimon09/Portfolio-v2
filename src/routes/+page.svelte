@@ -7,14 +7,14 @@
 
      let isLoading = $state(true);
     onMount(() =>{
-        let portfolio = new Portfolio();
+         let portfolio = new Portfolio();
         portfolio.Run().then(  () =>{
+          //portfolio.Stop();
           isLoading = false; 
-          portfolio.Stop();
-         }
-        )
+          }); 
+        });
         
-    })
+
 
 </script>
 <section class="h-screen overflow-y-auto snap-y snap-mandatory">
@@ -41,7 +41,13 @@
     <ProjectsSection />
   </section>
 
-  <section class="relative z-10 min-h-screen snap-start">
-    <Footer />
-  </section>
+     <footer
+      class="min-h-screen snap-start snap-always flex flex-col justify-between"
+    >
+      <div class="flex flex-1 items-center justify-center">
+      </div>
+      
+      
+      <Footer />
+    </footer>
 </section>

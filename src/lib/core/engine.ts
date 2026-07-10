@@ -55,7 +55,7 @@ export default class Engine {
     });
 
     this._renderer.toneMapping = THREE.NoToneMapping;
-    this._renderer.toneMappingExposure = 1;
+    this._renderer.toneMappingExposure = 3.0;
     this._renderer.shadowMap.enabled = true;
     this._renderer.shadowMap.enabled = true;
     this._renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -157,7 +157,7 @@ export default class Engine {
     this._effectComposer.addPass(
       new EffectPass(
         this._camera,
-        new LensFlareEffect({ intensity: 0.2 }),
+        new LensFlareEffect({}),
         new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
       ),
     );

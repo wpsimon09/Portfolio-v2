@@ -28,8 +28,6 @@ export default class Scroll extends ISystem {
     this._progress = Math.min(Math.max(progress, 0), 1);
     this._depth = this._progress * this._maxDepth;
 
-    console.log("Scrolling, current depth", this._depth);
-
     this._eventBus.emit("depthChanged", {
       progress: this._progress,
       depth: this._depth,

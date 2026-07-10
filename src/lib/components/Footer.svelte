@@ -1,3 +1,3 @@
-<footer class="w-full h-40 bg-zinc-800">
-
-</footer>
+ <div class="p-6 text-center text-sm opacity-60">
+        © {new Date().getFullYear()} Simon Potocnak
+</div>

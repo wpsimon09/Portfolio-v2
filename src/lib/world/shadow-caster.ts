@@ -43,17 +43,14 @@ export default class ShadowCaster extends ISystem {
 
   AddToScene(scene: Scene): void {
     const helper = new THREE.CameraHelper(this._sun.shadow.camera);
-    scene.add(helper);
+    //scene.add(helper);
     scene.add(this._sun);
     scene.add(this._sun.target);
   }
-  Update(dt: DOMHighResTimeStamp): void {
-    console.log(this._sunDirection);
-  }
+  Update(dt: DOMHighResTimeStamp): void {}
   Render(): void {}
 
   UpdateSunDirection(newDirection: THREE.Vector3) {
-    console.log(newDirection);
     this._sunDirection.copy(newDirection).normalize();
 
     this._sun.position.copy(
