@@ -11,6 +11,10 @@ export default class Portfolio {
     await this._engine.Start();
   }
 
+  public Stop() {
+    this._engine.Stop();
+  }
+
   private _engine: Engine;
   private _canvas: HTMLCanvasElement;
 }

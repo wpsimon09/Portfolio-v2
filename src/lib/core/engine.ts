@@ -13,6 +13,7 @@ import {
   RenderPass,
   ToneMappingEffect,
   ToneMappingMode,
+  BloomEffect,
 } from "postprocessing";
 import { FirstPersonControls } from "three/addons/controls/FirstPersonControls.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -54,7 +55,7 @@ export default class Engine {
     });
 
     this._renderer.toneMapping = THREE.NoToneMapping;
-    this._renderer.toneMappingExposure = 10;
+    this._renderer.toneMappingExposure = 1;
     this._renderer.shadowMap.enabled = true;
     this._renderer.shadowMap.enabled = true;
     this._renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -86,6 +87,10 @@ export default class Engine {
     this._controls.autoForward = false;
 
     window.addEventListener("resize", this.Resize);
+  }
+
+  public Stop(): void {
+    this._renderer.setAnimationLoop(() => {});
   }
 
   public async Start(): Promise<void> {
@@ -152,10 +157,26 @@ export default class Engine {
     this._effectComposer.addPass(
       new EffectPass(
         this._camera,
-        new LensFlareEffect(),
+        new LensFlareEffect({ intensity: 0.2 }),
         new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
       ),
     );
+
+    const resolution = new THREE.Vector2(window.innerWidth, window.innerHeight);
+    const bloomPass = new EffectPass(
+      this._camera,
+      new BloomEffect({
+        luminanceThreshold: 0.5,
+        luminanceSmoothing: 0.02,
+
+        resolutionX: resolution.x * 0.5,
+        resolutionY: resolution.y * 0.5,
+
+        intensity: 3,
+        mipmapBlur: false,
+      }),
+    );
+    this._effectComposer.addPass(bloomPass);
 
     this._renderer.setAnimationLoop(this.Render);
   }
