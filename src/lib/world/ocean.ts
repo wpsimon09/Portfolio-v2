@@ -9,9 +9,12 @@ import {
 } from "three";
 import * as THREE from "three";
 import { Water3 } from "$lib/effects/Water3";
+
 export default class Ocean extends ISystem {
   private _water!: Water3;
   private _sunDirection: THREE.Vector3;
+  private _waterNormal!: THREE.Texture;
+  private _transmittance!: THREE.Texture | null;
 
   constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
     super(eventBus);
@@ -25,20 +28,22 @@ export default class Ocean extends ISystem {
   }
 
   async Load(): Promise<void> {
-    const waterNormals = await new TextureLoader().loadAsync(
+    this._waterNormal = await new TextureLoader().loadAsync(
       "/textures/Water_2_M_Normal.jpg",
     );
 
-    waterNormals.flipY = true;
-    waterNormals.wrapS = RepeatWrapping;
-    waterNormals.wrapT = RepeatWrapping;
+    this._waterNormal.flipY = true;
+    this._waterNormal.wrapS = RepeatWrapping;
+    this._waterNormal.wrapT = RepeatWrapping;
+  }
 
+  AddToScene(scene: Scene): void {
     const waterGeometry = new PlaneGeometry(10000, 10000);
 
     this._water = new Water3(waterGeometry, {
       textureWidth: 2048,
       textureHeight: 2048,
-      waterNormals,
+      transmittance: this._transmittance,
       sunDirection: this._sunDirection.negate(),
       sunColor: 0xffffff,
       distortionScale: 3.7,
@@ -49,9 +54,7 @@ export default class Ocean extends ISystem {
 
     this._water.rotation.x = -Math.PI / 2;
     this._water.position.y = -2;
-  }
 
-  AddToScene(scene: Scene): void {
     scene.add(this._water);
   }
 
@@ -66,5 +69,10 @@ export default class Ocean extends ISystem {
   UpdateSunDirection(newDirection: THREE.Vector3) {
     this._sunDirection.copy(newDirection).normalize();
   }
+
   Render(): void {}
+
+  SetTransmitance(transmittance: THREE.Texture | null) {
+    this._transmittance = transmittance;
+  }
 }

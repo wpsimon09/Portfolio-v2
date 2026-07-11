@@ -236,4 +236,8 @@ export default class AtmosphereSystem extends ISystem {
       .addScaledVector(worldUp, u)
       .normalize();
   }
+
+  public GetTranmittanceTexture(): THREE.Texture | null {
+    return this._sunLight.transmittanceTexture;
+  }
 }

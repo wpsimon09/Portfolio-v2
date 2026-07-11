@@ -107,9 +107,9 @@ export default class Engine {
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
     this._subsystems.push(new Scroll(1000, this._eventBus));
-    this._subsystems.push(
-      new Ocean(this._eventBus, atmosphere.GetSunDirection()),
-    );
+
+    const ocean = new Ocean(this._eventBus, atmosphere.GetSunDirection());
+    this._subsystems.push(ocean);
     this._subsystems.push(new TitleScreenText(this._eventBus, this._camera));
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
@@ -126,6 +126,7 @@ export default class Engine {
 
     //=================================
     // Populate scene with data
+    ocean.SetTransmitance(atmosphere.GetTranmittanceTexture());
 
     this._subsystems.forEach((system) => {
       system.AddToScene(this._scene);

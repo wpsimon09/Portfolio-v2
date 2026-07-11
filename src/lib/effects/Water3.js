@@ -61,6 +61,8 @@ class Water3 extends Mesh {
     const time = options.time !== undefined ? options.time : 0.0;
     const normalSampler =
       options.waterNormals !== undefined ? options.waterNormals : null;
+    const transmittanceSampler =
+      options.transmittance !== undefined ? options.transmittance : null;
     const sunDirection =
       options.sunDirection !== undefined
         ? options.sunDirection
@@ -108,6 +110,7 @@ class Water3 extends Mesh {
         {
           normalSampler: { value: null },
           mirrorSampler: { value: null },
+          transmittance: { value: null },
           alpha: { value: 1.0 },
           time: { value: 0.0 },
           size: { value: 1.0 },
@@ -121,104 +124,113 @@ class Water3 extends Mesh {
       ]),
 
       vertexShader: /* glsl */ `
-				uniform mat4 textureMatrix;
-				uniform float time;
+          uniform mat4 textureMatrix;
+          uniform float time;
 
-				varying vec4 mirrorCoord;
-				varying vec4 worldPosition;
+          varying vec4 mirrorCoord;
+          varying vec4 worldPosition;
 
-				#include <common>
-				#include <fog_pars_vertex>
-				#include <shadowmap_pars_vertex>
-				#include <logdepthbuf_pars_vertex>
+          #include <common>
+          #include <fog_pars_vertex>
+          #include <shadowmap_pars_vertex>
+          #include <logdepthbuf_pars_vertex>
 
-				void main() {
-					mirrorCoord = modelMatrix * vec4( position, 1.0 );
-					worldPosition = mirrorCoord.xyzw;
-					mirrorCoord = textureMatrix * mirrorCoord;
-					vec4 mvPosition =  modelViewMatrix * vec4( position, 1.0 );
-					gl_Position = projectionMatrix * mvPosition;
+          void main() {
+            mirrorCoord = modelMatrix * vec4( position, 1.0 );
+            worldPosition = mirrorCoord.xyzw;
+            mirrorCoord = textureMatrix * mirrorCoord;
+            vec4 mvPosition =  modelViewMatrix * vec4( position, 1.0 );
+            gl_Position = projectionMatrix * mvPosition;
 
-				#include <beginnormal_vertex>
-				#include <defaultnormal_vertex>
-				#include <logdepthbuf_vertex>
-				#include <fog_vertex>
-				#include <shadowmap_vertex>
-			}`,
+          #include <beginnormal_vertex>
+          #include <defaultnormal_vertex>
+          #include <logdepthbuf_vertex>
+          #include <fog_vertex>
+          #include <shadowmap_vertex>
+        }`,
 
       fragmentShader: /* glsl */ `
-				uniform sampler2D mirrorSampler;
-				uniform float alpha;
-				uniform float time;
-				uniform float size;
-				uniform float distortionScale;
-				uniform sampler2D normalSampler;
-				uniform vec3 sunColor;
-				uniform vec3 sunDirection;
-				uniform vec3 eye;
-				uniform vec3 waterColor;
+          uniform sampler2D mirrorSampler;
+          uniform float alpha;
+          uniform float time;
+          uniform float size;
+          uniform float distortionScale;
+          uniform sampler2D normalSampler;
+          uniform sampler2D transmittance;
+          uniform vec3 sunColor;
+          uniform vec3 sunDirection;
+          uniform vec3 eye;
+          uniform vec3 waterColor;
 
-				varying vec4 mirrorCoord;
-				varying vec4 worldPosition;
+          varying vec4 mirrorCoord;
+          varying vec4 worldPosition;
 
-				vec4 getNoise( vec2 uv ) {
-					vec2 uv0 = ( uv / 103.0 ) + vec2(time / 17.0, time / 29.0);
-					vec2 uv1 = uv / 107.0-vec2( time / -19.0, time / 31.0 );
-					vec2 uv2 = uv / vec2( 8907.0, 9803.0 ) + vec2( time / 101.0, time / 97.0 );
-					vec2 uv3 = uv / vec2( 1091.0, 1027.0 ) - vec2( time / 109.0, time / -113.0 );
-					vec4 noise = texture2D( normalSampler, uv0 ) +
-						texture2D( normalSampler, uv1 ) +
-						texture2D( normalSampler, uv2 ) +
-						texture2D( normalSampler, uv3 );
-					return noise * 0.5 - 1.0;
-				}
+          float getTransmittance(vec4 worldPos)
+          {
+              ivec2 atmosCoords = 
+          }
 
-				void sunLight( const vec3 surfaceNormal, const vec3 eyeDirection, float shiny, float spec, float diffuse, inout vec3 diffuseColor, inout vec3 specularColor ) {
-					vec3 reflection = normalize( reflect( -sunDirection, surfaceNormal ) );
-					float direction = max( 0.0, dot( eyeDirection, reflection ) );
-					specularColor += pow( direction, shiny ) * sunColor * spec;
-					diffuseColor += max( dot( sunDirection, surfaceNormal ), 0.0 ) * sunColor * diffuse;
-				}
+          vec4 getNoise( vec2 uv ) {
+            vec2 uv0 = ( uv / 103.0 ) + vec2(time / 17.0, time / 29.0);
+            vec2 uv1 = uv / 107.0-vec2( time / -19.0, time / 31.0 );
+            vec2 uv2 = uv / vec2( 8907.0, 9803.0 ) + vec2( time / 101.0, time / 97.0 );
+            vec2 uv3 = uv / vec2( 1091.0, 1027.0 ) - vec2( time / 109.0, time / -113.0 );
+            vec4 noise = texture2D( normalSampler, uv0 ) +
+              texture2D( normalSampler, uv1 ) +
+              texture2D( normalSampler, uv2 ) +
+              texture2D( normalSampler, uv3 );
+            return noise * 0.5 - 1.0;
+          }
 
-				#include <common>
-				#include <packing>
-				#include <bsdfs>
-				#include <fog_pars_fragment>
-				#include <logdepthbuf_pars_fragment>
-				#include <lights_pars_begin>
-				#include <shadowmap_pars_fragment>
-				#include <shadowmask_pars_fragment>
+          void sunLight( const vec3 surfaceNormal, const vec3 eyeDirection, float shiny, float spec, float diffuse, inout vec3 diffuseColor, inout vec3 specularColor ) {
+            vec3 reflection = normalize( reflect( -sunDirection, surfaceNormal ) );
+            float direction = max( 0.0, dot( eyeDirection, reflection ) );
+            specularColor += pow( direction, shiny ) * sunColor * spec;
+            diffuseColor += max( dot( sunDirection, surfaceNormal ), 0.0 ) * sunColor * diffuse;
 
-				void main() {
+            // sample the transmitance here 
 
-					#include <logdepthbuf_fragment>
-					vec4 noise = getNoise( worldPosition.xz * size );
-					vec3 surfaceNormal = normalize( noise.xzy * vec3( 1.5, 1.0, 1.5 ) );
+          }
 
-					vec3 diffuseLight = vec3(0.0);
-					vec3 specularLight = vec3(0.0);
+          #include <common>
+          #include <packing>
+          #include <bsdfs>
+          #include <fog_pars_fragment>
+          #include <logdepthbuf_pars_fragment>
+          #include <lights_pars_begin>
+          #include <shadowmap_pars_fragment>
+          #include <shadowmask_pars_fragment>
 
-					vec3 worldToEye = eye-worldPosition.xyz;
-					vec3 eyeDirection = normalize( worldToEye );
-					sunLight( surfaceNormal, eyeDirection, 100.0, 2.0, 0.5, diffuseLight, specularLight );
+          void main() {
 
-					float distance = length(worldToEye);
+            #include <logdepthbuf_fragment>
+            vec4 noise = getNoise( worldPosition.xz * size );
+            vec3 surfaceNormal = normalize( noise.xzy * vec3( 1.5, 1.0, 1.5 ) );
 
-					vec2 distortion = surfaceNormal.xz * ( 0.001 + 1.0 / distance ) * distortionScale;
-					vec3 reflectionSample = vec3( texture2D( mirrorSampler, mirrorCoord.xy / mirrorCoord.w + distortion ) );
+            vec3 diffuseLight = vec3(0.0);
+            vec3 specularLight = vec3(0.0);
 
-					float theta = max( dot( eyeDirection, surfaceNormal ), 0.0 );
-					float rf0 = 0.02;
-					float reflectance = rf0 + ( 1.0 - rf0 ) * pow( ( 1.0 - theta ), 5.0 );
-					vec3 scatter = max( 0.0, dot( surfaceNormal, eyeDirection ) ) * waterColor;
-					vec3 albedo = mix( ( sunColor * diffuseLight * 0.3 + scatter ) * getShadowMask(), reflectionSample + specularLight, reflectance );
-					vec3 outgoingLight = albedo;
-					gl_FragColor = vec4( outgoingLight, alpha );
+            vec3 worldToEye = eye-worldPosition.xyz;
+            vec3 eyeDirection = normalize( worldToEye );
+            sunLight( surfaceNormal, eyeDirection, 100.0, 2.0, 0.5, diffuseLight, specularLight );
 
-					#include <tonemapping_fragment>
-					#include <colorspace_fragment>
-					#include <fog_fragment>	
-				}`,
+            float distance = length(worldToEye);
+
+            vec2 distortion = surfaceNormal.xz * ( 0.001 + 1.0 / distance ) * distortionScale;
+            vec3 reflectionSample = vec3( texture2D( mirrorSampler, mirrorCoord.xy / mirrorCoord.w + distortion ) );
+
+            float theta = max( dot( eyeDirection, surfaceNormal ), 0.0 );
+            float rf0 = 0.02;
+            float reflectance = rf0 + ( 1.0 - rf0 ) * pow( ( 1.0 - theta ), 5.0 );
+            vec3 scatter = max( 0.0, dot( surfaceNormal, eyeDirection ) ) * waterColor;
+            vec3 albedo = mix( ( sunColor * diffuseLight * 0.3 + scatter ) * getShadowMask(), reflectionSample + specularLight, reflectance );
+            vec3 outgoingLight = albedo;
+            gl_FragColor = vec4( outgoingLight, alpha );
+
+            #include <tonemapping_fragment>
+            #include <colorspace_fragment>
+            #include <fog_fragment>	
+          }`,
     };
 
     const material = new ShaderMaterial({
@@ -233,6 +245,7 @@ class Water3 extends Mesh {
 
     material.uniforms["mirrorSampler"].value = renderTarget.texture;
     material.uniforms["textureMatrix"].value = textureMatrix;
+    material.uniforms["transmittance"].value = transmittanceSampler;
     material.uniforms["alpha"].value = alpha;
     material.uniforms["time"].value = time;
     material.uniforms["normalSampler"].value = normalSampler;
@@ -378,6 +391,9 @@ class Water3 extends Mesh {
   }
 }
 
+// global data.atmosphere params.x is bottom atmosphere radius
+// bottom raduis  = 6360
+// top radius = 6460
 /**
  * Constructor options of `Water`.
  *
@@ -388,6 +404,7 @@ class Water3 extends Mesh {
  * @property {number} [alpha=1] - The alpha value.
  * @property {number} [time=0] - The time value.
  * @property {?Texture} [waterNormals=null] - The water's normal map.
+ * @property {?Texture} [transmittance=null] - Transmittance of sun from atmosphere to the water
  * @property {Vector3} [sunDirection=(0.70707,0.70707,0.0)] - The sun direction.
  * @property {number|Color|string} [sunColor=0xffffff] - The sun color.
  * @property {number|Color|string} [waterColor=0x7F7F7F] - The water color.
