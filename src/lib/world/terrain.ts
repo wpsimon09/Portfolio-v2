@@ -37,7 +37,7 @@ export default class Terrain extends ISystem {
     heightMap.wrapS = THREE.RepeatWrapping;
     heightMap.wrapT = THREE.RepeatWrapping;
 
-    const geometry = new THREE.PlaneGeometry(5000, 5000, 256, 256);
+    const geometry = new THREE.PlaneGeometry(16000, 16000, 256, 256);
 
     const material = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
@@ -48,7 +48,7 @@ export default class Terrain extends ISystem {
       map: diff,
       aoMap: ao,
       roughnessMap: rough,
-      displacementScale: 320,
+      displacementScale: 720,
       side: THREE.DoubleSide,
     });
 
@@ -56,8 +56,9 @@ export default class Terrain extends ISystem {
 
     this._terrain.rotation.x = -Math.PI / 2;
 
-    this._terrain.position.z = -2300;
-    this._terrain.position.y = -200;
+    this._terrain.position.z = -16300;
+    this._terrain.position.y = -20;
+    this._terrain.position.x = -40;
 
     this._terrain.receiveShadow = true;
     this._terrain.castShadow = true;

@@ -32,7 +32,7 @@ export default class Ocean extends ISystem {
       "/textures/Water_2_M_Normal.jpg",
     );
 
-    this._waterNormal.flipY = true;
+    this._waterNormal.flipY = false;
     this._waterNormal.wrapS = RepeatWrapping;
     this._waterNormal.wrapT = RepeatWrapping;
   }
@@ -43,6 +43,7 @@ export default class Ocean extends ISystem {
     this._water = new Water3(waterGeometry, {
       textureWidth: 2048,
       textureHeight: 2048,
+      waterNormals: this._waterNormal,
       transmittance: this._transmittance,
       sunDirection: this._sunDirection.negate(),
       sunColor: 0xffffff,

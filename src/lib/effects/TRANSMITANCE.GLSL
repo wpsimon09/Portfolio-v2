@@ -52,12 +52,8 @@ vec2 GetTransmittanceTextureUvFromRMu(vec2 transmittanceWH, float r, float mu) {
               GetTextureCoordFromUnitRange(xR, int(transmittanceWH.y)));
 }
 
-//=======================================================================
-// Main function
-// NOTE: Assumes that the transmittance texture is called "transmittance"
-//=======================================================================
 vec3 GetTransmittance() {
-  vec3 worldPosInAtmosphere = worldPosition * 10.0 + vec3(0.0, 6360.0, 0.0);
+  vec3 worldPosInAtmosphere = worldPosition.xyz * 10.0 + vec3(0.0, 6360.0, 0.0);
 
   float radius = length(worldPosInAtmosphere);
 

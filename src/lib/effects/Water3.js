@@ -216,7 +216,7 @@ class Water3 extends Mesh {
 
           vec3 GetTransmittance() {
             vec3 worldPosInAtmosphere =
-                worldPosition * 10.0 + vec3(0.0, 6360.0, 0.0);
+                worldPosition.xyz * 10.0 + vec3(0.0, 6360.0, 0.0);
 
             float radius = length(worldPosInAtmosphere);
 
@@ -257,10 +257,8 @@ class Water3 extends Mesh {
             specularColor += pow( direction, shiny ) * sunColor * spec;
             diffuseColor += max( dot( sunDirection, surfaceNormal ), 0.0 ) * sunColor * diffuse;
 
-            // sample the transmitance here 
-            vec3 T = GetTransmittance();
-            specularColor *= T;
-            diffuseColor *= T;
+            //specularColor *= T;
+            //diffuseColor *= T;
           }
 
           #include <common>
@@ -295,7 +293,12 @@ class Water3 extends Mesh {
             float reflectance = rf0 + ( 1.0 - rf0 ) * pow( ( 1.0 - theta ), 5.0 );
             vec3 scatter = max( 0.0, dot( surfaceNormal, eyeDirection ) ) * waterColor;
             vec3 albedo = mix( ( sunColor * diffuseLight * 0.3 + scatter ) * getShadowMask(), reflectionSample + specularLight, reflectance );
-            vec3 outgoingLight = albedo;
+            
+            // sample the transmitance here 
+            vec3 T = GetTransmittance();
+            
+            vec3 outgoingLight = albedo * T;
+
             gl_FragColor = vec4( outgoingLight, alpha );
 
             #include <tonemapping_fragment>

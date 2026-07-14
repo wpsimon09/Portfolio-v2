@@ -200,8 +200,8 @@ export default class AtmosphereSystem extends ISystem {
 
   private UpdateSunDirection(): void {
     const cosElevation = Math.cos(this._sunElevation);
-    console.log(this._sunAzimuth);
-    console.log(this._sunElevation);
+    // console.log(this._sunAzimuth);
+    // console.log(this._sunElevation);
     this._targetSunDirection
       .copy(this._east)
       .multiplyScalar(cosElevation * Math.sin(this._sunAzimuth))

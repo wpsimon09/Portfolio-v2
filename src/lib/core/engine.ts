@@ -120,12 +120,8 @@ export default class Engine {
 
     await Promise.all(this._subsystems.map((system) => system.Load()));
 
-    this._subsystems.forEach((system) => {
-      system.AddToScene(this._scene);
-    });
-
     //=================================
-    // Populate scene with data
+    // Populate scene with datae
     ocean.SetTransmitance(atmosphere.GetTranmittanceTexture());
 
     this._subsystems.forEach((system) => {
@@ -177,7 +173,7 @@ export default class Engine {
         mipmapBlur: false,
       }),
     );
-    this._effectComposer.addPass(bloomPass);
+    // this._effectComposer.addPass(bloomPass);
 
     this._renderer.setAnimationLoop(this.Render);
   }
