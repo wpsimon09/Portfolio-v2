@@ -53,6 +53,8 @@ export default class Ocean extends ISystem {
       fog: false,
     });
 
+    this._water.castShadow = false;
+    this._water.receiveShadow = true;
     this._water.rotation.x = -Math.PI / 2;
     this._water.position.y = -2;
 

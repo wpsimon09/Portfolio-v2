@@ -12,7 +12,7 @@ export default class ShadowCaster extends ISystem {
 
     this._sunDirection = sunDirection.clone().normalize();
 
-    this._sun = new THREE.DirectionalLight(0xffffff, 1);
+    this._sun = new THREE.DirectionalLight(0xffffff, 0.00001);
 
     // Place the light in the direction it shines from
     this._sun.position.copy(

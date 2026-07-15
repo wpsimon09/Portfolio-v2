@@ -48,7 +48,7 @@ export default class Terrain extends ISystem {
       map: diff,
       aoMap: ao,
       roughnessMap: rough,
-      displacementScale: 720,
+      displacementScale: 820,
       side: THREE.DoubleSide,
     });
 
@@ -56,9 +56,9 @@ export default class Terrain extends ISystem {
 
     this._terrain.rotation.x = -Math.PI / 2;
 
-    this._terrain.position.z = -16300;
-    this._terrain.position.y = -20;
-    this._terrain.position.x = -40;
+    this._terrain.position.z = -15300;
+    this._terrain.position.y = -240;
+    this._terrain.position.x = -3300;
 
     this._terrain.receiveShadow = true;
     this._terrain.castShadow = true;

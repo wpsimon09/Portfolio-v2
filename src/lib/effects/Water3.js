@@ -252,13 +252,13 @@ class Water3 extends Mesh {
           }
 
           void sunLight( const vec3 surfaceNormal, const vec3 eyeDirection, float shiny, float spec, float diffuse, inout vec3 diffuseColor, inout vec3 specularColor ) {
+            vec3 T = GetTransmittance();
+
             vec3 reflection = normalize( reflect( -sunDirection, surfaceNormal ) );
             float direction = max( 0.0, dot( eyeDirection, reflection ) );
-            specularColor += pow( direction, shiny ) * sunColor * spec;
-            diffuseColor += max( dot( sunDirection, surfaceNormal ), 0.0 ) * sunColor * diffuse;
+            specularColor += pow( direction, shiny ) * (sunColor * T) * spec;
+            diffuseColor += max( dot( sunDirection, surfaceNormal ), 0.0 ) * (sunColor * T) * diffuse;
 
-            //specularColor *= T;
-            //diffuseColor *= T;
           }
 
           #include <common>
@@ -292,7 +292,7 @@ class Water3 extends Mesh {
             float rf0 = 0.02;
             float reflectance = rf0 + ( 1.0 - rf0 ) * pow( ( 1.0 - theta ), 5.0 );
             vec3 scatter = max( 0.0, dot( surfaceNormal, eyeDirection ) ) * waterColor;
-            vec3 albedo = mix( ( sunColor * diffuseLight * 0.3 + scatter ) * getShadowMask(), reflectionSample + specularLight, reflectance );
+            vec3 albedo = mix( ( diffuseLight  * 0.3 + scatter  ) * getShadowMask(), reflectionSample + specularLight, reflectance );
             
             // sample the transmitance here 
             vec3 T = GetTransmittance();

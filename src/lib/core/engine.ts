@@ -26,6 +26,7 @@ import Terrain from "$lib/world/terrain";
 import { LensFlareEffect } from "@takram/three-geospatial-effects";
 import Projects from "$lib/world/projects";
 import ShadowCaster from "$lib/world/shadow-caster";
+import LightHouse from "$lib/world/light-house";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -117,6 +118,7 @@ export default class Engine {
     this._subsystems.push(
       new ShadowCaster(this._eventBus, atmosphere.GetSunDirection()),
     );
+    this._subsystems.push(new LightHouse(this._eventBus));
 
     await Promise.all(this._subsystems.map((system) => system.Load()));
 
