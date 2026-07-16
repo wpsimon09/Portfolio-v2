@@ -65,7 +65,7 @@ export default class Terrain extends ISystem {
   }
 
   AddToScene(scene: Scene): void {
-    scene.add(this._terrain);
+    //scene.add(this._terrain);
   }
 
   Update(dt: DOMHighResTimeStamp): void {}

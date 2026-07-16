@@ -5,8 +5,8 @@
   import ProjectsSection from "$lib/components/ProjectsSection.svelte";
   import { onMount } from "svelte";
 
-  let isLoading = $state(true);
-
+  let isLoading = $state(false);
+  /*
   onMount(() => {
     let portfolio = new Portfolio();
     portfolio.Run().then(() => {
@@ -14,6 +14,7 @@
       isLoading = false;
     });
   });
+  */
 
   let controls = ["W", "A", "S", "D"];
 </script>
@@ -37,6 +38,7 @@
           <div
             class="flex w-full gap-2 h-full border-slate-100 border-2 p-1 rounded-lg"
           >
+            <span class="text-white flex items-center">Sun control:</span>
             {#each controls as control}
               <span
                 class="text-center flex items-center p-2 w-10 h-10 rounded-lg bg-slate-50 shadow-2xl"
@@ -47,7 +49,6 @@
               </span>
             {/each}
           </div>
-          <span class="text-white">To control the sun</span>
         </div>
       </div>
     {/if}

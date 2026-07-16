@@ -162,7 +162,7 @@ export default class Engine {
     this._effectComposer.addPass(
       new EffectPass(
         this._camera,
-        new LensFlareEffect({}),
+        new LensFlareEffect({ intensity: 0.02 }),
         new ToneMappingEffect({ mode: ToneMappingMode.AGX }),
       ),
     );
@@ -171,27 +171,27 @@ export default class Engine {
     const bloomPass = new EffectPass(
       this._camera,
       new BloomEffect({
-        luminanceThreshold: 0.5,
-        luminanceSmoothing: 0.02,
+        luminanceThreshold: 0.65,
+        luminanceSmoothing: 0.03,
 
         resolutionX: resolution.x * 0.5,
         resolutionY: resolution.y * 0.5,
 
-        intensity: 3,
+        intensity: 1.5,
         mipmapBlur: false,
       }),
     );
-    // this._effectComposer.addPass(bloomPass);
+    //this._effectComposer.addPass(bloomPass);
 
     const params = {
-      density: 1 / 128,
-      maxDensity: 0.5,
-      edgeStrength: 10,
-      edgeRadius: 2,
-      distanceAttenuation: 2,
+      density: 1 / 64,
+      maxDensity: 0.12,
+      edgeStrength: 40,
+      edgeRadius: 0.8,
+      distanceAttenuation: 5,
       color: new THREE.Color(0xffffff),
-      raymarchSteps: 60,
-      blur: true,
+      raymarchSteps: 80,
+      blur: false,
       gammaCorrection: true,
     };
 
