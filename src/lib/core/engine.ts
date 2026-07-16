@@ -27,6 +27,8 @@ import { LensFlareEffect } from "@takram/three-geospatial-effects";
 import Projects from "$lib/world/projects";
 import ShadowCaster from "$lib/world/shadow-caster";
 import LightHouse from "$lib/world/light-house";
+import { GodraysPass } from "three-good-godrays";
+import { shadow } from "three/tsl";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -103,7 +105,7 @@ export default class Engine {
     );
 
     const ambientLight = new THREE.AmbientLight(THREE.Color.NAMES.white, 0.002);
-    this._scene.add(ambientLight);
+    //this._scene.add(ambientLight);
     this._subsystems.push(atmosphere);
     this._subsystems.push(new InputSystem(this._canvas, this._eventBus));
     this._subsystems.push(new CameraSystem(this._camera, this._eventBus));
@@ -115,9 +117,13 @@ export default class Engine {
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
     this._subsystems.push(new Terrain(this._eventBus));
-    this._subsystems.push(
-      new ShadowCaster(this._eventBus, atmosphere.GetSunDirection()),
+
+    const shadowCaster = new ShadowCaster(
+      this._eventBus,
+      atmosphere.GetSunDirection(),
     );
+
+    this._subsystems.push(shadowCaster);
     this._subsystems.push(new LightHouse(this._eventBus));
 
     await Promise.all(this._subsystems.map((system) => system.Load()));
@@ -176,6 +182,27 @@ export default class Engine {
       }),
     );
     // this._effectComposer.addPass(bloomPass);
+
+    const params = {
+      density: 1 / 128,
+      maxDensity: 0.5,
+      edgeStrength: 10,
+      edgeRadius: 2,
+      distanceAttenuation: 2,
+      color: new THREE.Color(0xffffff),
+      raymarchSteps: 60,
+      blur: true,
+      gammaCorrection: true,
+    };
+
+    const godraysPass = new GodraysPass(
+      shadowCaster.GetSun(),
+      this._camera,
+      params,
+    );
+    // If this is the last pass in your pipeline, set `renderToScreen` to `true`
+    godraysPass.renderToScreen = false;
+    this._effectComposer.addPass(godraysPass);
 
     this._renderer.setAnimationLoop(this.Render);
   }

@@ -60,4 +60,8 @@ export default class ShadowCaster extends ISystem {
     this._sun.target.position.set(0, 0, 0);
     this._sun.target.updateMatrixWorld();
   }
+
+  public GetSun() {
+    return this._sun;
+  }
 }

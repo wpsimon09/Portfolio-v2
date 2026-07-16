@@ -66,7 +66,7 @@ export default class Island extends ISystem {
   }
 
   AddToScene(scene: Scene): void {
-    scene.add(this._model);
+    //scene.add(this._model);
     scene.add(this._seaGull);
   }
 

@@ -9,7 +9,7 @@ export default class LightHouse extends ISystem {
   private _mixer!: THREE.AnimationMixer;
   private _model!: THREE.Group;
 
-  private _startPos = new THREE.Vector3(-20, -4, -400);
+  private _startPos = new THREE.Vector3(30, -4, -40);
 
   constructor(eventBus: EventBus) {
     super(eventBus);
@@ -21,10 +21,17 @@ export default class LightHouse extends ISystem {
     this._model = model.scene;
 
     this._model.position.copy(this._startPos);
-
+    this._model.scale.set(0.5, 0.5, 0.5);
     if (model.animations.length > 0) {
       this._mixer.clipAction(model.animations[0]).play();
     }
+
+    this._model.traverse((child) => {
+      if ("castShadow" in child) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
   }
 
   AddToScene(scene: Scene): void {

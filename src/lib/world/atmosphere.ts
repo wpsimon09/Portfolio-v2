@@ -179,15 +179,19 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   private MoveSunUp() {
-    this._sunElevation += this._sunMoveStep;
+    this._sunElevation -= this._sunMoveStep;
   }
 
   private MoveSunDown() {
-    this._sunElevation -= this._sunMoveStep;
+    this._sunElevation += this._sunMoveStep;
   }
 
   public GetAerialPerspective(): AerialPerspectiveEffect {
     return this._aerialPerspective;
+  }
+
+  public GetSun() {
+    return this._sunLight;
   }
 
   public GetAtmosphereScene(): THREE.Scene {
