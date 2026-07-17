@@ -8,7 +8,7 @@
   import { onMount } from "svelte";
 </script>
 
-<div class="h-screen flex flex-col">
+<div class="h-screen flex flex-col bg-zinc-900">
   <nav class="shrink-0">
     <TopBar />
   </nav>

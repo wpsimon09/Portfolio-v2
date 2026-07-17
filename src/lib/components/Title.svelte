@@ -3,7 +3,7 @@
   import { onMount } from "svelte";
 
   let isLoading = $state(false);
-
+  /*
   onMount(() => {
     let portfolio = new Portfolio();
     portfolio.Run().then(() => {
@@ -11,7 +11,7 @@
       isLoading = false;
     });
   });
-
+*/
   let controls = ["W", "A", "S", "D"];
 </script>
 
