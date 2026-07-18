@@ -1,3 +1,7 @@
-<div class="w-screen h-screen flex flex-col ">
-    <h1 class="text-4xl"> Projects</h1>
+<script>
+  import ProjectShowcase from "./Projects/ProjectShowcase.svelte";
+</script>
+
+<div class="flex flex-col w-full items-center justify-center">
+  <ProjectShowcase />
 </div>

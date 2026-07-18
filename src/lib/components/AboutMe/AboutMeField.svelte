@@ -3,9 +3,9 @@
   import Bonfire from "$lib/assets/icons/bonfire.svg";
   import Book_Icon from "$lib/assets/icons/book-solid.svg";
   import LinkedIn from "$lib/assets/icons/linkedin-svgrepo-com.svg";
-  import Cv_Icon from "$lib/assets/icons/cv-file-interface-symbol-svgrepo-com.svg";
+  import Cv_Icon from "$lib/assets/icons/cv.png";
   import Cv_Pdf from "$lib/assets/pdf/Simon Potocnak - CV.pdf";
-  import GitHub from "$lib/assets/icons/github-142-svgrepo-com.svg";
+  import GitHub from "$lib/assets/icons/github-colour.png";
   let hovered = $state(false);
 
   let born_year = 2003;
@@ -14,10 +14,10 @@
 </script>
 
 <div
-  class="lg:h-140 lg:mt-0 lg:w-100 h-120 w-80 perspective-1000px flex flex-col items-center"
+  class="lg:h-140 lg:mt-0 mb-20 lg:w-100 h-120 w-80 perspective-1000px flex flex-col items-center"
 >
   <button
-    class="lg:ml-20 flex flex-col items-start h-full w-full"
+    class="lg:ml-10 flex flex-col items-start h-full w-full"
     onmouseenter={() => (hovered = true)}
     onmouseleave={() => (hovered = false)}
     onclick={() => {
@@ -25,12 +25,10 @@
     }}
   >
     <h1 class="text-2xl lg:text-4xl text-white">About Me</h1>
-    <span class="blok lg:hidden text-slate-50/35">
-      Hover/click for more info</span
-    >
+    <span class=" mb-1 text-slate-50/35"> Hover/click for more info</span>
 
     <div
-      class="relative h-full w-full transition-transform duration-500 transform-3d"
+      class="  h-full w-full transition-transform duration-500 transform-3d"
       style:transform={hovered ? "rotateY(180deg)" : "rotateY(0deg)"}
     >
       <div
@@ -69,7 +67,7 @@
           </div>
         </div>
 
-        <div class="flex flex-row items-center w-full gap-5 p-4">
+        <div class="flex flex-row items-center w-full justify-between p-4">
           <a href="https://www.linkedin.com/in/simonpotocnak/" target="_blank">
             <img
               alt="linkedin"
@@ -81,21 +79,18 @@
             <img
               alt="cv"
               src={Cv_Icon}
-              class="w-10 h-10 hover:p-1 duration-300"
+              class="w-10 h-10 hover:grayscale duration-300"
             />
           </a>
           <a href="https://github.com/wpsimon09" target="_blank">
             <img
-              alt="cv"
+              alt="github"
               src={GitHub}
-              class="w-10 h-10 hover:p-1 duration-300"
+              class="w-10 h-10 hover:grayscale duration-300"
             />
           </a>
         </div>
       </div>
     </div>
-    <span class="lg:blok hidden text-slate-50/35">
-      Hover/click for more info</span
-    >
   </button>
 </div>

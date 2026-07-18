@@ -6,5 +6,7 @@
   let { children } = $props();
 </script>
 
+<TopBar />
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
+
 {@render children()}
