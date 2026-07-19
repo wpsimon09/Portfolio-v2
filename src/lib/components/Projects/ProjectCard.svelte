@@ -3,11 +3,12 @@
 
   interface Props {
     project: ProjectData;
+    onShowMore: Function;
   }
   import Me from "$lib/assets/images/me.png";
   import Github from "$lib/assets/icons/github.svg";
   import Link from "$lib/assets/icons/link.svg";
-  let { project }: Props = $props();
+  let { project, onShowMore }: Props = $props();
   let hovered = $state(false);
 </script>
 
@@ -27,7 +28,10 @@
         {project.year_start} - {project.year_end}
       </p>
       <button
-        class="rounded-lg border border-zinc-100 text-zinc-100 px-4 py-2 backdrop-blur-md"
+        class="rounded-lg hover:border-4 hover:cursor-pointer duration-200 border border-zinc-100 text-zinc-100 px-4 py-2 backdrop-blur-md"
+        onclick={() => {
+          onShowMore(project);
+        }}
       >
         Learn More
       </button>

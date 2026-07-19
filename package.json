@@ -26,6 +26,7 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
+		"@splidejs/svelte-splide": "^0.2.9",
 		"@takram/three-atmosphere": "^0.19.1",
 		"@takram/three-geospatial": "^0.9.1",
 		"@takram/three-geospatial-effects": "^0.6.4",

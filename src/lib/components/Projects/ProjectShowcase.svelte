@@ -6,6 +6,10 @@
   const p_unknown = Projects as unknown;
   const p_casted = p_unknown as ProjectData[];
 
+  function OnShowProject(project: ProjectData) {
+    console.log(project);
+  }
+
   console.log(p_casted);
 </script>
 
@@ -17,7 +21,12 @@
 
   <div class="grid lg:grid-cols-4 grid-cols-3 gap-6">
     {#each p_casted as project}
-      <ProjectCard {project} />
+      <ProjectCard
+        {project}
+        onShowMore={() => {
+          OnShowProject(project);
+        }}
+      />
     {/each}
   </div>
 </div>
