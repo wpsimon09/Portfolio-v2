@@ -1,10 +1,12 @@
 [
   {
-    "title": "Siggraph talk",
-    "preview": "Siggraph talk about my experience with Slang shading language ",
-    "description": "At SIGGRAPH 2025, I shared my experience with the Slang shading language. I discussed why I chose Slang, highlighted its strengths, and reflected on some challenges I encountered. I also showed how I leveraged modules to reuse the same shader across both ray tracing and rasterization pipelines, and concluded with a brief showcase of buffer device addresses.",
+    "title": "SIGGRAPH Talk",
+    "year_start": 2025,
+    "year_end": 2025,
+    "preview": "SIGGRAPH talk about my experience with the Slang shading language.",
+    "description": "Presented at SIGGRAPH 2025 about my experience adopting the Slang shading language for modern rendering projects. Covered the reasons for choosing Slang, its strengths and current limitations, demonstrated how modules enabled sharing the same shader code between rasterization and ray tracing pipelines, and concluded with a showcase of buffer device addresses in Vulkan.",
     "tech_stack": [
-      "Public speking"
+      "Public Speaking"
     ],
     "link": "",
     "link_deployement": "https://www.youtube.com/watch?v=Y7uBfTxFnnA&t=1467s",
@@ -14,9 +16,11 @@
     "job": false
   },
   {
-    "title": "Vulkan-RTX",
+    "title": "Vulkan RTX Renderer",
+    "year_start": 2024,
+    "year_end": 2025,
     "preview": "Real-time Vulkan renderer with rasterization and path tracing support.",
-    "description": "A real-time physically based renderer using Vulkan with support for both classic rasterization and hardware-accelerated path tracing via the RayTracingPipeline. Features include forward rendering, real-time path tracing with RT cores, pixel-perfect ray-traced shadows, scene editing with gizmos, and material customization. It supports large-scale homogenus paricipating media rendering and uses a modern Vulkan-based architecture with Slang shaders, SPIR-V reflection, and multi-threaded texture loading.",
+    "description": "Developed a modern physically based renderer built on Vulkan, supporting both traditional rasterization and hardware-accelerated ray tracing. The engine features forward rendering, real-time path tracing, ray-traced shadows, scene editing with gizmos, material customization, large-scale homogeneous participating media rendering, Slang shaders, SPIR-V reflection, and multi-threaded asset loading.",
     "tech_stack": [
       "Vulkan API",
       "C++",
@@ -34,13 +38,15 @@
     "job": false
   },
   {
-    "title": "Slang in wild",
+    "title": "Slang in the Wild",
+    "year_start": 2025,
+    "year_end": 2025,
     "preview": "A web app showcasing open-source projects that use the Slang shading language.",
-    "description": "A small, self-hosted app that lists open-source projects using the Slang shading language, aiming to improve discoverability and learning resources for this emerging GPU programming tool.",
+    "description": "Built and self-hosted a web application that catalogs open-source projects using the Slang shading language. The platform improves discoverability, helps developers learn from real-world codebases, and highlights the growing Slang ecosystem.",
     "tech_stack": [
       "SvelteKit",
-      "Azure database",
-      "MS Sql"
+      "Azure Database",
+      "MS SQL"
     ],
     "link": "",
     "link_deployement": "https://slang-in-wild.com",
@@ -51,8 +57,10 @@
   },
   {
     "title": "Virtual Anatomy",
-    "preview": "An Unreal Engine app to visualize and interact with human anatomy in real-time.",
-    "description": "During my internship in Joint reserach center Zeeland I developed an interactive human anatomy visualization tool using Unreal Engine to help students explore anatomy from any angle. Optimized a 46-million triangle model with 2GB of textures for real-time use, reducing render time from 20ms/frame to 8ms/frame. Added simulation features like heartbeat-synced blood flow using Niagara, animated rib cage movement, and a custom UI with tree view and simulation controls. Created maintainable code and detailed MkDocs documentation hosted as a website.",
+    "year_start": 2024,
+    "year_end": 2024,
+    "preview": "An Unreal Engine application for exploring human anatomy in real time.",
+    "description": "Developed an interactive anatomy visualization tool during my internship at Joint Research Center Zeeland. Optimized a 46-million-triangle model with over 2 GB of textures, reducing rendering time from 20 ms to 8 ms per frame. Added interactive simulations including heartbeat-driven blood flow, animated rib cage movement, a custom UI, and comprehensive MkDocs documentation for future maintenance.",
     "tech_stack": [
       "Unreal Engine",
       "Niagara",
@@ -70,8 +78,10 @@
   },
   {
     "title": "Hangout Safari",
-    "preview": "A gamified web platform that encourages students to socialize through event-based animal collection.",
-    "description": "Designed a web application to help students socialize and overcome social anxiety. It features a 3D interactive safari where you collect animals based on the number of social events attended.",
+    "year_start": 2024,
+    "year_end": 2024,
+    "preview": "A gamified platform that encourages students to socialize through collectible animals.",
+    "description": "Designed and developed a web platform that motivates students to attend social events and overcome social anxiety. Users unlock and collect animals in a 3D safari based on their event participation, combining gamification with community building.",
     "tech_stack": [
       "Three.js",
       "SvelteKit",
@@ -87,13 +97,15 @@
     "job": false
   },
   {
-    "title": "Pablo Rendering Engine",
+    "title": "Pablo Renderer",
+    "year_start": 2023,
+    "year_end": 2024,
     "preview": "A custom-built OpenGL renderer supporting PBR, IBL, and model loading.",
-    "description": "A personal project where I developed a rendering engine and OpenGL framework from scratch. The engine supports features like physics-based rendering, image-based lighting, and model loading.",
+    "description": "Built a rendering engine and graphics framework from scratch in C++. The engine implements physically based rendering, image-based lighting, model loading, and serves as a foundation for experimenting with modern rendering techniques and engine architecture.",
     "tech_stack": [
       "C++",
       "GLSL",
-      "Cmake",
+      "CMake",
       "OpenGL",
       "OOP"
     ],
@@ -107,16 +119,18 @@
     "job": false
   },
   {
-    "title": "Ligplatsen Zeeland",
-    "preview": "A Laravel-based platform for booking and managing boat parking spaces.",
-    "description": "Built a web application where people can browse and rent parking spaces for their boats.",
+    "title": "Ligplaatsen Zeeland",
+    "year_start": 2023,
+    "year_end": 2023,
+    "preview": "A Laravel platform for booking and managing boat berths.",
+    "description": "Developed a web application that allows users to browse, reserve, and manage boat berths online. Built using Laravel with a MySQL backend and deployed securely over SSH.",
     "tech_stack": [
       "Laravel",
       "JavaScript",
       "PHP",
       "MySQL",
       "SSH",
-      "Authentification"
+      "Authentication"
     ],
     "link": "",
     "link_deployement": "https://ligplaatsenzeeland.nl/",
@@ -126,14 +140,16 @@
     "job": false
   },
   {
-    "title": "Workshop about graphics programming",
-    "preview": "Led a workshop teaching the basics of real-time rendering and game engine architecture.",
-    "description": "During the We Are in IT Together conference organized by HZ University of Applied Sciences, I had an opportunity to teach a workshop where participants could learn what it takes to create interactive applications or game engines. The workshop covered basic topics such as rendering pipeline, buffers, graphics APIs, shading models, and more. Attendance reached the maximum amount of participants and harvested great success.",
+    "title": "Graphics Programming Workshop",
+    "year_start": 2025,
+    "year_end": 2025,
+    "preview": "Led a workshop introducing real-time rendering and graphics engine architecture.",
+    "description": "Delivered a hands-on workshop at the 'We Are in IT Together' conference organized by HZ University of Applied Sciences. Introduced participants to the graphics pipeline, GPU buffers, graphics APIs, shading, and engine architecture. The workshop reached full capacity and received excellent feedback from attendees.",
     "tech_stack": [
       "C++",
       "GLSL",
       "OpenGL",
-      "Computer graphics",
+      "Computer Graphics",
       "Teaching"
     ],
     "link": "https://github.com/wpsimon09/OpenGL-Workshop",
@@ -144,9 +160,11 @@
     "job": false
   },
   {
-    "title": "Screen Saver for Giant Screen",
-    "preview": "An interactive screen saver that responds to sound and displays animations on a massive display.",
-    "description": "During a hackathon for the Joint Research Center Zeeland, we created a screen saver for one of the biggest screens in the Netherlands. It displayed a glowing sphere that expanded based on clapping sounds. Also showed animated models of different institutions.",
+    "title": "Interactive Large-Scale Display",
+    "year_start": 2024,
+    "year_end": 2024,
+    "preview": "An interactive screen saver designed for one of the largest displays in the Netherlands.",
+    "description": "Created during a hackathon at Joint Research Center Zeeland, this interactive screen saver featured a glowing sphere that responded to clapping sounds and showcased animated institutional models across one of the largest public displays in the Netherlands.",
     "tech_stack": [
       "Unity",
       "Blender",
@@ -161,8 +179,10 @@
   },
   {
     "title": "Curious Village",
+    "year_start": 2023,
+    "year_end": 2023,
     "preview": "An award-winning educational game that teaches children about online safety.",
-    "description": "Created an educational game to teach children about internet safety. It won first place in class. The game helps kids learn not to share personal information online.",
+    "description": "Developed an educational game that teaches children how to stay safe online by avoiding the sharing of personal information. The project was awarded first place in its class for its educational value and engaging gameplay.",
     "tech_stack": [
       "TypeScript",
       "OOP",
@@ -177,8 +197,10 @@
   },
   {
     "title": "Class Bank Fund Manager",
-    "preview": "A desktop app for tracking class finances, built during high school.",
-    "description": "Developed an application for managing class funds during high school. It helped keep track of money and expenses easily.",
+    "year_start": 2021,
+    "year_end": 2021,
+    "preview": "A desktop application for managing class finances.",
+    "description": "Developed during high school, this desktop application simplified tracking class income, expenses, and balances. The project provided practical experience with desktop application development and user interface design using UWP.",
     "tech_stack": [
       "C#",
       "UWP",

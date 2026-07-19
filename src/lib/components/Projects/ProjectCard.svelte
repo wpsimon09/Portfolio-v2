@@ -1,1 +1,56 @@
-<div class="w-50 h-50 bg-white">project</div>
+<script lang="ts">
+  import type { ProjectData } from "$lib/globals";
+
+  interface Props {
+    project: ProjectData;
+  }
+  import Me from "$lib/assets/images/me.png";
+  import Github from "$lib/assets/icons/github.svg";
+  import Link from "$lib/assets/icons/link.svg";
+  let { project }: Props = $props();
+  let hovered = $state(false);
+</script>
+
+<div class="h-50 w-50">
+  <div class="relative group flex flex-col items-center w-full h-full">
+    <img
+      src={project.image[0]}
+      alt=""
+      class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 group-hover:blur-md group-hover:brightness-50"
+    />
+
+    <div
+      class="absolute w-full gap-4 inset-0 flex flex-col items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100"
+    >
+      <p class="text-xl text-zinc-100">{project.title}</p>
+      <p class="text-md text-zinc-100">
+        {project.year_start} - {project.year_end}
+      </p>
+      <button
+        class="rounded-lg border border-zinc-100 text-zinc-100 px-4 py-2 backdrop-blur-md"
+      >
+        Learn More
+      </button>
+      <div class="flex items-center gap-6">
+        {#if project.link_deployement != ""}
+          <a
+            target="_blank"
+            class="hover:scale-105 duration-300"
+            href={project.link_deployement}
+          >
+            <img alt="link" src={Link} />
+          </a>
+        {/if}
+        {#if project.link != ""}
+          <a
+            target="_blank"
+            class="hover:scale-105 duration-300"
+            href={project.link}
+          >
+            <img alt="gh" src={Github} />
+          </a>
+        {/if}
+      </div>
+    </div>
+  </div>
+</div>

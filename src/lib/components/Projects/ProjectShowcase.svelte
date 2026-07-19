@@ -1,6 +1,12 @@
 <script lang="ts">
   import Projects from "$lib/assets/data/projects.json";
+  import type { ProjectData } from "$lib/globals";
   import ProjectCard from "./ProjectCard.svelte";
+
+  const p_unknown = Projects as unknown;
+  const p_casted = p_unknown as ProjectData[];
+
+  console.log(p_casted);
 </script>
 
 <div class="flex flex-col items-center h-full">
@@ -10,8 +16,8 @@
   >
 
   <div class="grid lg:grid-cols-4 grid-cols-3 gap-6">
-    {#each Projects as project}
-      <ProjectCard />
+    {#each p_casted as project}
+      <ProjectCard {project} />
     {/each}
   </div>
 </div>
