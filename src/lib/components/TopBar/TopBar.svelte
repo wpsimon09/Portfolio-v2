@@ -6,7 +6,7 @@
 </script>
 
 <nav
-  class="fixed left-0 lg:top-4 z-40 flex w-full justify-center px-4"
+  class="fixed left-0 lg:top-4 flex w-full justify-center px-4 z-99"
   aria-label="Main navigation"
 >
   <div

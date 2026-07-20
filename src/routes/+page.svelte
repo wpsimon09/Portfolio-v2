@@ -6,20 +6,22 @@
   import TopBar from "$lib/components/TopBar/TopBar.svelte";
 </script>
 
-<main>
-  <section class="relative min-h-dvh snap-start">
+<main class="min-h-dvh snap-none lg:snap-y lg:snap-mandatory">
+  <section class="relative min-h-dvh lg:snap-start">
     <Title />
   </section>
 
-  <section class="min-h-dvh snap-start">
+  <section class="min-h-dvh flex items-center lg:snap-start">
     <AboutMe />
   </section>
 
-  <section class="lg:hidden block min-h-dvh snap-start">
+  <section
+    class="min-h-dvh flex flex-col items-center justify-center lg:snap-start"
+  >
     <ProjectsSection />
   </section>
 
-  <footer class="">
+  <footer>
     <Footer />
   </footer>
 </main>

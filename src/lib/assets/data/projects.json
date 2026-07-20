@@ -4,7 +4,15 @@
     "year_start": 2025,
     "year_end": 2025,
     "preview": "SIGGRAPH talk about my experience with the Slang shading language.",
+    "short_description": "Presented a SIGGRAPH talk on adopting the Slang shading language for modern rendering.",
     "description": "Presented at SIGGRAPH 2025 about my experience adopting the Slang shading language for modern rendering projects. Covered the reasons for choosing Slang, its strengths and current limitations, demonstrated how modules enabled sharing the same shader code between rasterization and ray tracing pipelines, and concluded with a showcase of buffer device addresses in Vulkan.",
+    "features": [
+      "Presented at SIGGRAPH 2025",
+      "Explained Slang adoption in production",
+      "Demonstrated shader module sharing",
+      "Covered rasterization and ray tracing integration",
+      "Showcased Vulkan buffer device addresses"
+    ],
     "tech_stack": [
       "Public Speaking"
     ],
@@ -20,7 +28,20 @@
     "year_start": 2024,
     "year_end": 2025,
     "preview": "Real-time Vulkan renderer with rasterization and path tracing support.",
+    "short_description": "A modern Vulkan renderer supporting both rasterization and real-time path tracing.",
     "description": "Developed a modern physically based renderer built on Vulkan, supporting both traditional rasterization and hardware-accelerated ray tracing. The engine features forward rendering, real-time path tracing, ray-traced shadows, scene editing with gizmos, material customization, large-scale homogeneous participating media rendering, Slang shaders, SPIR-V reflection, and multi-threaded asset loading.",
+    "features": [
+      "Forward rendering pipeline",
+      "Hardware-accelerated ray tracing",
+      "Real-time path tracing",
+      "Ray-traced shadows",
+      "Scene editor with gizmos",
+      "Physically based materials",
+      "Homogeneous participating media",
+      "Slang shader system",
+      "SPIR-V reflection",
+      "Multi-threaded asset loading"
+    ],
     "tech_stack": [
       "Vulkan API",
       "C++",
@@ -42,7 +63,15 @@
     "year_start": 2025,
     "year_end": 2025,
     "preview": "A web app showcasing open-source projects that use the Slang shading language.",
+    "short_description": "A searchable catalog of open-source projects using the Slang shading language.",
     "description": "Built and self-hosted a web application that catalogs open-source projects using the Slang shading language. The platform improves discoverability, helps developers learn from real-world codebases, and highlights the growing Slang ecosystem.",
+    "features": [
+      "Project discovery platform",
+      "Searchable project database",
+      "Self-hosted deployment",
+      "Azure SQL backend",
+      "Community-driven ecosystem showcase"
+    ],
     "tech_stack": [
       "SvelteKit",
       "Azure Database",
@@ -60,7 +89,16 @@
     "year_start": 2024,
     "year_end": 2024,
     "preview": "An Unreal Engine application for exploring human anatomy in real time.",
+    "short_description": "An interactive Unreal Engine application for exploring human anatomy in real time.",
     "description": "Developed an interactive anatomy visualization tool during my internship at Joint Research Center Zeeland. Optimized a 46-million-triangle model with over 2 GB of textures, reducing rendering time from 20 ms to 8 ms per frame. Added interactive simulations including heartbeat-driven blood flow, animated rib cage movement, a custom UI, and comprehensive MkDocs documentation for future maintenance.",
+    "features": [
+      "Optimized a 46M triangle model",
+      "Reduced frame time from 20 ms to 8 ms",
+      "Heartbeat simulation",
+      "Animated rib cage",
+      "Custom user interface",
+      "Comprehensive technical documentation"
+    ],
     "tech_stack": [
       "Unreal Engine",
       "Niagara",
@@ -81,7 +119,16 @@
     "year_start": 2024,
     "year_end": 2024,
     "preview": "A gamified platform that encourages students to socialize through collectible animals.",
+    "short_description": "A gamified platform that rewards students for attending social events.",
     "description": "Designed and developed a web platform that motivates students to attend social events and overcome social anxiety. Users unlock and collect animals in a 3D safari based on their event participation, combining gamification with community building.",
+    "features": [
+      "3D collectible animal safari",
+      "Event participation rewards",
+      "Microservice architecture",
+      "Supabase backend",
+      "Docker deployment",
+      "Built with Three.js"
+    ],
     "tech_stack": [
       "Three.js",
       "SvelteKit",
@@ -101,7 +148,16 @@
     "year_start": 2023,
     "year_end": 2024,
     "preview": "A custom-built OpenGL renderer supporting PBR, IBL, and model loading.",
+    "short_description": "A custom OpenGL renderer built for learning modern graphics programming.",
     "description": "Built a rendering engine and graphics framework from scratch in C++. The engine implements physically based rendering, image-based lighting, model loading, and serves as a foundation for experimenting with modern rendering techniques and engine architecture.",
+    "features": [
+      "Physically based rendering",
+      "Image-based lighting",
+      "Model loading",
+      "Modern OpenGL architecture",
+      "Reusable graphics framework",
+      "CMake build system"
+    ],
     "tech_stack": [
       "C++",
       "GLSL",
@@ -119,32 +175,20 @@
     "job": false
   },
   {
-    "title": "Ligplaatsen Zeeland",
-    "year_start": 2023,
-    "year_end": 2023,
-    "preview": "A Laravel platform for booking and managing boat berths.",
-    "description": "Developed a web application that allows users to browse, reserve, and manage boat berths online. Built using Laravel with a MySQL backend and deployed securely over SSH.",
-    "tech_stack": [
-      "Laravel",
-      "JavaScript",
-      "PHP",
-      "MySQL",
-      "SSH",
-      "Authentication"
-    ],
-    "link": "",
-    "link_deployement": "https://ligplaatsenzeeland.nl/",
-    "image": [
-      "projects/boat-parking.png"
-    ],
-    "job": false
-  },
-  {
     "title": "Graphics Programming Workshop",
     "year_start": 2025,
     "year_end": 2025,
     "preview": "Led a workshop introducing real-time rendering and graphics engine architecture.",
+    "short_description": "A hands-on workshop introducing modern real-time graphics programming.",
     "description": "Delivered a hands-on workshop at the 'We Are in IT Together' conference organized by HZ University of Applied Sciences. Introduced participants to the graphics pipeline, GPU buffers, graphics APIs, shading, and engine architecture. The workshop reached full capacity and received excellent feedback from attendees.",
+    "features": [
+      "Explained graphics pipeline",
+      "Introduced GPU buffers",
+      "Covered OpenGL fundamentals",
+      "Discussed engine architecture",
+      "Hands-on programming exercises",
+      "Delivered at a technology conference"
+    ],
     "tech_stack": [
       "C++",
       "GLSL",
@@ -160,29 +204,19 @@
     "job": false
   },
   {
-    "title": "Interactive Large-Scale Display",
-    "year_start": 2024,
-    "year_end": 2024,
-    "preview": "An interactive screen saver designed for one of the largest displays in the Netherlands.",
-    "description": "Created during a hackathon at Joint Research Center Zeeland, this interactive screen saver featured a glowing sphere that responded to clapping sounds and showcased animated institutional models across one of the largest public displays in the Netherlands.",
-    "tech_stack": [
-      "Unity",
-      "Blender",
-      "C#"
-    ],
-    "link": "https://cloud.unity.com/home/organizations/9071844740585/projects/e2c9e37c-376f-4454-aecf-747574321550/details?tab=services",
-    "link_deployement": "",
-    "image": [
-      "projects/hack.jpg"
-    ],
-    "job": false
-  },
-  {
     "title": "Curious Village",
     "year_start": 2023,
     "year_end": 2023,
     "preview": "An award-winning educational game that teaches children about online safety.",
+    "short_description": "An award-winning educational game that teaches children about online safety.",
     "description": "Developed an educational game that teaches children how to stay safe online by avoiding the sharing of personal information. The project was awarded first place in its class for its educational value and engaging gameplay.",
+    "features": [
+      "Educational gameplay",
+      "Online safety lessons",
+      "Canvas-based rendering",
+      "TypeScript implementation",
+      "First-place class award"
+    ],
     "tech_stack": [
       "TypeScript",
       "OOP",
@@ -194,23 +228,6 @@
       "projects/curious-village.png"
     ],
     "job": false
-  },
-  {
-    "title": "Class Bank Fund Manager",
-    "year_start": 2021,
-    "year_end": 2021,
-    "preview": "A desktop application for managing class finances.",
-    "description": "Developed during high school, this desktop application simplified tracking class income, expenses, and balances. The project provided practical experience with desktop application development and user interface design using UWP.",
-    "tech_stack": [
-      "C#",
-      "UWP",
-      "XAML"
-    ],
-    "link": "https://github.com/wpsimon09/RocnikovyProjekt-SPSE-BANK",
-    "link_deployement": "",
-    "image": [
-      "projects/spse-bank.png"
-    ],
-    "job": false
   }
+
 ]

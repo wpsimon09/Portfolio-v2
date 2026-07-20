@@ -2,6 +2,6 @@
   import ProjectShowcase from "./Projects/ProjectShowcase.svelte";
 </script>
 
-<div class="flex flex-col w-full items-center justify-center">
+<div class="w-full h-full relative flex flex-col items-center justify-center">
   <ProjectShowcase />
 </div>

@@ -10,7 +10,9 @@ export interface ProjectData {
   year_start: number;
   year_end: number;
   preview: string;
+  short_description: string;
   description: string;
+  features: Array<string>;
   tech_stack: Array<string>;
   link: string;
   link_deployement: string;

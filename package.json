@@ -31,6 +31,8 @@
 		"@takram/three-geospatial": "^0.9.1",
 		"@takram/three-geospatial-effects": "^0.6.4",
 		"dat.gui": "^0.7.9",
+		"flowbite": "^4.0.2",
+		"flowbite-svelte": "^1.33.1",
 		"postprocessing": "^6.39.2",
 		"three": "^0.185.0",
 		"three-good-godrays": "^0.12.0"
