@@ -22,7 +22,7 @@
     Click on project to show more info</span
   >
 
-  <div class=" grid lg:grid-cols-4 grid-cols-2 w-full">
+  <div class="grid lg:grid-cols-4 grid-cols-2 w-full gap-10">
     {#each p_casted as project}
       <div class="flex flex-col w-full items-center">
         <ProjectCard
