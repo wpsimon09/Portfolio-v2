@@ -9,6 +9,7 @@ type EventMap = {
   a_pressed: {};
   s_pressed: {};
   d_pressed: {};
+  pointermove: {};
 
   sun_changed: {
     newDirection: Vector3;

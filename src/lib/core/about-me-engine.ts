@@ -4,6 +4,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import type ISystem from "./system";
 import AboutMePage from "$lib/world/about-me-section";
 import EventBus from "./events-bus";
+import AboutMeLighting from "./about-me-lightning";
 
 export default class AboutMeEngine {
   private readonly canvas: HTMLCanvasElement;
@@ -23,7 +24,7 @@ export default class AboutMeEngine {
 
     this.camera = new THREE.PerspectiveCamera(
       75,
-      this.canvas.width / this.canvas.height,
+      this.canvas.clientWidth / this.canvas.clientHeight,
       0.1,
       1_000,
     );
@@ -38,7 +39,7 @@ export default class AboutMeEngine {
     });
 
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.setSize(this.canvas.width, this.canvas.height);
+    this.renderer.setSize(this.canvas.clientWidth, this.canvas.clientHeight);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -58,15 +59,18 @@ export default class AboutMeEngine {
     this.controls.minPolarAngle = 0.2;
     this.controls.maxPolarAngle = Math.PI - 0.2;
 
+    // Slightly left and above the object
+    this.camera.position.set(-0.7, 0.0, 3.2);
+
     this.controls.update();
 
     window.addEventListener("resize", this.resize);
   }
 
   public async Start(): Promise<void> {
-    const aboutMePage = new AboutMePage(this.eventBus);
+    const aboutMePage = new AboutMePage(this.camera, this.eventBus);
     this.subsystems.push(aboutMePage);
-
+    this.subsystems.push(new AboutMeLighting(this.eventBus));
     await Promise.all(this.subsystems.map((system) => system.Load()));
 
     this.subsystems.forEach((system) => {
@@ -99,13 +103,12 @@ export default class AboutMeEngine {
   };
 
   private resize = (): void => {
-    const width = this.canvas.width;
-    const height = this.canvas.height;
+    const width = this.canvas.clientWidth;
+    const height = this.canvas.clientHeight;
 
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
 
     this.renderer.setSize(width, height);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   };
 }
