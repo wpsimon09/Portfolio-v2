@@ -12,7 +12,7 @@
   let hovered = $state(false);
 </script>
 
-<div class="relative lg:h-70 lg:w-70 w-35 h-35">
+<div class="relative lg:h-70 lg:w-70 w-35 h-35 flex flex-col items-center m-4">
   <div class="relative group flex flex-col items-center w-full h-full">
     <img
       src={project.image[0]}
@@ -57,4 +57,5 @@
       </div>
     </div>
   </div>
+  <p class="lg:hidden flex text-sm text-white/60">{project.title}</p>
 </div>

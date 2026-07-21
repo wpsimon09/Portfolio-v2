@@ -11,7 +11,7 @@
     <Title />
   </section>
 
-  <section class="min-h-dvh lg:snap-start">
+  <section class="lg:min-h-dvh h-screen lg:snap-start">
     <AboutMe />
   </section>
 
