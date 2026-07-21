@@ -1,15 +1,23 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 import type ISystem from "./system";
 import AboutMePage from "$lib/world/about-me-section";
 import EventBus from "./events-bus";
 import AboutMeLighting from "./about-me-lightning";
+import { Effect, EffectPass } from "postprocessing";
+import { LensFlare } from "@takram/three-geospatial-effects/r3f";
+import { LensFlareEffect } from "@takram/three-geospatial-effects";
 
 export default class AboutMeEngine {
   private readonly canvas: HTMLCanvasElement;
 
   private renderer: THREE.WebGLRenderer;
+  private composer: EffectComposer;
   private scene: THREE.Scene;
   private camera: THREE.PerspectiveCamera;
   private controls: OrbitControls;
@@ -40,8 +48,23 @@ export default class AboutMeEngine {
 
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(this.canvas.clientWidth, this.canvas.clientHeight);
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.enabled = false;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 0.1;
+    this.renderer.setClearColor(THREE.Color.NAMES.white, 0.0);
+
+    this.composer = new EffectComposer(this.renderer);
+    this.composer.addPass(new RenderPass(this.scene, this.camera));
+    this.composer.addPass(
+      new UnrealBloomPass(
+        new THREE.Vector2(this.canvas.clientWidth, this.canvas.clientHeight),
+        0.1,
+        0.4,
+        1.2,
+      ),
+    );
+
+    this.composer.addPass(new OutputPass());
 
     this.controls = new OrbitControls(this.camera, this.canvas);
 
@@ -60,7 +83,7 @@ export default class AboutMeEngine {
     this.controls.maxPolarAngle = Math.PI - 0.2;
 
     // Slightly left and above the object
-    this.camera.position.set(-0.7, 0.0, 3.2);
+    this.camera.position.set(-1.0, 0.0, 3.2);
 
     this.controls.update();
 
@@ -70,7 +93,7 @@ export default class AboutMeEngine {
   public async Start(): Promise<void> {
     const aboutMePage = new AboutMePage(this.camera, this.eventBus);
     this.subsystems.push(aboutMePage);
-    this.subsystems.push(new AboutMeLighting(this.eventBus));
+    this.subsystems.push(new AboutMeLighting(this.renderer, this.eventBus));
     await Promise.all(this.subsystems.map((system) => system.Load()));
 
     this.subsystems.forEach((system) => {
@@ -99,7 +122,7 @@ export default class AboutMeEngine {
     });
 
     this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    this.composer.render();
   };
 
   private resize = (): void => {
@@ -110,5 +133,6 @@ export default class AboutMeEngine {
     this.camera.updateProjectionMatrix();
 
     this.renderer.setSize(width, height);
+    this.composer.setSize(width, height);
   };
 }

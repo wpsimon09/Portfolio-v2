@@ -7,16 +7,16 @@
 </script>
 
 <main class="min-h-dvh snap-none lg:snap-y lg:snap-mandatory">
-  <section class="relative min-h-dvh lg:snap-start">
+  <section class=" min-h-dvh lg:snap-start">
     <Title />
   </section>
 
-  <section class="lg:min-h-dvh h-screen lg:snap-start">
+  <section class="lg:min-h-dvh lg:h-screen lg:snap-start">
     <AboutMe />
   </section>
 
   <section
-    class="min-h-dvh flex flex-col items-center justify-center lg:snap-start"
+    class="lg:min-h-dvh flex flex-col items-center justify-center lg:snap-start"
   >
     <ProjectsSection />
   </section>

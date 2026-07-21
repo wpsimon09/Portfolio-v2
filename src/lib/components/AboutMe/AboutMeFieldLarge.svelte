@@ -5,7 +5,7 @@
   import LinkedIn from "$lib/assets/icons/linkedin-svgrepo-com.svg";
   import Cv_Icon from "$lib/assets/icons/cv.png";
   import Cv_Pdf from "$lib/assets/pdf/Simon Potocnak - CV.pdf";
-  import GitHub from "$lib/assets/icons/github-colour.png";
+  import GitHub from "$lib/assets/icons/github-142-svgrepo-com.svg";
   import { onMount } from "svelte";
   import { AboutMe } from "$lib";
   let hovered = $state(false);
@@ -20,43 +20,87 @@
       //portfolio.Stop();
     });
   });
+
+  class Social {
+    public name: string;
+    public img: string;
+    public url: string;
+
+    constructor(name: string, img: string, url: string) {
+      this.name = name;
+      this.img = img;
+      this.url = url;
+    }
+  }
+
+  let socials = new Array<Social>();
+  socials.push(
+    new Social(
+      "Linked in",
+      LinkedIn,
+      "https://www.linkedin.com/in/simonpotocnak/",
+    ),
+  );
+  socials.push(new Social("GitHub", GitHub, "https://github.com/wpsimon09"));
+  socials.push(new Social("Resume", Cv_Icon, Cv_Pdf));
 </script>
 
-<div class="px-10 flex items-center h-full w-full justify-center">
-  <div class="flex items-center w-full h-full">
-    <div class="h-2/3 p-10 w-1/3 flex flex-col items-center">
+<div
+  class="lg:px-10 flex flex-col lg:flex-row items-center w-full justify-center"
+>
+  <div class="lg:flex lg:flex-row flex-col items-center w-full">
+    <div class=" lg:p-10 p-2 lg:w-1/3 w-full flex flex-col items-center">
       <canvas
         id="about-me-canvas"
-        class="rounded-xl border border-zinc-500 w-full h-full"
+        class="rounded-xl border border-zinc-500 h-100 lg:h-200 w-full hover:cursor-pointer"
       >
       </canvas>
+      <p class="text-lg text-white/40">Rotate Me :)</p>
     </div>
-    <div class="w-2/3 flex justify-center">
-      <div class="flex flex-col w-2/3">
-        <h1 class="text-6xl text-white">About me</h1>
-        <div class="w-full flex text-3xl mt-4 text-slate-100">
-          <div class=" text-left">
-            <div class="w-full flex flex-col shadow-2xs">
-              <p>My name is Simon and I am {age} years old from Slovakia</p>
+    <div class="lg:w-2/3 w-full flex justify-center">
+      <div class="lg:text-2xl text-md flex flex-col w-full px-4 lg:w-2/3">
+        <h1
+          class="lg:text-6xl text-xl font-bold bg-linear-to-r transition text-white"
+        >
+          About Me
+        </h1>
+        <div class="mt-3 flex text-white/85 flex-col gap-4">
+          <p>My name is Simon, and I am a software developer.</p>
 
-              <p>
-                I am software developer in fields of computer graphics using
-                Vulkan API and C++
-              </p>
+          <p>
+            I received my bachelor's degree in Software Engineering from HZ
+            University, and I am currently pursuing a master's degree in
+            Computer Graphics at Breda University of Applied Sciences.
+          </p>
 
-              <p>
-                In my free time I like to play guitar, tinker with raspberry PI,
-                go to gym or read.
-              </p>
-              <div class="w-[80%] my-4 h-0.5 bg-white/13"></div>
-              <p>
-                I have recieved my Bachelors degree in software engineering from
-                HZ University and I am currently doing my masters in computer
-                graphics at Breda University
+          <p>
+            I specialize in computer graphics using C++ and the Vulkan API. In
+            my free time, I enjoy playing the guitar, experimenting with
+            Raspberry Pi projects, going to the gym, and reading.
+          </p>
+        </div>
+        <h1
+          class="lg:text-3xl mt-4 text-xl font-bold bg-linear-to-r text-white hover:cursor-default duration-700 bg-clip-text text-transparent"
+        >
+          More info
+        </h1>
+        <div class="mt-4 flex items-center gap-10">
+          {#each socials as social}
+            <div
+              class="lg:w-12 lg:h-12 h-10 w-10 border hover:scale-110 duration-150 rounded-full flex flex-col items-center"
+            >
+              <a href={social.url}>
+                <img alt={social.name} src={social.img} />
+              </a>
+              <p class="text-white text-sm">
+                {social.name}
               </p>
             </div>
-          </div>
+          {/each}
         </div>
+        <div
+          class="text-white grid grid-rows-1 grid-cols-5 mt-2 gap-3 w-full h-40 overflow-x-auto"
+        ></div>
       </div>
     </div>
   </div>

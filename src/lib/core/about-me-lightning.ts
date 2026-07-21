@@ -1,14 +1,42 @@
-import { DirectionalLight, type Scene } from "three";
-import ISystem from "./system";
-import { degToRad } from "three/src/math/MathUtils.js";
+import {
+  DirectionalLight,
+  PMREMGenerator,
+  Texture,
+  type Scene,
+  type TextureEventMap,
+  type WebGLRenderer,
+} from "three";
 
+import ISystem from "./system";
+import type EventBus from "./events-bus";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 export default class AboutMeLighting extends ISystem {
-  AddToScene(scene: Scene): void {
-    let sun = new DirectionalLight(0xffffff, 1.0);
-    sun.position.z = 20;
-    sun.position.y = 10;
-    scene.add(sun);
+  private renderer: WebGLRenderer;
+  private envMap!: Texture<unknown, TextureEventMap>;
+
+  constructor(renderer: WebGLRenderer, eventBus: EventBus) {
+    super(eventBus);
+    this.renderer = renderer;
   }
+
+  AddToScene(scene: Scene): void {
+    const sun = new DirectionalLight(0xffffff, 28.0);
+    sun.position.set(0, 10, 10);
+    //scene.add(sun);
+    scene.environment = this.envMap;
+    scene.environmentIntensity = 10;
+  }
+
   Update(dt: DOMHighResTimeStamp): void {}
+
   Render(): void {}
+
+  async Load(): Promise<void> {
+    const pmremGenerator = new PMREMGenerator(this.renderer);
+    pmremGenerator.compileEquirectangularShader();
+
+    const texture = await new HDRLoader().loadAsync("/textures/background.hdr");
+
+    this.envMap = pmremGenerator.fromEquirectangular(texture).texture;
+  }
 }

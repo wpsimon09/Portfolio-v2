@@ -2,6 +2,10 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+@theme {
+  --font-default: "Fira Sans";
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -16,6 +20,7 @@ body {
   margin: 0;
   overflow-x: hidden;
   background: #18181b;
+  @apply font-default;
 }
 
 @plugin 'flowbite/plugin';
