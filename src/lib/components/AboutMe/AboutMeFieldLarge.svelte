@@ -46,13 +46,13 @@
 </script>
 
 <div
-  class="lg:px-10 flex flex-col lg:flex-row items-center w-full justify-center"
+  class="lg:px-10 flex flex-col lg:flex-row items-center w-full h-full justify-center"
 >
   <div class="lg:flex lg:flex-row flex-col items-center w-full">
     <div class=" lg:p-10 p-2 lg:w-1/3 w-full flex flex-col items-center">
       <canvas
         id="about-me-canvas"
-        class="rounded-xl border border-zinc-500 h-100 lg:h-200 w-full hover:cursor-pointer"
+        class="rounded-xl border border-zinc-500 h-100 lg:h-150 w-full hover:cursor-pointer"
       >
       </canvas>
       <p class="text-lg text-white/40">Rotate Me :)</p>
