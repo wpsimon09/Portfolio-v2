@@ -20,9 +20,9 @@
 
 <div class="flex flex-col items-center justify-self-center w-full lg:w-2/3">
   <div class="lg:px-0 px-7 w-full felx flex-col">
-    <h1 class="text-2xl lg:text-4xl self-start text-white">Projects</h1>
+    <h1 class="text-2xl lg:text-4xl self-start text-white">My work</h1>
     <span class="mb-1 text-slate-50/35 self-start">
-      Click on project to show more info</span
+      Click/hover on project to show more info</span
     >
   </div>
 

@@ -206,8 +206,8 @@ export default class AtmosphereSystem extends ISystem {
 
   private UpdateSunDirection(): void {
     const cosElevation = Math.cos(this._sunElevation);
-    console.log("Elevation:", THREE.MathUtils.radToDeg(this._sunAzimuth));
-    console.log("Azimuth:", THREE.MathUtils.radToDeg(this._sunElevation));
+    //console.log("Elevation:", THREE.MathUtils.radToDeg(this._sunAzimuth));
+    //console.log("Azimuth:", THREE.MathUtils.radToDeg(this._sunElevation));
     this._targetSunDirection
       .copy(this._east)
       .multiplyScalar(cosElevation * Math.sin(this._sunAzimuth))

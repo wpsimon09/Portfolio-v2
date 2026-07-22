@@ -12,7 +12,9 @@
   let hovered = $state(false);
 </script>
 
-<div class="relative lg:h-65 lg:w-65 w-35 h-35 flex flex-col items-center m-4">
+<div
+  class="relative lg:h-65 lg:w-65 w-35 h-35 flex flex-col items-center m-4 hover:cursor-pointer"
+>
   <div
     class="relative group flex flex-col items-center w-full h-full rounded-lg {project.job
       ? 'border border-amber-300'
@@ -25,7 +27,7 @@
       }}
       src={project.image[0]}
       alt=""
-      class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:blur-sm group-hover:brightness-50"
+      class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:blur-sm group-hover:brightness-50 lg:p-1"
     />
 
     <div

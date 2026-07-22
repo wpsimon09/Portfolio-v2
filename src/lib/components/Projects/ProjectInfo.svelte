@@ -65,7 +65,7 @@
         </div>
 
         <div class="flex items-center lg:text-xl mt-4">
-          <h2 class="text-white/80 font-bold">Acquired skills</h2>
+          <h2 class="text-white/80 font-bold">Acquired skills:</h2>
         </div>
 
         <div
@@ -73,7 +73,7 @@
         >
           {#each project.tech_stack as skill}
             <div
-              class="flex-none rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-sm lg:text-base text-white transition-colors hover:bg-white/10 whitespace-nowrap"
+              class=" hover:cursor-default flex-none rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-sm lg:text-base text-white transition-colors hover:bg-white/10 whitespace-nowrap"
             >
               {skill}
             </div>
@@ -81,13 +81,13 @@
         </div>
 
         <div class="flex items-center lg:text-xl mt-5">
-          <h2 class="text-white/80 font-bold">Notable features</h2>
+          <h2 class="text-white/80 font-bold">Notable features:</h2>
         </div>
 
         <div class="lg:grid lg:grid-cols-3 lg:gap-3 mt-3 flex flex-col gap-4">
           {#each project.features as feature}
             <div
-              class="flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-center text-sm lg:text-base text-white transition-colors hover:bg-white/10"
+              class=" hover:cursor-default flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-center text-sm lg:text-base text-white transition-colors hover:bg-white/10"
             >
               {feature}
             </div>
@@ -104,7 +104,7 @@
     </div>
   </div>
   <button
-    class="self-center border mb-4 lg:mb-10 border-white rounded-xl lg:py-2 lg:px-4 py-1 px-3 hover:text-red-500 duration-300 text-white"
+    class="hover:cursor-pointer self-center border mb-4 lg:mb-10 border-white rounded-xl lg:py-2 lg:px-4 py-1 px-3 hover:border-red-500 hover:text-red-500 duration-300 text-white"
     onclick={() => {
       onclose();
     }}

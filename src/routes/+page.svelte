@@ -5,6 +5,7 @@
   import ProjectsSection from "$lib/components/ProjectsSection.svelte";
   import Title from "$lib/components/Title.svelte";
   import TopBar from "$lib/components/TopBar/TopBar.svelte";
+  console.log("Nothing to see here, have a nice day :D");
 
   function observeSection(node: HTMLElement) {
     const observer = new IntersectionObserver(

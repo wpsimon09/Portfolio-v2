@@ -7,6 +7,6 @@
 </script>
 
 <TopBar />
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head><link rel="icon" href={favicon} />Simon's portfolio</svelte:head>
 
 {@render children()}

@@ -40,6 +40,41 @@
   ],
   "job": true
 },
+{
+  "title": "RTX in 1 Hour",
+  "year_start": 2026,
+  "year_end": 2026,
+  "preview": "A GPU-accelerated path tracer built during the RTX in 1 Hour workshop using Vulkan and Slang.",
+  "short_description": "A real-time Vulkan path tracer implemented in C++ using GPU ray tracing techniques and Slang shaders.",
+  "description": "I have hosted a workshop at the We Are In IT Together conference in order to teach participants how basic path tracing works. Participants were provided with a boilerplate Vulkan application and a lightweight Slang framework which handles intersection tests, material / scene definitions and more.  The workshop covered the fundamentals of the light transport equation, Monte Carlo integration, BRDFs, and parallel GPU programming. The final renderer supports diffuse and Phong materials with progressive path tracing.",
+  "features": [
+    "Implemented a GPU path tracer in Vulkan",
+    "Progressive Monte Carlo path tracing",
+    "Diffuse (Lambertian) material model",
+    "Phong reflection model",
+    "GPU shader implementation using Slang",
+    "Interactive camera navigation",
+    "Real-time progressive rendering"
+  ],
+  "tech_stack": [
+    "C++20",
+    "Vulkan",
+    "Slang",
+    "GLSL",
+    "GPU Programming",
+    "Path Tracing",
+    "Monte Carlo Rendering",
+    "Physically Based Rendering (PBR)",
+    "Cross-platform Development"
+  ],
+  "link": "https://github.com/wpsimon09/Ray-Tracing-In-One-Hour",
+  "link_deployement": "presentations/presentation-1.pdf",
+  "image": [
+    "projects/rtx-in-one-hour.png"
+    
+  ],
+  "job": false
+},
   {
     "title": "SIGGRAPH Talk",
     "year_start": 2025,
