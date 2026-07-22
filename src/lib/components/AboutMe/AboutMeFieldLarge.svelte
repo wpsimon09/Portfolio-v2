@@ -58,7 +58,9 @@
       <p class="text-lg text-white/40">Rotate Me :)</p>
     </div>
     <div class="lg:w-2/3 w-full flex justify-center">
-      <div class="lg:text-2xl text-md flex flex-col w-full px-4 lg:w-2/3">
+      <div
+        class="lg:text-2xl text-md flex flex-col w-full lg:px-4 px-5 lg:w-2/3"
+      >
         <h1
           class="lg:text-6xl text-xl font-bold bg-linear-to-r transition text-white"
         >
@@ -89,7 +91,7 @@
             <div
               class="lg:w-12 lg:h-12 h-10 w-10 border hover:scale-110 duration-150 rounded-full flex flex-col items-center"
             >
-              <a href={social.url}>
+              <a href={social.url} target="_blank">
                 <img alt={social.name} src={social.img} />
               </a>
               <p class="text-white text-sm">

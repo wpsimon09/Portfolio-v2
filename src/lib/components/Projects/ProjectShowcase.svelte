@@ -27,16 +27,17 @@
   </div>
 
   <div
-    class="grid lg:grid-rows-2 lg:grid-cols-4 grid-cols-2 w-full lg:overflow-x-auto lg:gap-4 gap-2"
+    class="
+    grid grid-cols-2 gap-2
+    lg:grid-flow-col lg:grid-rows-2 lg:grid-cols-none
+    lg:auto-cols-[minmax(280px,1fr)]
+    lg:gap-4 lg:overflow-x-auto
+    w-full
+  "
   >
     {#each p_casted as project}
       <div class="flex flex-col w-full items-center gap-4">
-        <ProjectCard
-          {project}
-          onShowMore={() => {
-            OnShowProject(project);
-          }}
-        />
+        <ProjectCard {project} onShowMore={() => OnShowProject(project)} />
       </div>
     {/each}
   </div>

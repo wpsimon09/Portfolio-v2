@@ -83,7 +83,7 @@ export default class AboutMeEngine {
     this.controls.maxPolarAngle = Math.PI - 0.2;
 
     // Slightly left and above the object
-    this.camera.position.set(-1.0, 0.0, 3.2);
+    this.camera.position.set(-1.0, 0.0, 4.7);
 
     this.controls.update();
 

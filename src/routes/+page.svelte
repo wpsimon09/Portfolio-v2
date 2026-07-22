@@ -1,24 +1,68 @@
 <script lang="ts">
   import AboutMe from "$lib/components/AboutMe.svelte";
+  import Blog from "$lib/components/Blog.svelte";
   import Footer from "$lib/components/Footer.svelte";
   import ProjectsSection from "$lib/components/ProjectsSection.svelte";
   import Title from "$lib/components/Title.svelte";
   import TopBar from "$lib/components/TopBar/TopBar.svelte";
+
+  function observeSection(node: HTMLElement) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+
+        const newHash = `#${node.id}`;
+
+        if (window.location.hash !== newHash) {
+          history.replaceState(null, "", newHash);
+        }
+      },
+      {
+        threshold: 0.55,
+      },
+    );
+
+    observer.observe(node);
+
+    return {
+      destroy() {
+        observer.disconnect();
+      },
+    };
+  }
 </script>
 
-<main class="min-h-dvh snap-none lg:snap-y lg:snap-mandatory">
-  <section class=" min-h-dvh lg:snap-start">
+<main class="snap-none lg:snap-y lg:snap-mandatory">
+  <section
+    use:observeSection
+    id="Title"
+    class="hidden lg:block min-h-dvh lg:snap-start"
+  >
     <Title />
   </section>
 
-  <section class="lg:min-h-dvh lg:h-screen lg:snap-start">
+  <section
+    use:observeSection
+    id="About"
+    class="lg:min-h-dvh lg:h-screen lg:snap-start"
+  >
     <AboutMe />
   </section>
 
   <section
+    use:observeSection
+    id="Projects"
     class="lg:min-h-dvh flex flex-col items-center justify-center lg:snap-start"
   >
     <ProjectsSection />
+  </section>
+
+  <section
+    use:observeSection
+    id="Blog"
+    class="min-h-dvh w-full flex flex-col items-center lg:snap-start"
+  >
+    <Blog />
   </section>
 
   <footer>

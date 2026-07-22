@@ -2,8 +2,40 @@
   import TopBarItem from "./TopBarItem.svelte";
   import GithubIcon from "$lib/assets/icons/github.svg";
 
-  const menuBarItems = ["Title", "About", "Projects", "Blog"];
+  import { page } from "$app/state";
+  import url from "$lib/url";
+
+  let width = $state(0);
+  let hash = "";
+
+  function updateHash() {
+    hash = window.location.hash;
+  }
+
+  $effect(() => {
+    updateHash();
+
+    window.addEventListener("hashchange", updateHash);
+  });
+
+  let onMobile = $derived(width > 1024);
+  let menuBarItems = $derived(
+    onMobile
+      ? [
+          { name: "Title", href: "#Title" },
+          { name: "About", href: "#About" },
+          { name: "Projects", href: "#Projects" },
+          { name: "Blog", href: "#Blog" },
+        ]
+      : [
+          { name: "About", href: "#About" },
+          { name: "Projects", href: "#Projects" },
+          { name: "Blog", href: "#Blog" },
+        ],
+  );
 </script>
+
+<svelte:window bind:innerWidth={width} />
 
 <nav
   class="fixed left-0 lg:top-4 flex w-full justify-center px-4 z-99"
@@ -19,7 +51,7 @@
     </div>
 
     {#each menuBarItems as menuItem}
-      <TopBarItem name={menuItem} />
+      <TopBarItem {...menuItem} selected={menuItem.href == $url.hash} />
     {/each}
   </div>
 </nav>

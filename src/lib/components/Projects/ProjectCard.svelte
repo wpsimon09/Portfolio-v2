@@ -12,8 +12,12 @@
   let hovered = $state(false);
 </script>
 
-<div class="relative lg:h-70 lg:w-70 w-35 h-35 flex flex-col items-center m-4">
-  <div class="relative group flex flex-col items-center w-full h-full">
+<div class="relative lg:h-65 lg:w-65 w-35 h-35 flex flex-col items-center m-4">
+  <div
+    class="relative group flex flex-col items-center w-full h-full rounded-lg {project.job
+      ? 'border border-amber-300'
+      : ``}"
+  >
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <img
       onclick={() => {
@@ -21,7 +25,7 @@
       }}
       src={project.image[0]}
       alt=""
-      class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 group-hover:blur-md group-hover:brightness-50"
+      class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:blur-sm group-hover:brightness-50"
     />
 
     <div
@@ -31,6 +35,9 @@
       <p class="text-md text-zinc-100">
         {project.year_start} - {project.year_end}
       </p>
+      {#if project.job}
+        <p class="text-amber-300">Work experience</p>
+      {/if}
       <button
         class="rounded-lg hover:border-4 hover:cursor-pointer duration-200 border border-zinc-100 text-zinc-100 px-4 py-2 backdrop-blur-md"
         onclick={() => {
@@ -61,5 +68,10 @@
       </div>
     </div>
   </div>
-  <p class="lg:hidden flex text-sm text-white/60">{project.title}</p>
+  <div class="lg:hidden flex text-sm text-white/60 flex-col items-center">
+    <p>{project.title}</p>
+    {#if project.job}
+      <p class="text-amber-300">Work experience</p>
+    {/if}
+  </div>
 </div>

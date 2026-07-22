@@ -1,5 +1,46 @@
 [
   {
+  "title": "GSYDigital3D",
+  "year_start": 2025,
+  "year_end": 2026,
+  "preview": "A real-time GPU-powered simulator for validating and visualizing 3D food printing.",
+  "short_description": "A custom C++ and Vulkan application that simulates 3D food printing in real time using GPU compute shaders.",
+  "description": "Graduation internship at Gastronology where I built real-time simulation engine for 3D food printing completely from scratch. Designed a modular rendering engine using Vulkan and C++20, implemented GPU-based fluid simulation with compute shaders, created a G-code parser and editor, and built tools for validating, correcting, and exporting printable G-code. The application enables rapid virtual testing of food prints, reducing material waste and accelerating product development. ",
+  "features": [
+    "Built a custom Vulkan rendering engine",
+    "Real-time GPU fluid simulation using compute shaders",
+    "G-code parsing, visualization and editing",
+    "Interactive simulation parameter controls",
+    "Automatic print validation and correction",
+    "Export corrected G-code for physical printers"
+  ],
+  "tech_stack": [
+    "C++20",
+    "Vulkan",
+    "Slang",
+    "Dear ImGui",
+    "Vulkan Memory Allocator",
+    "Compute Shaders",
+    "GPU Programming",
+    "Fluid dynamics",
+    "Cross platform development"
+  ],
+  "link": "",
+  "link_deployement": "",
+  "image": [
+    "projects/food-printing-0.png",
+    "projects/food-printing-1.png",
+    "projects/food-printing-2.png",
+    "projects/food-printing-3.png",
+    "projects/food-printing-4.png",
+    "projects/food-printing-5.png",
+    "projects/food-printing-6.png",
+    "projects/food-printing-7.png"
+
+  ],
+  "job": true
+},
+  {
     "title": "SIGGRAPH Talk",
     "year_start": 2025,
     "year_end": 2025,
@@ -26,7 +67,7 @@
   {
     "title": "Vulkan RTX Renderer",
     "year_start": 2024,
-    "year_end": 2025,
+    "year_end": 2026,
     "preview": "Real-time Vulkan renderer with rasterization and path tracing support.",
     "short_description": "A modern Vulkan renderer supporting both rasterization and real-time path tracing.",
     "description": "Developed a modern physically based renderer built on Vulkan, supporting both traditional rasterization and hardware-accelerated ray tracing. The engine features forward rendering, real-time path tracing, ray-traced shadows, scene editing with gizmos, material customization, large-scale homogeneous participating media rendering, Slang shaders, SPIR-V reflection, and multi-threaded asset loading.",
@@ -54,7 +95,9 @@
     "image": [
       "projects/vulkan-rtx-0.png",
       "projects/vulkan-rtx-1.png",
-      "projects/vulkan-rtx-2.png"
+      "projects/vulkan-rtx-2.png",
+      "projects/vulkan-rtx-3.png",
+      "projects/vulkan-rtx-4.png"
     ],
     "job": false
   },
@@ -87,7 +130,7 @@
   {
     "title": "Virtual Anatomy",
     "year_start": 2024,
-    "year_end": 2024,
+    "year_end": 2025,
     "preview": "An Unreal Engine application for exploring human anatomy in real time.",
     "short_description": "An interactive Unreal Engine application for exploring human anatomy in real time.",
     "description": "Developed an interactive anatomy visualization tool during my internship at Joint Research Center Zeeland. Optimized a 46-million-triangle model with over 2 GB of textures, reducing rendering time from 20 ms to 8 ms per frame. Added interactive simulations including heartbeat-driven blood flow, animated rib cage movement, a custom UI, and comprehensive MkDocs documentation for future maintenance.",
@@ -112,7 +155,7 @@
       "projects/virtual-anatomy-0.jpg",
       "projects/virtual-anatomy-1.jpg"
     ],
-    "job": false
+    "job": true
   },
   {
     "title": "Hangout Safari",
@@ -176,8 +219,8 @@
   },
   {
     "title": "Basics of OpenGL",
-    "year_start": 2025,
-    "year_end": 2025,
+    "year_start": 2024,
+    "year_end": 2024,
     "preview": "Led a workshop introducing real-time rendering and graphics engine architecture.",
     "short_description": "A hands-on workshop introducing modern real-time graphics programming.",
     "description": "Delivered a hands-on workshop at the 'We Are in IT Together' conference organized by HZ University of Applied Sciences. Introduced participants to the graphics pipeline, GPU buffers, graphics APIs, shading, and engine architecture. The workshop reached full capacity and received excellent feedback from attendees.",

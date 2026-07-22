@@ -1,13 +1,23 @@
 <script lang="ts">
-  let { name = "Unknown", selected = false } = $props();
+  let {
+    name = "Unknown",
+    href = "#",
+    selected = false,
+  }: {
+    name?: string;
+    href?: string;
+    selected?: boolean;
+  } = $props();
 
   let hovered = $state(false);
 
   const active = $derived(hovered || selected);
 </script>
 
-<button
-  class="flex h-10 flex-col justify-center rounded-2xl pl-1 text-white"
+<a
+  {href}
+  class="flex h-10 flex-col justify-center rounded-2xl px-1 text-white"
+  aria-current={selected ? "page" : undefined}
   onmouseenter={() => (hovered = true)}
   onmouseleave={() => (hovered = false)}
 >
@@ -20,4 +30,4 @@
     class:scale-x-100={active}
     class:scale-x-0={!active}
   ></div>
-</button>
+</a>

@@ -28,9 +28,12 @@
   <div class=" flex flex-col w-full h-full p-4 lg:p-10">
     <div class="px-4">
       <div class="w-full flex justify-between items-center">
-        <h1 class="text-xl lg:text-3xl font-bold text-zinc-100/85 my-2 w-2/3">
-          {project.title}
-        </h1>
+        <div class="flex flex-col w-2/3">
+          <h1 class="text-xl lg:text-3xl font-bold text-zinc-100/85 w-full">
+            {project.title}
+          </h1>
+          <p class="text-white">{project.year_start} - {project.year_end}</p>
+        </div>
 
         <div class="flex items-center mr-2 gap-4">
           {#if project.link_deployement != ""}
@@ -53,10 +56,10 @@
           {/if}
         </div>
       </div>
-      <div class="w-40 h-px bg-white/30"></div>
+      <div class="w-40 h-px lg:h-3px bg-white/30"></div>
 
       <!-- Main content -->
-      <div class="overflow-y-auto mt-4 h-100 lg:h-150">
+      <div class="overflow-y-scroll mt-4 h-100 lg:h-145">
         <div class="text-white self-center w-full text-md lg:text-xl my-2">
           {project.description}
         </div>
@@ -65,12 +68,28 @@
           <h2 class="text-white/80 font-bold">Acquired skills</h2>
         </div>
 
-        <div class="flex items-center overflow-x-auto gap-2 mt-2">
+        <div
+          class="flex items-center gap-2 mt-3 overflow-x-auto scrollbar-thin"
+        >
           {#each project.tech_stack as skill}
             <div
-              class="flex-none lg:text-lg text-sm text-white p-2 border border-amber-50 rounded-2xl"
+              class="flex-none rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-sm lg:text-base text-white transition-colors hover:bg-white/10 whitespace-nowrap"
             >
               {skill}
+            </div>
+          {/each}
+        </div>
+
+        <div class="flex items-center lg:text-xl mt-5">
+          <h2 class="text-white/80 font-bold">Notable features</h2>
+        </div>
+
+        <div class="lg:grid lg:grid-cols-3 lg:gap-3 mt-3 flex flex-col gap-4">
+          {#each project.features as feature}
+            <div
+              class="flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-3 py-2 text-center text-sm lg:text-base text-white transition-colors hover:bg-white/10"
+            >
+              {feature}
             </div>
           {/each}
         </div>
