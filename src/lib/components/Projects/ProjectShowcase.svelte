@@ -18,10 +18,8 @@
   }
 </script>
 
-<div
-  class="flex flex-col items-center justify-self-center h-full w-full lg:w-2/3"
->
-  <div class="w-full felx flex-col">
+<div class="flex flex-col items-center justify-self-center w-full lg:w-2/3">
+  <div class="lg:px-0 px-7 w-full felx flex-col">
     <h1 class="text-2xl lg:text-4xl self-start text-white">Projects</h1>
     <span class="mb-1 text-slate-50/35 self-start">
       Click on project to show more info</span
@@ -29,7 +27,7 @@
   </div>
 
   <div
-    class="grid lg:grid-rows-2 lg:grid-cols-4 grid-cols-2 w-full lg:overflow-x-auto"
+    class="grid lg:grid-rows-2 lg:grid-cols-4 grid-cols-2 w-full lg:overflow-x-auto lg:gap-4 gap-2"
   >
     {#each p_casted as project}
       <div class="flex flex-col w-full items-center gap-4">
@@ -43,14 +41,15 @@
     {/each}
   </div>
 </div>
-{#if currentProject != null}
+{#if currentProject !== null}
   <div
     transition:fade
-    class="absolute pointer-events-none z-50 h-screen w-screen bg-white/30 backdrop-blur-md"
+    class="fixed inset-0 z-50 bg-white/30 backdrop-blur-md"
   ></div>
+
   <div
     transition:fly
-    class="absolute inset-0 z-50 flex items-center justify-center p-6"
+    class="fixed inset-0 z-51 flex items-center justify-center overflow-y-auto p-2 lg:p-6"
   >
     <ProjectInfo project={currentProject} onclose={OnCloseProject} />
   </div>

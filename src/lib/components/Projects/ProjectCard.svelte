@@ -14,14 +14,18 @@
 
 <div class="relative lg:h-70 lg:w-70 w-35 h-35 flex flex-col items-center m-4">
   <div class="relative group flex flex-col items-center w-full h-full">
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
     <img
+      onclick={() => {
+        onShowMore(project);
+      }}
       src={project.image[0]}
       alt=""
       class="absolute rounded-xl border border-zinc-800 inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 group-hover:blur-md group-hover:brightness-50"
     />
 
     <div
-      class="absolute w-full gap-4 inset-0 flex flex-col items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100"
+      class="hidden lg:flex absolute w-full gap-4 inset-0 flex-col items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100"
     >
       <p class="text-xl text-zinc-100">{project.title}</p>
       <p class="text-md text-zinc-100">

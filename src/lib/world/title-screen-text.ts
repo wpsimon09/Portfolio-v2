@@ -17,7 +17,7 @@ export default class TitleScreenText extends ISystem {
 
   async Load(): Promise<void> {
     const [titleText, name] = await Promise.all([
-      CreateTextMesh("Simon`s", 18),
+      CreateTextMesh("Simon's", 18),
       CreateTextMesh("Portfolio ", 25),
     ]);
 
