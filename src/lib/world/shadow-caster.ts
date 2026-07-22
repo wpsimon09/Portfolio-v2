@@ -6,7 +6,7 @@ import * as THREE from "three";
 export default class ShadowCaster extends ISystem {
   private _sunDirection: THREE.Vector3;
   private _sun: THREE.DirectionalLight;
-  private _distance = 500;
+  private _distance = 300;
   constructor(eventBus: EventBus, sunDirection: THREE.Vector3) {
     super(eventBus);
 

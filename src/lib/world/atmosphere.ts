@@ -52,8 +52,8 @@ export default class AtmosphereSystem extends ISystem {
 
   private _elapsed = 0;
 
-  private _sunAzimuth = degToRad(-10); // left/right angle
-  private _sunElevation = degToRad(4); // up/down angle
+  private _sunAzimuth = degToRad(0); // left/right angle
+  private _sunElevation = degToRad(0); // up/down angle
   private _sunMoveStep = degToRad(5);
 
   private _east = new THREE.Vector3();
@@ -104,6 +104,9 @@ export default class AtmosphereSystem extends ISystem {
 
     this._sunLight.target.position.copy(this._position);
 
+    this._sunAzimuth = degToRad(40);
+    this._sunElevation = degToRad(14.49);
+
     //=========================================
     // Register events
     this._eventBus.on("w_pressed", ({}) => {
@@ -123,7 +126,6 @@ export default class AtmosphereSystem extends ISystem {
   AddToScene(scene: THREE.Scene): void {
     scene.add(this._skyLight);
     scene.add(this._sunLight);
-
     scene.add(this._skyMesh);
   }
 
@@ -204,8 +206,8 @@ export default class AtmosphereSystem extends ISystem {
 
   private UpdateSunDirection(): void {
     const cosElevation = Math.cos(this._sunElevation);
-    // console.log(this._sunAzimuth);
-    // console.log(this._sunElevation);
+    console.log("Elevation:", THREE.MathUtils.radToDeg(this._sunAzimuth));
+    console.log("Azimuth:", THREE.MathUtils.radToDeg(this._sunElevation));
     this._targetSunDirection
       .copy(this._east)
       .multiplyScalar(cosElevation * Math.sin(this._sunAzimuth))

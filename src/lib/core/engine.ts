@@ -29,6 +29,7 @@ import ShadowCaster from "$lib/world/shadow-caster";
 import LightHouse from "$lib/world/light-house";
 import { GodraysPass } from "three-good-godrays";
 import { shadow } from "three/tsl";
+import Lightning from "./lightning";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -117,6 +118,7 @@ export default class Engine {
     this._subsystems.push(new Island(this._eventBus));
     this._subsystems.push(new Birds(this._eventBus));
     this._subsystems.push(new Terrain(this._eventBus));
+    this._subsystems.push(new Lightning(this._renderer, this._eventBus));
 
     const shadowCaster = new ShadowCaster(
       this._eventBus,
@@ -184,14 +186,14 @@ export default class Engine {
     //this._effectComposer.addPass(bloomPass);
 
     const params = {
-      density: 1 / 64,
-      maxDensity: 0.12,
-      edgeStrength: 40,
-      edgeRadius: 0.8,
-      distanceAttenuation: 5,
+      density: 1 / 150,
+      maxDensity: 0.65,
+      edgeStrength: 50,
+      edgeRadius: 9.2,
+      distanceAttenuation: 3,
       color: new THREE.Color(0xffffff),
       raymarchSteps: 80,
-      blur: false,
+      blur: true,
       gammaCorrection: true,
     };
 

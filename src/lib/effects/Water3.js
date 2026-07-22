@@ -297,7 +297,7 @@ class Water3 extends Mesh {
             // sample the transmitance here 
             vec3 T = GetTransmittance();
             
-            vec3 outgoingLight = albedo;// * T;
+            vec3 outgoingLight = albedo * T;
 
             gl_FragColor = vec4( outgoingLight, alpha );
 

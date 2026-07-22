@@ -3,8 +3,8 @@
   import { onMount } from "svelte";
 
   let isLoading = $state(true);
-  /**
-   
+
+  /*
   onMount(() => {
     let portfolio = new Portfolio();
     portfolio.Run().then(() => {
@@ -12,7 +12,6 @@
       isLoading = false;
     });
   });
-  
   */
   let controls = ["W", "A", "S", "D"];
 </script>
@@ -25,7 +24,10 @@
       <div
         class="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white"
       ></div>
-      <span class="text-sm text-white/80">Loading...</span>
+      <span class="text-lg text-white/80">Loading...</span>
+      <span class="text-md text-white/80"
+        >This might, take a while, you are free to brows the other pages...</span
+      >
     </div>
   </div>
 {/if}
