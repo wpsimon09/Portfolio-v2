@@ -15,6 +15,7 @@
 
         if (window.location.hash !== newHash) {
           history.replaceState(null, "", newHash);
+          window.dispatchEvent(new CustomEvent("urlchange"));
         }
       },
       {

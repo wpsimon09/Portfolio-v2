@@ -3,20 +3,15 @@
   import GithubIcon from "$lib/assets/icons/github.svg";
 
   import { page } from "$app/state";
-  import url from "$lib/url";
+
+  let hash = $state("");
 
   let width = $state(0);
-  let hash = "";
 
   function updateHash() {
     hash = window.location.hash;
+    console.log("hash changed");
   }
-
-  $effect(() => {
-    updateHash();
-
-    window.addEventListener("hashchange", updateHash);
-  });
 
   let onMobile = $derived(width > 1024);
   let menuBarItems = $derived(
@@ -35,7 +30,11 @@
   );
 </script>
 
-<svelte:window bind:innerWidth={width} />
+<svelte:window
+  bind:innerWidth={width}
+  onhashchange={updateHash}
+  on:urlchange={updateHash}
+/>
 
 <nav
   class="fixed left-0 lg:top-4 flex w-full justify-center px-4 z-99"
@@ -51,7 +50,7 @@
     </div>
 
     {#each menuBarItems as menuItem}
-      <TopBarItem {...menuItem} selected={menuItem.href == $url.hash} />
+      <TopBarItem {...menuItem} selected={menuItem.href == hash} />
     {/each}
   </div>
 </nav>
