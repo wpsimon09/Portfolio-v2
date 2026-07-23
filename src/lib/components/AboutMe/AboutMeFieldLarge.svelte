@@ -14,10 +14,12 @@
   let current_year = new Date().getFullYear();
   let age = $derived(current_year - born_year);
 
+  let isLoading = $state(true);
   onMount(() => {
     let aboutMe = new AboutMe();
     aboutMe.Run().then(() => {
       //portfolio.Stop();
+      isLoading = false;
     });
   });
 
@@ -49,7 +51,19 @@
   class="lg:px-10 flex flex-col lg:flex-row items-center w-full h-full justify-center"
 >
   <div class="lg:flex lg:flex-row flex-col items-center w-full">
-    <div class=" lg:p-10 p-2 lg:w-1/3 w-full flex flex-col items-center">
+    <div
+      class="relative lg:p-10 p-2 lg:w-1/3 w-full flex flex-col items-center"
+    >
+      {#if isLoading}
+        <div
+          class="absolute text-white w-full h-full flex items-center justify-center gap-5"
+        >
+          <div
+            class="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white"
+          ></div>
+          Loading...
+        </div>
+      {/if}
       <canvas
         id="about-me-canvas"
         class="rounded-xl h-100 lg:h-150 w-full hover:cursor-pointer"
