@@ -7,6 +7,13 @@
 </script>
 
 <TopBar />
-<svelte:head><link rel="icon" href={favicon} />Simon's portfolio</svelte:head>
+<svelte:head>
+  <link rel="icon" href={favicon} />
+  <title>Simon's portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of the Simon Potocnak. Might contain blogs in the future as well"
+  /></svelte:head
+>
 
 {@render children()}
