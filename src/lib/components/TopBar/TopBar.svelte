@@ -10,7 +10,6 @@
 
   function updateHash() {
     hash = window.location.hash;
-    console.log("hash changed");
   }
 
   let onMobile = $derived(width > 1024);
