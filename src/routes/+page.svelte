@@ -6,6 +6,11 @@
   import Title from "$lib/components/Title.svelte";
   import TopBar from "$lib/components/TopBar/TopBar.svelte";
   console.log("Nothing to see here, have a nice day :D");
+  let { data } = $props();
+
+  function DispatchUrlChanged() {
+    window.dispatchEvent(new CustomEvent("blog-opened"));
+  }
 
   function observeSection(node: HTMLElement) {
     const observer = new IntersectionObserver(
@@ -64,7 +69,12 @@
     id="Blog"
     class="min-h-dvh w-full flex flex-col items-center lg:snap-start"
   >
-    <Blog />
+    <Blog
+      OnClick={() => {
+        DispatchUrlChanged();
+      }}
+      blogs={data.posts}
+    />
   </section>
 
   <footer>

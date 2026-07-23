@@ -15,7 +15,7 @@
 </script>
 
 <a
-  {href}
+  href={`/${href}`}
   class="flex h-10 flex-col justify-center rounded-2xl px-1 text-white"
   aria-current={selected ? "page" : undefined}
   onmouseenter={() => (hovered = true)}
