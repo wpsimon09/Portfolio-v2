@@ -1,6 +1,4 @@
 <script>
-  import { fade, fly } from "svelte/transition";
-  import { quintOut } from "svelte/easing";
   import TopBarItem from "./TopBarItem.svelte";
   import GithubIcon from "$lib/assets/icons/github.svg";
   import Home from "$lib/assets/icons/home.svg";
@@ -35,11 +33,6 @@
           { name: "Blog", href: "#Blog" },
         ],
   );
-
-  const navTransition = {
-    duration: 350,
-    easing: quintOut,
-  };
 </script>
 
 <svelte:window
@@ -52,28 +45,29 @@
 />
 
 <nav
-  class="fixed left-0 lg:top-4 flex w-full justify-center px-4 z-99"
+  class="fixed left-0 z-99 flex w-full justify-center px-4 lg:top-4"
   aria-label="Main navigation"
 >
   <div
-    class="flex h-10 lg:h-15 items-center justify-center gap-5 lg:rounded-2xl rounded-xl border-2 border-white/20 bg-black/60 px-4 backdrop-blur-3xl"
+    class="flex h-10 items-center justify-center gap-5 rounded-xl border-2 border-white/20 bg-black/60 px-4 backdrop-blur-3xl lg:h-15 lg:rounded-2xl"
   >
     {#if displayBackButton}
-      <!-- svelte-ignore a11y_click_events_have_key_events -->
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
-        onclick={() => {
-          displayBackButton = false;
-        }}
-        class="lg:h-10 lg:w-10 h-8 w-8 rounded-full border border-transparent p-1 duration-500 hover:scale-105"
+        transition:scale={{ duration: 400 }}
+        class="h-8 w-8 rounded-full border border-transparent p-1 duration-500 hover:scale-105 lg:h-10 lg:w-10"
       >
-        <a href="/#Blog">
+        <a
+          href="/#Blog"
+          onclick={() => {
+            displayBackButton = false;
+          }}
+        >
           <img alt="Home" src={Home} class="h-full w-full" />
         </a>
       </div>
     {:else}
       <div
-        class="lg:h-10 lg:w-10 h-8 w-8 rounded-full border border-transparent p-1 duration-300 hover:border-slate-50"
+        class="h-8 w-8 rounded-full border border-transparent p-1 duration-300 hover:border-slate-50 lg:h-10 lg:w-10"
       >
         <a target="_blank" href="https://github.com/wpsimon09">
           <img alt="GitHub" src={GithubIcon} class="h-full w-full" />
@@ -81,7 +75,7 @@
       </div>
 
       {#each menuBarItems as menuItem}
-        <TopBarItem {...menuItem} selected={menuItem.href == hash} />
+        <TopBarItem {...menuItem} selected={menuItem.href === hash} />
       {/each}
     {/if}
   </div>

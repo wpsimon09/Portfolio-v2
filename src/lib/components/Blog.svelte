@@ -23,7 +23,9 @@
   <div class="lg:px-0 px-7 w-full felx flex-col">
     <h1 class="text-2xl lg:text-7xl self-start text-white mt-40">Blogs</h1>
 
-    <div class="grid grid-cols-2 grid-flow-row mt-4">
+    <div
+      class="lg:grid lg:grid-cols-2 lg:grid-flow-row mt-4 flex flex-col items-center"
+    >
       {#each blogs as blog}
         <BlogPost {OnClick} {blog} />
       {/each}
