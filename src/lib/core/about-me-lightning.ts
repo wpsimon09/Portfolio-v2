@@ -10,6 +10,7 @@ import {
 import ISystem from "./system";
 import type EventBus from "./events-bus";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
+import { asset } from "$app/paths";
 export default class AboutMeLighting extends ISystem {
   private renderer: WebGLRenderer;
   private envMap!: Texture<unknown, TextureEventMap>;
@@ -35,7 +36,9 @@ export default class AboutMeLighting extends ISystem {
     const pmremGenerator = new PMREMGenerator(this.renderer);
     pmremGenerator.compileEquirectangularShader();
 
-    const texture = await new HDRLoader().loadAsync("textures/background.hdr");
+    const texture = await new HDRLoader().loadAsync(
+      asset("textures/background.hdr"),
+    );
 
     this.envMap = pmremGenerator.fromEquirectangular(texture).texture;
   }
