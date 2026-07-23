@@ -4,7 +4,6 @@
 
   let isLoading = $state(true);
 
-  /*
   onMount(() => {
     let portfolio = new Portfolio();
     portfolio.Run().then(() => {
@@ -12,7 +11,7 @@
       isLoading = false;
     });
   });
-  */
+
   let controls = ["W", "A", "S", "D"];
 </script>
 
