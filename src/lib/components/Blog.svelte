@@ -1,6 +1,6 @@
 <script lang="ts">
   import Projects from "$lib/assets/data/projects.json";
-  import type { ProjectData } from "$lib/globals";
+  import type { ProjectData } from "$lib/globals.js";
   import { draw, fade, fly, scale, slide } from "svelte/transition";
   const p_unknown = Projects as unknown;
   const p_casted = p_unknown as ProjectData[];

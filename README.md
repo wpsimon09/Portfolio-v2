@@ -25,4 +25,6 @@ Unfortunately I was not able to find an efficient and easy solution to incorpora
 
 ## Ocean
 
-The ocean is a custom version of the [Three.js Water](https://threejs.org/docs/#Water) module. It is basically the same with a difference that it accepts transmittance texture as one of the parameters which allows the irradiance of the sun to be attenuated based on its elevation and azimuth giving it red-ish look on
+The ocean is a custom version of the [Three.js Water](https://threejs.org/docs/#Water) module. It is basically the same with a difference that it accepts transmittance texture as one of the parameters which allows the irradiance of the sun to be attenuated based on its elevation and azimuth giving it red-ish look near horizon like in the real world.
+
+In order to sample the transmitance map we have to convert sun`s direction into the elevation and
