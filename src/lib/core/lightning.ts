@@ -23,7 +23,7 @@ export default class Lightning extends ISystem {
     const pmremGenerator = new PMREMGenerator(this._renderer);
     pmremGenerator.compileEquirectangularShader();
 
-    const texture = await new HDRLoader().loadAsync("/textures/background.hdr");
+    const texture = await new HDRLoader().loadAsync("textures/background.hdr");
 
     this._envMap = pmremGenerator.fromEquirectangular(texture).texture;
   }
