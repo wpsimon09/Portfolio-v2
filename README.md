@@ -1,42 +1,9 @@
-# sv
+# Portfolio v2
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Atmosphere
 
-## Creating a project
+The title pages uses Eric Bruneton's atmospheric scattering model implemented into the the three.js by [shotamatsuda](https://www.npmjs.com/~shotamatsuda).
 
-If you're seeing this, you've probably already done this step. Congrats!
+The atmosphere is rendered into the separate frame buffer and depth-masked onto the scene render. My only issue with this implementation was that camera was moved into the atmospheric coordinate system which caused it to be positioned redicously far away from the world origin. This caused floating point errors and the rest of the geometry was not rendered properly, even some post processing effects did not work quite as i would like.
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --types ts --add tailwindcss="plugins:typography,forms" sveltekit-adapter="adapter:static" --install npm test-2
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+For this reason

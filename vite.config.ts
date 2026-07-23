@@ -12,8 +12,6 @@ export default defineConfig({
         runes: ({ filename }) =>
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
       },
-      paths: { base: "/Portfolio-v2" },
-      adapter: adapter(),
     }),
   ],
 });
