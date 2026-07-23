@@ -12,7 +12,12 @@ export default defineConfig({
         runes: ({ filename }) =>
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
       },
-      adapter: adapter(),
+      adapter: adapter({
+        pages: "build",
+        assets: "build",
+        precompress: false,
+        strict: true,
+      }),
     }),
   ],
 });
