@@ -4,6 +4,7 @@ import { LoadModel } from "$lib/utils";
 import type { Scene } from "three";
 import * as THREE from "three";
 import { degToRad } from "three/src/math/MathUtils.js";
+import { asset } from "$app/paths";
 
 export default class Birds extends ISystem {
   private _mixer!: THREE.AnimationMixer;

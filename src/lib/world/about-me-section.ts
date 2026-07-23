@@ -3,6 +3,7 @@ import ISystem from "$lib/core/system";
 import { CreateTextMesh, GetWorldXAtScreenLeft, LoadModel } from "$lib/utils";
 import type { Scene } from "three";
 import * as THREE from "three";
+import { asset } from "$app/paths";
 
 export default class AboutMePage extends ISystem {
   private _aboutMe!: THREE.Mesh;

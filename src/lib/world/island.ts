@@ -10,6 +10,7 @@ import {
   type Scene,
 } from "three";
 import { degToRad } from "three/src/math/MathUtils.js";
+import { asset } from "$app/paths";
 
 export default class Island extends ISystem {
   private _model!: Group<Object3DEventMap>;
@@ -27,8 +28,8 @@ export default class Island extends ISystem {
 
   async Load(): Promise<void> {
     const [islandModel, seagullModel] = await Promise.all([
-      LoadModel("/models/island.glb"),
-      LoadModel("/models/seagull.glb"),
+      LoadModel("models/island.glb"),
+      LoadModel("models/seagull.glb"),
     ]);
 
     this._model = islandModel.scene;

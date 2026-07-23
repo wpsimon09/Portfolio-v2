@@ -35,7 +35,7 @@ export default class AboutMeLighting extends ISystem {
     const pmremGenerator = new PMREMGenerator(this.renderer);
     pmremGenerator.compileEquirectangularShader();
 
-    const texture = await new HDRLoader().loadAsync("/textures/background.hdr");
+    const texture = await new HDRLoader().loadAsync("textures/background.hdr");
 
     this.envMap = pmremGenerator.fromEquirectangular(texture).texture;
   }

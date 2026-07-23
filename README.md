@@ -109,3 +109,12 @@ vec3 GetTransmittance() {
     return texture(transmittance, transmittanceUv).rgb;
 }
 ```
+
+No we can multiple the final irradiance from the sun with the transmittance.
+
+```glsl
+
+vec3 T = GetTransmittance();
+
+sunContribution *= T;
+```
