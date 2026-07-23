@@ -1,8 +1,7 @@
 <script lang="ts">
   let { data } = $props();
 
-  const PostContent = data.content;
-  console.log(data);
+  const PostContent = $derived(data.content);
 </script>
 
 <svelte:head>
