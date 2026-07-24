@@ -1,18 +1,50 @@
 <script lang="ts">
   import Portfolio from "$lib";
-  import { onMount } from "svelte";
+  import { onDestroy, onMount } from "svelte";
+
+  let {
+    isVisible = true,
+  }: {
+    isVisible?: boolean;
+  } = $props();
 
   let isLoading = $state(true);
+  let portfolio: Portfolio | null = null;
+
+  const controls = ["W", "A", "S", "D"];
 
   onMount(() => {
-    let portfolio = new Portfolio();
+    let destroyed = false;
+
+    portfolio = new Portfolio();
+
     portfolio.Run().then(() => {
-      //portfolio.Stop();
+      if (destroyed) return;
+
       isLoading = false;
+
+      if (isVisible) {
+        portfolio?.Continue();
+      } else {
+        portfolio?.Stop();
+      }
     });
+
+    return () => {
+      destroyed = true;
+    };
   });
 
-  let controls = ["W", "A", "S", "D"];
+  $effect(() => {
+    // This reruns whenever isVisible or isLoading changes.
+    if (!portfolio || isLoading) return;
+
+    if (isVisible) {
+      portfolio.Continue();
+    } else {
+      portfolio.Stop();
+    }
+  });
 </script>
 
 {#if isLoading}

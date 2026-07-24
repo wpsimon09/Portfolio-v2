@@ -41,6 +41,7 @@ export default class Engine {
   private _controls!: FlyControls;
   private _effectComposer!: EffectComposer;
   private _timer!: THREE.Timer;
+  private _isVisible = true;
 
   private _skyRenderTarget!: THREE.RenderTarget3D;
 
@@ -94,7 +95,11 @@ export default class Engine {
   }
 
   public Stop(): void {
-    this._renderer.setAnimationLoop(() => {});
+    this._renderer.setAnimationLoop(null);
+  }
+
+  public Continue(): void {
+    this._renderer.setAnimationLoop(this.Render);
   }
 
   public async Start(): Promise<void> {
@@ -211,6 +216,7 @@ export default class Engine {
 
   private Render = (time: DOMHighResTimeStamp): void => {
     this._timer.update(time);
+    if (!this._isVisible) return;
 
     const dt = this._timer.getDelta();
     this._subsystems.forEach((system) => {

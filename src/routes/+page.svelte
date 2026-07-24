@@ -8,6 +8,8 @@
   console.log("Nothing to see here, have a nice day :D");
   let { data } = $props();
 
+  let isTitleVisible = $state(true);
+
   function DispatchUrlChanged() {
     window.dispatchEvent(new CustomEvent("blog-opened"));
   }
@@ -15,6 +17,10 @@
   function observeSection(node: HTMLElement) {
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (node.id === "Title") {
+          isTitleVisible = entry.isIntersecting;
+        }
+
         if (!entry.isIntersecting) return;
 
         const newHash = `#${node.id}`;
@@ -45,7 +51,7 @@
     id="Title"
     class="hidden lg:block min-h-dvh lg:snap-start"
   >
-    <Title />
+    <Title isVisible={isTitleVisible} />
   </section>
 
   <section
