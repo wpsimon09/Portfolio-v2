@@ -13,13 +13,10 @@ export default class Portfolio {
   }
 
   public Stop() {
-    console.log("Pausing rendering");
-
     this._engine.Stop();
   }
 
   public Continue() {
-    console.log("Containing rendering");
     this._engine.Continue();
   }
 

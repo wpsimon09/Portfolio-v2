@@ -12,8 +12,8 @@
   <title>Simon's portfolio</title>
   <meta
     name="description"
-    content="Portfolio of the Simon Potocnak. Might contain blogs in the future as well"
-  /></svelte:head
->
+    content="Corner of the internet belonging to Simon Potocnak"
+  />
+</svelte:head>
 
 {@render children()}

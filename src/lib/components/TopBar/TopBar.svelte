@@ -16,7 +16,6 @@
   function updateHash() {
     hash = window.location.hash;
     displayBackButton = false;
-    console.log(window.location.pathname);
   }
 
   let onMobile = $derived(width > 1024);
