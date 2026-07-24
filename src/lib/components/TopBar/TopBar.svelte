@@ -11,7 +11,7 @@
 
   let width = $state(0);
 
-  let displayBackButton = $state(true);
+  let displayBackButton = $state(false);
 
   function updateHash() {
     hash = window.location.hash;
