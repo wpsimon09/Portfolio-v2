@@ -34,6 +34,7 @@
             prose-h1:border-b prose-h1:border-zinc-700 prose-h1:py-2
             prose-h2:border-b prose-h2:border-zinc-700 prose-h2:py-2
             prose-code:before:content-none prose-code:after:content-none prose-code:text-orange-400
+            pb-5
             "
     >
       <PostContent />
