@@ -36,9 +36,10 @@
   }
 
   let socials = new Array<Social>();
+
   socials.push(
     new Social(
-      "Linked in",
+      "LinkedIn",
       LinkedIn,
       "https://www.linkedin.com/in/simonpotocnak/",
     ),
@@ -71,7 +72,7 @@
       </canvas>
       <p class="text-lg text-white/40">Rotate Me :)</p>
     </div>
-    <div class="lg:w-2/3 w-full flex justify-center">
+    <div class="lg:w-2/3 w-full flex items-center h-full justify-center">
       <div
         class="lg:text-2xl text-md flex flex-col w-full lg:px-4 px-5 lg:w-2/3"
       >
@@ -100,10 +101,10 @@
         >
           More info
         </h1>
-        <div class="mt-4 flex items-center gap-10">
+        <div class="mt-4 ml-2 flex items-center gap-10">
           {#each socials as social}
             <div
-              class="lg:w-12 lg:h-12 h-10 w-10 hover:scale-110 duration-150 flex flex-col items-center"
+              class="lg:w-15 lg:h-15 h-10 w-10 hover:scale-110 duration-150 flex flex-col items-center"
             >
               <a href={social.url} target="_blank">
                 <img alt={social.name} src={social.img} />
@@ -114,9 +115,6 @@
             </div>
           {/each}
         </div>
-        <div
-          class="text-white grid grid-rows-1 grid-cols-5 mt-2 gap-3 w-full h-40 overflow-x-auto"
-        ></div>
       </div>
     </div>
   </div>

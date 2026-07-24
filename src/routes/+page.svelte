@@ -65,7 +65,7 @@
   <section
     use:observeSection
     id="Projects"
-    class="lg:min-h-dvh flex flex-col items-center justify-center lg:snap-start"
+    class="min-h-dvh flex flex-col items-center justify-center lg:snap-start"
   >
     <ProjectsSection />
   </section>
@@ -73,7 +73,7 @@
   <section
     use:observeSection
     id="Blog"
-    class="min-h-dvh w-full flex flex-col items-center lg:snap-start"
+    class="lg:min-h-dvh w-full flex flex-col items-center lg:snap-start"
   >
     <Blog
       OnClick={() => {

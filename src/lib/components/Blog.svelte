@@ -19,12 +19,13 @@
   let { blogs, OnClick } = $props();
 </script>
 
-<div class="flex flex-col items-center h-full w-full lg:w-2/3">
-  <div class="lg:px-0 px-7 w-full felx flex-col">
-    <h1 class="text-2xl lg:text-7xl self-start text-white mt-40">Blogs</h1>
-
+<div class="flex flex-col items-center w-full lg:w-2/3 lg:h-screen">
+  <div class="flex flex-col lg:px-0 px-7 w-full h-full">
+    <h1 class="text-2xl lg:text-7xl text-white mt-40">Blogs</h1>
+    <p class="text-white/50">Click to read full blog post</p>
     <div
-      class="lg:grid lg:grid-cols-2 lg:grid-flow-row mt-4 flex flex-col items-center"
+      class="mt-4 lg:grid lg:grid-cols-2 gap-5 lg:px-7 lg:py-6
+             flex flex-col items-center overflow-y-auto mb-4"
     >
       {#each blogs as blog}
         <BlogPost {OnClick} {blog} />
