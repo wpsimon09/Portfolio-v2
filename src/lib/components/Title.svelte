@@ -55,10 +55,13 @@
       <div
         class="h-12 w-12 animate-spin rounded-full border-4 border-white/20 border-t-white"
       ></div>
-      <span class="text-lg text-white/80">Loading...</span>
-      <span class="text-md text-white/80"
-        >This might, take a while, you are free to brows the other pages...</span
-      >
+      <span class="text-4xl text-white/80">Loading...</span>
+      <span class="text-xl text-white/80"
+        >This might take a while, because a 3D scene is loading.
+      </span>
+      <span class="text-xl text-white/80"
+        >Feel free to scroll down to browse rest of the page.
+      </span>
     </div>
   </div>
 {/if}
