@@ -225,8 +225,7 @@ export default class AtmosphereSystem extends ISystem {
   }
 
   private ConvertAtmosphereSunToWorldDirection(): THREE.Vector3 {
-    // Map geodetic basis to your normal Three.js world basis.
-    // Adjust these mappings if your world uses different axes.
+    // three.js world vectors
     const worldEast = new THREE.Vector3(1, 0, 0);
     const worldUp = new THREE.Vector3(0, 1, 0);
     const worldNorth = new THREE.Vector3(0, 0, -1);

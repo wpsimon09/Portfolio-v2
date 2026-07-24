@@ -103,7 +103,7 @@
         <div class="mt-4 flex items-center gap-10">
           {#each socials as social}
             <div
-              class="lg:w-12 lg:h-12 h-10 w-10 border hover:scale-110 duration-150 rounded-full flex flex-col items-center"
+              class="lg:w-12 lg:h-12 h-10 w-10 hover:scale-110 duration-150 flex flex-col items-center"
             >
               <a href={social.url} target="_blank">
                 <img alt={social.name} src={social.img} />
