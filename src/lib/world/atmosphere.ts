@@ -60,6 +60,9 @@ export default class AtmosphereSystem extends ISystem {
   private _north = new THREE.Vector3();
   private _up = new THREE.Vector3();
 
+  private readonly _minElevation = degToRad(0.1); // slightly above horizon
+  private readonly _maxElevation = degToRad(89.9); // avoid exactly overhead
+
   private _worldSunDirection = new THREE.Vector3();
 
   private _targetSunDirection = new THREE.Vector3();
@@ -158,8 +161,6 @@ export default class AtmosphereSystem extends ISystem {
     this._eventBus.emit("sun_changed", {
       newDirection: this.ConvertAtmosphereSunToWorldDirection(),
     });
-    if (!this._targetSunDirection.equals(this._sunDirection)) {
-    }
 
     this._sunLight.update();
     this._sunLight.update();
@@ -180,14 +181,21 @@ export default class AtmosphereSystem extends ISystem {
     this._sunAzimuth += this._sunMoveStep;
   }
 
-  private MoveSunUp() {
-    this._sunElevation -= this._sunMoveStep;
+  private MoveSunUp(): void {
+    this._sunElevation = THREE.MathUtils.clamp(
+      this._sunElevation + this._sunMoveStep,
+      this._minElevation,
+      this._maxElevation,
+    );
   }
 
-  private MoveSunDown() {
-    this._sunElevation += this._sunMoveStep;
+  private MoveSunDown(): void {
+    this._sunElevation = THREE.MathUtils.clamp(
+      this._sunElevation - this._sunMoveStep,
+      this._minElevation,
+      this._maxElevation,
+    );
   }
-
   public GetAerialPerspective(): AerialPerspectiveEffect {
     return this._aerialPerspective;
   }
