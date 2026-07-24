@@ -29,6 +29,6 @@ All models are licensed under [Creative commons 4.0 license](https://creativecom
 ## Trivia
 
 - Picture on about me page is taken near Leaning tower of Pisa in Italy.
-- Project uses custom shader to account for transmittance of sun through the atmosphere.
+- Project uses custom shader to account for transmittance of sun through the atmosphere on ocean`s surface.
 - Took me about a 3 weeks to "finish"
 - Atmospheric scattering is disabled on phones to save power on your device
