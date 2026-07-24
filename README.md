@@ -1,3 +1,5 @@
+![alt text](static/readme-img.png)
+
 # My portfolio
 
 My new website that contains something about me, my work and some blog posts.
