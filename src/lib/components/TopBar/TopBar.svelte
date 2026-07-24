@@ -5,6 +5,7 @@
 
   import { page } from "$app/state";
   import { scale } from "svelte/transition";
+  import { resolve } from "$app/paths";
 
   let hash = $state("");
 
@@ -57,7 +58,7 @@
         class="h-8 w-8 rounded-full border border-transparent p-1 duration-500 hover:scale-105 lg:h-10 lg:w-10"
       >
         <a
-          href="/#Blog"
+          href={resolve("/#Blog")}
           onclick={() => {
             displayBackButton = false;
           }}
