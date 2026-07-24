@@ -2,7 +2,7 @@
   let { blog, OnClick } = $props();
   import Book from "$lib/assets/icons/book-solid.svg";
   import { redirect } from "@sveltejs/kit";
-  import { base, resolve } from "$app/paths";
+  import { resolve } from "$app/paths";
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events -->
