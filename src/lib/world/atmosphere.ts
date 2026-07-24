@@ -155,10 +155,10 @@ export default class AtmosphereSystem extends ISystem {
     this._skyLight.sunDirection.copy(this._sunDirection);
     this._aerialPerspective.sunDirection.copy(this._sunDirection);
 
+    this._eventBus.emit("sun_changed", {
+      newDirection: this.ConvertAtmosphereSunToWorldDirection(),
+    });
     if (!this._targetSunDirection.equals(this._sunDirection)) {
-      this._eventBus.emit("sun_changed", {
-        newDirection: this.ConvertAtmosphereSunToWorldDirection(),
-      });
     }
 
     this._sunLight.update();
