@@ -25,7 +25,7 @@
     <p class="text-white/50">Click to read full blog post</p>
     <div
       class="mt-4 lg:grid lg:grid-cols-2 gap-5 lg:px-7 lg:py-6
-             flex flex-col items-center overflow-y-auto mb-4"
+             flex flex-col items-center overflow-y-auto mb-4 w-full"
     >
       {#each blogs as blog}
         <BlogPost {OnClick} {blog} />

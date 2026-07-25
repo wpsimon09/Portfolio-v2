@@ -10,7 +10,7 @@
 <a
   onclick={OnClick}
   href={resolve(`/blogs/${blog.slug}`)}
-  class="h-90 lg:w-md w-full p-4 border border-zinc-700 rounded-xl hover:border-white duration-500 hover:scale-105 bg-zinc-700/20 flex flex-col items-start"
+  class="h-90 lg:w-md w-full p-4 border border-zinc-700 rounded-xl hover:border-white duration-500 lg:hover:scale-105 bg-zinc-700/20 flex flex-col items-start"
 >
   <div class="w-full flex items-center gap-4">
     <img src={Book} alt="book" />

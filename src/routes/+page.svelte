@@ -29,8 +29,9 @@
         const url = new URL(page.url);
         url.hash = node.id;
 
-        if (page.url.hash !== url.hash) {
+        if (window.location.hash !== url.hash) {
           replaceState(url, page.state);
+          window.dispatchEvent(new CustomEvent("urlchange"));
         }
       },
       {
