@@ -5,6 +5,9 @@
   import ProjectsSection from "$lib/components/ProjectsSection.svelte";
   import Title from "$lib/components/Title.svelte";
   import TopBar from "$lib/components/TopBar/TopBar.svelte";
+  import { page } from "$app/state";
+  import { replaceState } from "$app/navigation";
+
   console.log("Nothing to see here, have a nice day :D");
   let { data } = $props();
 
@@ -23,11 +26,11 @@
 
         if (!entry.isIntersecting) return;
 
-        const newHash = `#${node.id}`;
+        const url = new URL(page.url);
+        url.hash = node.id;
 
-        if (window.location.hash !== newHash) {
-          history.replaceState(null, "", newHash);
-          window.dispatchEvent(new CustomEvent("urlchange"));
+        if (page.url.hash !== url.hash) {
+          replaceState(url, page.state);
         }
       },
       {
@@ -73,7 +76,7 @@
   <section
     use:observeSection
     id="Blog"
-    class="lg:min-h-dvh w-full flex flex-col items-center lg:snap-start"
+    class="min-h-dvh w-full flex flex-col items-center lg:snap-start"
   >
     <Blog
       OnClick={() => {
