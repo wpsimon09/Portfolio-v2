@@ -5,14 +5,15 @@
   "year_end": 2026,
   "preview": "A real-time GPU-powered simulator for validating and visualizing 3D food printing.",
   "short_description": "A custom C++ and Vulkan application that simulates 3D food printing in real time using GPU compute shaders.",
-  "description": "Graduation internship at Gastronology where I built real-time simulation engine for 3D food printing completely from scratch. Designed a modular rendering engine using Vulkan and C++20, implemented GPU-based fluid simulation with compute shaders, created a G-code parser and editor, and built tools for validating, correcting, and exporting printable G-code. The application enables rapid virtual testing of food prints, reducing material waste and accelerating product development. ",
-  "features": [
-    "Built a custom Vulkan rendering engine",
+  "description": "Graduation internship at Gastronology where I built real-time simulation engine for 3D food printing completely from scratch. Application is powered by Vulkan and C++20. Its main purpose was to transition manual validation of printing with food purees to fully digitalized real time enviroment. This was acchieved by real tyme GPU based visco-elastic fluid simulation which approximates the bahvior of food puree.",
+    "features":[
+    "Custom Vulkan rendering engine",
     "Real-time GPU fluid simulation using compute shaders",
     "G-code parsing, visualization and editing",
     "Interactive simulation parameter controls",
-    "Automatic print validation and correction",
-    "Export corrected G-code for physical printers"
+    "Automatic print validation and correction algorythm",
+    "Export corrected G-code for physical printers",
+    "Intuitive user interface with gizmos for simple editting"
   ],
   "tech_stack": [
     "C++20",
@@ -80,14 +81,14 @@
     "year_start": 2025,
     "year_end": 2025,
     "preview": "SIGGRAPH talk about my experience with the Slang shading language.",
-    "short_description": "Presented a SIGGRAPH talk on adopting the Slang shading language for modern rendering.",
-    "description": "Presented at SIGGRAPH 2025 about my experience adopting the Slang shading language for modern rendering projects. Covered the reasons for choosing Slang, its strengths and current limitations, demonstrated how modules enabled sharing the same shader code between rasterization and ray tracing pipelines, and concluded with a showcase of buffer device addresses in Vulkan.",
+    "short_description": "Talk at SIGGRAPH about adopting the Slang shading language for modern rendering.",
+    "description": "Talked at SIGGRAPH 2025 about my experience with adopting the Slang shading language for modern rendering projects. Covered the reasons for choosing Slang, its strengths and current limitations, demonstrated how modules enabled sharing the same shader code between rasterization and ray tracing pipelines, and concluded with a showcase of buffer device addresses in Vulkan.",
     "features": [
-      "Presented at SIGGRAPH 2025",
-      "Explained Slang adoption in production",
+      "Talk at SIGGRAPH 2025",
+      "Explained Slang adoption",
       "Demonstrated shader module sharing",
       "Covered rasterization and ray tracing integration",
-      "Showcased Vulkan buffer device addresses"
+      "Showcased Vulkan buffer device addresses and how to work with them in Slang"
     ],
     "tech_stack": [
       "Public Speaking"
@@ -142,7 +143,7 @@
     "year_end": 2025,
     "preview": "A web app showcasing open-source projects that use the Slang shading language.",
     "short_description": "A searchable catalog of open-source projects using the Slang shading language.",
-    "description": "Built and self-hosted a web application that catalogs open-source projects using the Slang shading language. The platform improves discoverability, helps developers learn from real-world codebases, and highlights the growing Slang ecosystem.",
+    "description": "Built a web application that catalogs open-source projects using the Slang shading language. The platform improves discoverability, helps developers learn from real-world codebases, and highlights the growing Slang ecosystem.",
     "features": [
       "Project discovery platform",
       "Searchable project database",
