@@ -13,10 +13,6 @@
 
   let isTitleVisible = $state(true);
 
-  function DispatchUrlChanged() {
-    window.dispatchEvent(new CustomEvent("blog-opened"));
-  }
-
   function observeSection(node: HTMLElement) {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -79,12 +75,7 @@
     id="Blog"
     class="min-h-dvh w-full flex flex-col items-center lg:snap-start"
   >
-    <Blog
-      OnClick={() => {
-        DispatchUrlChanged();
-      }}
-      blogs={data.posts}
-    />
+    <Blog blogs={data.posts} />
   </section>
 
   <footer>

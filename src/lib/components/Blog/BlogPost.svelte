@@ -1,14 +1,10 @@
 <script>
-  let { blog, OnClick } = $props();
+  let { blog } = $props();
   import Book from "$lib/assets/icons/book-solid.svg";
-  import { redirect } from "@sveltejs/kit";
   import { resolve } from "$app/paths";
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events -->
-<!-- svelte-ignore a11y_no_static_element_interactions -->
 <a
-  onclick={OnClick}
   href={resolve(`/blogs/${blog.slug}`)}
   class="h-90 lg:w-md w-full p-4 border border-zinc-700 rounded-xl hover:border-white duration-500 lg:hover:scale-105 bg-zinc-700/20 flex flex-col items-start"
 >

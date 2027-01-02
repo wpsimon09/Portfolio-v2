@@ -16,7 +16,7 @@
     currentProject = null;
   }
 
-  let { blogs, OnClick } = $props();
+  let { blogs } = $props();
 </script>
 
 <div class="flex flex-col items-center w-full lg:w-2/3 lg:h-screen">
@@ -28,7 +28,7 @@
              flex flex-col items-center overflow-y-auto mb-4 w-full"
     >
       {#each blogs as blog}
-        <BlogPost {OnClick} {blog} />
+        <BlogPost {blog} />
       {/each}
     </div>
   </div>
