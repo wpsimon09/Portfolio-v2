@@ -17,6 +17,10 @@ export default class Scroll extends ISystem {
   }
 
   Update(dt: DOMHighResTimeStamp): void {}
+
+  Dispose(): void {
+    window.removeEventListener("scroll", this.OnScroll);
+  }
   Render(): void {
     //
   }

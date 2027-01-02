@@ -27,7 +27,49 @@ export async function LoadModel(path: string): Promise<GLTF> {
   } catch (error) {
     console.error(error);
     throw new Error(`Model not found: ${path}`);
+  } finally {
+    // terminates the decoder web workers
+    dracoLoader.dispose();
   }
+}
+
+/**
+ * Frees the GPU resources (geometries, materials, textures) of everything in
+ * the scene, including its background and environment maps.
+ */
+export function DisposeScene(scene: THREE.Scene): void {
+  const textures = new Set<THREE.Texture>();
+  const materials = new Set<THREE.Material>();
+  const geometries = new Set<THREE.BufferGeometry>();
+
+  const collectTextures = (value: unknown) => {
+    if (value instanceof THREE.Texture) textures.add(value);
+  };
+
+  collectTextures(scene.background);
+  collectTextures(scene.environment);
+
+  scene.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (mesh.geometry) geometries.add(mesh.geometry);
+
+    const material = mesh.material;
+    if (!material) return;
+    for (const m of Array.isArray(material) ? material : [material]) {
+      materials.add(m);
+      Object.values(m).forEach(collectTextures);
+      // ShaderMaterial textures live in uniforms
+      const uniforms = (m as THREE.ShaderMaterial).uniforms;
+      if (uniforms) {
+        Object.values(uniforms).forEach((u) => collectTextures(u?.value));
+      }
+    }
+  });
+
+  textures.forEach((t) => t.dispose());
+  materials.forEach((m) => m.dispose());
+  geometries.forEach((g) => g.dispose());
+  scene.clear();
 }
 
 export async function CreateTextMesh(

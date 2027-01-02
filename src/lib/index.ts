@@ -20,6 +20,10 @@ export default class Portfolio {
     this._engine.Continue();
   }
 
+  public Destroy() {
+    this._engine.Destroy();
+  }
+
   private _engine: Engine;
   private _canvas: HTMLCanvasElement;
 }
@@ -38,6 +42,10 @@ export class AboutMe {
 
   public Stop() {
     this._aboutMeEngine.Stop();
+  }
+
+  public Destroy() {
+    this._aboutMeEngine.Destroy();
   }
 
   private _aboutMeEngine: AboutMeEngine;

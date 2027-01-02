@@ -12,6 +12,7 @@ import AboutMeLighting from "./about-me-lightning";
 import { Effect, EffectPass } from "postprocessing";
 import { LensFlare } from "@takram/three-geospatial-effects/r3f";
 import { LensFlareEffect } from "@takram/three-geospatial-effects";
+import { DisposeScene } from "$lib/utils";
 
 export default class AboutMeEngine {
   private readonly canvas: HTMLCanvasElement;
@@ -24,6 +25,7 @@ export default class AboutMeEngine {
 
   private subsystems: ISystem[] = [];
   private eventBus: EventBus;
+  private disposed = false;
 
   public constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -96,6 +98,12 @@ export default class AboutMeEngine {
     this.subsystems.push(new AboutMeLighting(this.renderer, this.eventBus));
     await Promise.all(this.subsystems.map((system) => system.Load()));
 
+    // the page was left while the scene was still loading
+    if (this.disposed) {
+      this.subsystems.forEach((system) => system.Dispose());
+      return;
+    }
+
     this.subsystems.forEach((system) => {
       system.AddToScene(this.scene);
     });
@@ -108,12 +116,19 @@ export default class AboutMeEngine {
   }
 
   public Destroy(): void {
+    if (this.disposed) return;
+    this.disposed = true;
+
     this.Stop();
 
     window.removeEventListener("resize", this.resize);
 
+    this.subsystems.forEach((system) => system.Dispose());
     this.controls.dispose();
+    DisposeScene(this.scene);
+    this.composer.dispose();
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 
   private render = (): void => {

@@ -19,6 +19,11 @@ export default class Lightning extends ISystem {
   Update(dt: DOMHighResTimeStamp): void {}
   Render(): void {}
 
+  Dispose(): void {
+    // not attached to the scene, so the engine's scene traversal won't free it
+    this._envMap?.dispose();
+  }
+
   async Load(): Promise<void> {
     const pmremGenerator = new PMREMGenerator(this._renderer);
     pmremGenerator.compileEquirectangularShader();
@@ -26,5 +31,8 @@ export default class Lightning extends ISystem {
     const texture = await new HDRLoader().loadAsync("textures/background.hdr");
 
     this._envMap = pmremGenerator.fromEquirectangular(texture).texture;
+
+    texture.dispose();
+    pmremGenerator.dispose();
   }
 }

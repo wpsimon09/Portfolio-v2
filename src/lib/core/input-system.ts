@@ -9,11 +9,17 @@ export default class InputSystem extends ISystem {
     super(eventBus);
     this._canvas = canvas;
 
-    window.addEventListener("keydown", (ev: KeyboardEvent) => {
-      this.HandleKeyDown(ev);
-    });
+    window.addEventListener("keydown", this.OnKeyDown);
   }
   AddToScene(scene: Scene): void {}
+
+  Dispose(): void {
+    window.removeEventListener("keydown", this.OnKeyDown);
+  }
+
+  private OnKeyDown = (ev: KeyboardEvent): void => {
+    this.HandleKeyDown(ev);
+  };
 
   Update(dt: DOMHighResTimeStamp): void {}
 

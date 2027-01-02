@@ -9,6 +9,9 @@ export default abstract class ISystem {
   abstract Update(dt: DOMHighResTimeStamp): void;
   abstract Render(): void;
   async Load(): Promise<void> {}
+  // Release anything the system owns outside the scene graph
+  // (window listeners, textures not attached to the scene, ...).
+  Dispose(): void {}
 
   protected _eventBus: EventBus;
 }

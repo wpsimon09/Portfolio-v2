@@ -1,6 +1,6 @@
 <script lang="ts">
   import Portfolio from "$lib";
-  import { onDestroy, onMount } from "svelte";
+  import { onMount } from "svelte";
 
   let {
     isVisible = true,
@@ -16,22 +16,31 @@
   onMount(() => {
     let destroyed = false;
 
-    portfolio = new Portfolio();
+    const instance = new Portfolio();
+    portfolio = instance;
 
-    portfolio.Run().then(() => {
-      if (destroyed) return;
+    instance
+      .Run()
+      .then(() => {
+        if (destroyed) return;
 
-      isLoading = false;
+        isLoading = false;
 
-      if (isVisible) {
-        portfolio?.Continue();
-      } else {
-        portfolio?.Stop();
-      }
-    });
+        if (isVisible) {
+          instance.Continue();
+        } else {
+          instance.Stop();
+        }
+      })
+      .catch((error) => {
+        // loading errors after leaving the page are expected (context is gone)
+        if (!destroyed) console.error(error);
+      });
 
     return () => {
       destroyed = true;
+      portfolio = null;
+      instance.Destroy();
     };
   });
 

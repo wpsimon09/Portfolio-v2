@@ -16,11 +16,22 @@
 
   let isLoading = $state(true);
   onMount(() => {
-    let aboutMe = new AboutMe();
-    aboutMe.Run().then(() => {
-      //portfolio.Stop();
-      isLoading = false;
-    });
+    let destroyed = false;
+    const aboutMe = new AboutMe();
+
+    aboutMe
+      .Run()
+      .then(() => {
+        if (!destroyed) isLoading = false;
+      })
+      .catch((error) => {
+        if (!destroyed) console.error(error);
+      });
+
+    return () => {
+      destroyed = true;
+      aboutMe.Destroy();
+    };
   });
 
   class Social {

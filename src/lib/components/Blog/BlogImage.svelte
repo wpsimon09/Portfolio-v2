@@ -42,7 +42,6 @@
       src={resolvedSrc}
       {alt}
       title={title || undefined}
-      loading="lazy"
       decoding="async"
       class="mx-auto my-0 max-w-full h-auto rounded-lg border border-zinc-700"
     />

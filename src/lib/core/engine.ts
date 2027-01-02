@@ -30,6 +30,7 @@ import LightHouse from "$lib/world/light-house";
 import { GodraysPass } from "three-good-godrays";
 import { shadow } from "three/tsl";
 import Lightning from "./lightning";
+import { DisposeScene } from "$lib/utils";
 export default class Engine {
   private readonly _canvas: HTMLCanvasElement;
 
@@ -42,6 +43,7 @@ export default class Engine {
   private _effectComposer!: EffectComposer;
   private _timer!: THREE.Timer;
   private _isVisible = true;
+  private _disposed = false;
 
   private _skyRenderTarget!: THREE.RenderTarget3D;
 
@@ -99,7 +101,31 @@ export default class Engine {
   }
 
   public Continue(): void {
+    if (this._disposed) return;
     this._renderer.setAnimationLoop(this.Render);
+  }
+
+  /**
+   * Tears the engine down: stops rendering, removes window listeners and
+   * frees the GPU memory. Safe to call while Start() is still loading;
+   * Start() then bails out once its pending downloads finish.
+   */
+  public Destroy(): void {
+    if (this._disposed) return;
+    this._disposed = true;
+
+    this.Stop();
+    window.removeEventListener("resize", this.Resize);
+
+    this._subsystems.forEach((system) => system.Dispose());
+
+    this._controls.dispose();
+    DisposeScene(this._scene);
+    this._effectComposer.dispose();
+    this._renderer.dispose();
+    // release the WebGL context now instead of waiting for GC; browsers only
+    // allow a handful of live contexts per page
+    this._renderer.forceContextLoss();
   }
 
   public async Start(): Promise<void> {
@@ -134,6 +160,13 @@ export default class Engine {
     this._subsystems.push(new LightHouse(this._eventBus));
 
     await Promise.all(this._subsystems.map((system) => system.Load()));
+
+    // the page was left while the scene was still loading: free what
+    // finished loading after Destroy() ran
+    if (this._disposed) {
+      this._subsystems.forEach((system) => system.Dispose());
+      return;
+    }
 
     //=================================
     // Populate scene with datae
